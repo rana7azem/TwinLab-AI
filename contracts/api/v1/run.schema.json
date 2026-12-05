@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.twinlab.ai/contracts/api/v1/run.schema.json",
+  "title": "Run",
+  "description": "Provisional F9 execution record. Status values and timestamp semantics require domain review.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "experimentId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "scenarioId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ],
+      "description": "Provisional lifecycle values; not implemented by the backend."
+    },
+    "submittedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "id",
+    "experimentId",
+    "scenarioId",
+    "status",
+    "submittedAt"
+  ],
+  "additionalProperties": false
+}

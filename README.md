@@ -1,2 +1,103 @@
-# TwinLab-AI
-An agentic digital twin experimentation platform for autonomous vehicle testing, with human-approved experiments, CARLA simulation, ROS 2 integration, and telemetry-based evaluation.
+# TwinLab AI
+
+TwinLab AI is a modular engineering experimentation and simulation platform. Its initial
+development focus is autonomous vehicle safety experimentation, while its architecture is
+intended to support additional engineering domains.
+
+The project is a **modular monolith**: one FastAPI application, one React frontend, and a
+PostgreSQL database for local development. Simulator-specific software remains behind the
+future Simulation Hub and is not required to run the foundation.
+
+## Development status
+
+F9 — Engineering Foundation establishes the application structure, local services, provisional
+contracts, documentation, tests, and CI. The current backend implements health and readiness
+only. The Experiment, Scenario, Run, Telemetry, and Simulation Hub contracts are provisional;
+they do not imply CRUD endpoints, business tables, or simulator execution.
+
+F9 does not implement experiment management, AI agents, evaluation, or real simulator
+integrations.
+
+## Repository structure
+
+```text
+backend/                 FastAPI application, configuration, migrations, and tests
+contracts/
+  api/v1/                Versioned HTTP and provisional resource JSON Schemas
+  simulation/v1/         Simulator-independent message JSON Schemas
+docs/
+  api/                   Frontend/backend HTTP interface
+  architecture/          Architecture, risks, and deferred decisions
+  decisions/             Architecture decision records
+  development/           Coding conventions and developer workflow
+  integrations/          Future Simulation Hub integration boundary
+frontend/                React, TypeScript, Vite, Tailwind CSS, and React Router
+infrastructure/          Infrastructure-related configuration
+scripts/                 Developer and automation helpers
+tests/                   Cross-project test assets
+.github/workflows/       Automated CI
+docker-compose.yml       Local frontend, backend, and PostgreSQL services
+```
+
+## Run locally
+
+Prerequisites: Docker with the Compose plugin. The frontend baseline is Node.js 24 LTS and the
+backend baseline is Python 3.12 for development outside Docker.
+
+Optionally copy `.env.example` to `.env` and adjust local settings. The example contains
+development placeholders only; never put production credentials in source control.
+
+From the repository root:
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+Open:
+
+- Frontend: <http://localhost:5173>
+- Backend health: <http://localhost:8000/api/v1/health>
+- Backend readiness: <http://localhost:8000/api/v1/health/ready>
+- FastAPI OpenAPI documentation: <http://localhost:8000/docs>
+- PostgreSQL: `localhost:5432`
+
+Stop the services without removing the persistent database volume:
+
+```powershell
+docker compose down
+```
+
+## Quality checks
+
+Backend, from `backend/`:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[test]"
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m pytest
+```
+
+Frontend, from `frontend/`:
+
+```powershell
+npm ci
+npm run lint
+npm run build
+```
+
+Compose configuration is checked with `docker compose config --quiet`. GitHub Actions runs
+these checks on pushes and pull requests.
+
+## Contracts and documentation
+
+- [Contract index](contracts/README.md)
+- [Frontend/backend API interface](docs/api/frontend-backend.md)
+- [Simulation Hub integration boundary](docs/integrations/simulation-hub.md)
+- [Architecture overview](docs/architecture/overview.md)
+- [Known risks and deferred decisions](docs/architecture/risks-and-deferred-decisions.md)
+- [Development workflow and conventions](docs/development/workflow.md)
+- [ADR-001: Initial architecture](docs/decisions/ADR-001-initial-architecture.md)
+
+The provisional schemas are versioned and validated in backend tests. Any domain, lifecycle,
+security, or simulator transport decisions remain subject to future engineering review.

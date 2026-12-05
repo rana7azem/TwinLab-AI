@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.twinlab.ai/contracts/api/v1/readiness.schema.json",
+  "title": "Readiness response",
+  "description": "Successful and unavailable responses from GET /api/v1/health/ready.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ready"
+        },
+        "database": {
+          "const": "connected"
+        }
+      },
+      "required": [
+        "status",
+        "database"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "unavailable"
+        },
+        "database": {
+          "const": "disconnected"
+        }
+      },
+      "required": [
+        "status",
+        "database"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.twinlab.ai/contracts/simulation/v1/event.schema.json",
+  "title": "Simulation event",
+  "description": "Provisional status/event envelope from a Simulation Hub adapter to TwinLab.",
+  "type": "object",
+  "properties": {
+    "contractVersion": {
+      "const": "1.0.0"
+    },
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "requestId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "runId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "started",
+        "progress",
+        "telemetry",
+        "completed",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "progress": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "message": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event-specific data; telemetry events carry the Telemetry batch contract.",
+      "additionalProperties": true
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "contractVersion",
+    "eventId",
+    "requestId",
+    "runId",
+    "type",
+    "occurredAt"
+  ],
+  "additionalProperties": false
+}

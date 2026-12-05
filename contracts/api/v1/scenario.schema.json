@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.twinlab.ai/contracts/api/v1/scenario.schema.json",
+  "title": "Scenario",
+  "description": "Provisional F9 resource contract. Configuration semantics and relationships are subject to domain review.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "experimentId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "configuration": {
+      "type": "object",
+      "description": "Structured scenario inputs; no simulator-specific keys are standardized here.",
+      "additionalProperties": true
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "configuration",
+    "createdAt",
+    "updatedAt"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.twinlab.ai/contracts/simulation/v1/submission.schema.json",
+  "title": "Simulation submission",
+  "description": "Provisional simulator-independent job request from the Simulation Hub to an adapter.",
+  "type": "object",
+  "properties": {
+    "contractVersion": {
+      "const": "1.0.0"
+    },
+    "requestId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Stable idempotency and correlation identifier."
+    },
+    "runId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "scenarioId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "requestedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "configuration": {
+      "type": "object",
+      "description": "Simulator-neutral scenario snapshot. Adapter-specific details stay at the adapter boundary.",
+      "additionalProperties": true
+    },
+    "timeoutSeconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "contractVersion",
+    "requestId",
+    "runId",
+    "scenarioId",
+    "requestedAt",
+    "configuration"
+  ],
+  "additionalProperties": false
+}

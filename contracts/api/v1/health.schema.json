@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.twinlab.ai/contracts/api/v1/health.schema.json",
+  "title": "Health response",
+  "description": "Response from the currently implemented GET /api/v1/health endpoint.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "const": "ok"
+    },
+    "service": {
+      "const": "twinlab-backend"
+    }
+  },
+  "required": [
+    "status",
+    "service"
+  ],
+  "additionalProperties": false
+}
