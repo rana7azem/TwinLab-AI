@@ -1,0 +1,104 @@
+from typing import Any, NotRequired, TypedDict
+
+from langgraph.graph import END, START, StateGraph
+
+from app.modules.agents.engineering_agent.schemas import ExperimentDraft, ScenarioDraft
+from app.modules.agents.engineering_agent.tools import create_scenario, validate_experiment
+
+
+class EngineeringAgentState(TypedDict):
+    objective: str
+    draft: NotRequired[dict[str, Any]]
+    validation: NotRequired[dict[str, Any]]
+    scenario: NotRequired[dict[str, Any] | None]
+
+
+def understand_request(state: EngineeringAgentState) -> dict[str, Any]:
+    objective = state.get("objective")
+    if not isinstance(objective, str):
+        raise ValueError("Please provide an engineering objective as non-empty text.")
+    objective = objective.strip()
+    if not objective:
+        raise ValueError("Please provide an engineering objective.")
+    return {"objective": objective}
+
+
+def plan_experiment(state: EngineeringAgentState) -> dict[str, Any]:
+    """Use deterministic offline templates to prepare an experiment draft."""
+    objective = state["objective"]
+    is_wet_braking = "brak" in objective.lower() and (
+        "wet" in objective.lower() or "rain" in objective.lower()
+    )
+
+    if is_wet_braking:
+        scenario = ScenarioDraft(
+            name="Emergency braking on a wet road",
+            environment="road",
+            weather="rain",
+            road_surface="wet",
+            traffic_level="low",
+        )
+        parameters = {
+            "speed_kmh": [30.0, 50.0, 70.0],
+            "friction_coefficient": [0.3, 0.5, 0.7],
+        }
+        metrics = ["collision", "stopping_distance", "time_to_collision"]
+        number_of_runs = 9
+    else:
+        scenario = ScenarioDraft(
+            name="Initial engineering scenario",
+            environment="road",
+            weather="clear",
+            road_surface="dry",
+            traffic_level="low",
+        )
+        parameters = {"speed_kmh": [30.0, 50.0, 70.0]}
+        metrics = ["collision", "stopping_distance"]
+        number_of_runs = 3
+
+    draft = ExperimentDraft(
+        objective=objective,
+        scenario=scenario,
+        parameter_ranges=parameters,
+        evaluation_metrics=metrics,
+        number_of_runs=number_of_runs,
+    )
+    return {"draft": draft.model_dump(mode="json")}
+
+
+def validate_plan(state: EngineeringAgentState) -> dict[str, Any]:
+    draft = ExperimentDraft.model_validate(state["draft"])
+    result = validate_experiment(draft)
+    return {"validation": result.model_dump()}
+
+
+def prepare_mock_scenario(state: EngineeringAgentState) -> dict[str, Any]:
+    if not state["validation"]["valid"]:
+        return {"scenario": None}
+    draft = ExperimentDraft.model_validate(state["draft"])
+    result = create_scenario(draft)
+    return {"scenario": result.model_dump()}
+
+
+def build_engineering_agent():
+    workflow = StateGraph(EngineeringAgentState)
+    workflow.add_node("understand_request", understand_request)
+    workflow.add_node("plan_experiment", plan_experiment)
+    workflow.add_node("validate_plan", validate_plan)
+    workflow.add_node("prepare_mock_scenario", prepare_mock_scenario)
+
+    workflow.add_edge(START, "understand_request")
+    workflow.add_edge("understand_request", "plan_experiment")
+    workflow.add_edge("plan_experiment", "validate_plan")
+    workflow.add_edge("validate_plan", "prepare_mock_scenario")
+    workflow.add_edge("prepare_mock_scenario", END)
+
+    return workflow.compile()
+
+
+engineering_agent = build_engineering_agent()
+
+
+def create_experiment_draft(objective: str) -> EngineeringAgentState:
+    """Run the offline Engineering Agent workflow for one engineer request."""
+    return engineering_agent.invoke({"objective": objective})
