@@ -1,54 +1,276 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.twinlab.ai/contracts/api/v1/experiment.schema.json",
-  "title": "Experiment",
-  "description": "Provisional F9 resource contract. Fields and lifecycle are subject to domain review.",
-  "type": "object",
-  "properties": {
-    "id": {
+  "title": "Experiment v1",
+  "description": "Persisted Experiment response. Select ExperimentDraft or ReplaceExperimentDraft in $defs for write requests.",
+  "$ref": "#/$defs/ExperimentResponse",
+  "$defs": {
+    "UUIDString": {
       "type": "string",
-      "format": "uuid"
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
     },
-    "name": {
+    "UtcTimestamp": {
       "type": "string",
-      "minLength": 1
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
     },
-    "objective": {
-      "type": "string",
-      "minLength": 1
-    },
-    "description": {
-      "type": "string"
-    },
-    "status": {
+    "ExperimentStatus": {
       "type": "string",
       "enum": [
-        "draft",
-        "active",
-        "archived"
-      ],
-      "description": "Provisional lifecycle values; not implemented by the backend."
+        "DRAFT",
+        "VALIDATED",
+        "QUEUED",
+        "RUNNING",
+        "EVALUATING",
+        "ANALYZING",
+        "COMPLETED",
+        "FAILED",
+        "ARCHIVED"
+      ]
     },
-    "createdAt": {
+    "SourceType": {
       "type": "string",
-      "format": "date-time"
+      "enum": [
+        "manual",
+        "ai_drafted",
+        "red_team_candidate",
+        "follow_up"
+      ]
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "extensions": {
+    "ParameterRange": {
       "type": "object",
-      "additionalProperties": true
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "ParameterValues": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ParameterRange"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "ParameterDefinition": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/ParameterValues"
+      }
+    },
+    "ScenarioDraft": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "environment": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "weather": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "roadSurface": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "trafficLevel": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "parameterDefinition": {
+          "$ref": "#/$defs/ParameterDefinition"
+        }
+      },
+      "required": [
+        "name",
+        "parameterDefinition"
+      ],
+      "additionalProperties": false
+    },
+    "ExecutionPlan": {
+      "type": "object",
+      "properties": {
+        "runCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "variationMethod": {
+          "type": "string",
+          "enum": [
+            "random",
+            "grid"
+          ]
+        }
+      },
+      "required": [
+        "runCount"
+      ],
+      "additionalProperties": false
+    },
+    "ExperimentSpecification": {
+      "type": "object",
+      "properties": {
+        "objective": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ScenarioDraft"
+          },
+          "minItems": 0
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string"
+        },
+        "scenarioFamily": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "evaluationMetrics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1
+        },
+        "executionPlan": {
+          "$ref": "#/$defs/ExecutionPlan"
+        }
+      },
+      "required": [
+        "objective",
+        "scenarios"
+      ],
+      "additionalProperties": false
+    },
+    "ExperimentDraft": {
+      "type": "object",
+      "properties": {
+        "specification": {
+          "$ref": "#/$defs/ExperimentSpecification"
+        }
+      },
+      "required": [
+        "specification"
+      ],
+      "additionalProperties": false
+    },
+    "ReplaceExperimentDraft": {
+      "type": "object",
+      "properties": {
+        "expectedSpecificationVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "specification": {
+          "$ref": "#/$defs/ExperimentSpecification"
+        }
+      },
+      "required": [
+        "expectedSpecificationVersion",
+        "specification"
+      ],
+      "additionalProperties": false
+    },
+    "ExperimentResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/UUIDString"
+        },
+        "createdBy": {
+          "$ref": "#/$defs/UUIDString"
+        },
+        "sourceType": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "sourceExperimentId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UUIDString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/ExperimentStatus"
+        },
+        "failureCategory": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAt": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "specificationVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "schemaVersion": {
+          "const": "schema:experiment@1"
+        },
+        "specification": {
+          "$ref": "#/$defs/ExperimentSpecification"
+        }
+      },
+      "required": [
+        "id",
+        "createdBy",
+        "sourceType",
+        "sourceExperimentId",
+        "status",
+        "failureCategory",
+        "createdAt",
+        "updatedAt",
+        "specificationVersion",
+        "schemaVersion",
+        "specification"
+      ],
+      "additionalProperties": false
     }
-  },
-  "required": [
-    "id",
-    "name",
-    "objective",
-    "status",
-    "createdAt",
-    "updatedAt"
-  ],
-  "additionalProperties": false
+  }
 }

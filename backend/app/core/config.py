@@ -1,13 +1,17 @@
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated
+from uuid import UUID
 
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+BACKEND = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(BACKEND.parent / ".env", BACKEND / ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,
@@ -17,12 +21,18 @@ class Settings(BaseSettings):
     app_env: str = "development"
     log_level: str = "INFO"
     api_v1_prefix: str = "/api/v1"
-    backend_cors_origins: Annotated[
-        list[str],
-        NoDecode,
-        Field(default_factory=lambda: ["http://localhost:5173"]),
-    ]
-    database_url: str | None = None
+    backend_cors_origins: Annotated[list[str], NoDecode] = Field(
+        default_factory=lambda: ["http://localhost:5173"]
+    )
+    database_url: str | None = Field(default=None, repr=False)
+    postgres_user: str = "twinlab"
+    postgres_password: SecretStr | None = None
+    postgres_db: str = "twinlab"
+    database_host: str = "127.0.0.1"
+    database_port: int = 55432
+    development_engineer_id: UUID | None = None
+    # No expiry in the pilot. A future retention worker needs separate approval.
+    specification_retention_days: int | None = Field(default=None, gt=0)
 
     @field_validator("backend_cors_origins", mode="before")
     @classmethod

@@ -44,8 +44,9 @@ docker-compose.yml       Local frontend, backend, and PostgreSQL services
 Prerequisites: Docker with the Compose plugin. The frontend baseline is Node.js 24 LTS and the
 backend baseline is Python 3.12 for development outside Docker.
 
-Optionally copy `.env.example` to `.env` and adjust local settings. The example contains
-development placeholders only; never put production credentials in source control.
+For a new setup, copy `.env.example` to `.env` and set POSTGRES_PASSWORD locally.
+For an existing volume, retain its actual role password. See the
+[PostgreSQL setup and test guide](docs/architecture/postgres-local-development.md).
 
 From the repository root:
 
@@ -60,7 +61,7 @@ Open:
 - Backend health: <http://localhost:8000/api/v1/health>
 - Backend readiness: <http://localhost:8000/api/v1/health/ready>
 - FastAPI OpenAPI documentation: <http://localhost:8000/docs>
-- PostgreSQL: `localhost:5432`
+- PostgreSQL: `127.0.0.1:55432` on the host, `db:5432` inside Compose
 
 Stop the services without removing the persistent database volume:
 

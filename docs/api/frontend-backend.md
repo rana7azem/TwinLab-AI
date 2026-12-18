@@ -16,8 +16,8 @@ Response shapes are captured in `contracts/api/v1/health.schema.json` and
 `/openapi.json` and interactive docs at `/docs`.
 
 The backend currently implements no Experiment, Scenario, Run, or Telemetry endpoints. Their
-schemas in this directory are provisional payload proposals, not a promise of HTTP routes or
-CRUD behavior.
+schemas describe payloads only. [Experiment v1](experiment-v1.md) defines Draft request
+and persisted response shapes ahead of any HTTP implementation.
 
 ## Request and response conventions
 
@@ -37,7 +37,7 @@ not been designed.
 
 ## Provisional resource contracts
 
-`experiment.schema.json`, `scenario.schema.json`, `run.schema.json`, and
+`scenario.schema.json`, `run.schema.json`, and
 `telemetry-batch.schema.json` describe an initial shared vocabulary. They intentionally do not
 create database models or constrain API route shape. Lifecycle values, required fields,
 relationships, naming, units, and metadata rules require product and engineering review
