@@ -1,13 +1,18 @@
+
 from typing import Any, NotRequired, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
+from app.modules.agents.engineering_agent.llm_planner import (
+    generate_llm_experiment,
+)
 from app.modules.agents.engineering_agent.schemas import ExperimentDraft, ScenarioDraft
 from app.modules.agents.engineering_agent.tools import create_scenario, validate_experiment
 
 
 class EngineeringAgentState(TypedDict):
     objective: str
+    use_llm: NotRequired[bool]
     draft: NotRequired[dict[str, Any]]
     validation: NotRequired[dict[str, Any]]
     scenario: NotRequired[dict[str, Any] | None]
@@ -24,8 +29,13 @@ def understand_request(state: EngineeringAgentState) -> dict[str, Any]:
 
 
 def plan_experiment(state: EngineeringAgentState) -> dict[str, Any]:
-    """Use deterministic offline templates to prepare an experiment draft."""
+    """Prepare an experiment draft using the selected planner."""
     objective = state["objective"]
+
+    if state.get("use_llm", False):
+        draft = generate_llm_experiment(objective)
+        return {"draft": draft.model_dump(mode="json")}
+
     is_wet_braking = "brak" in objective.lower() and (
         "wet" in objective.lower() or "rain" in objective.lower()
     )
@@ -99,6 +109,12 @@ def build_engineering_agent():
 engineering_agent = build_engineering_agent()
 
 
-def create_experiment_draft(objective: str) -> EngineeringAgentState:
-    """Run the offline Engineering Agent workflow for one engineer request."""
-    return engineering_agent.invoke({"objective": objective})
+def create_experiment_draft(
+    objective: str,
+    use_llm: bool = False,
+) -> EngineeringAgentState:
+    """Run the Engineering Agent using the selected planner."""
+    return engineering_agent.invoke({
+        "objective": objective,
+        "use_llm": use_llm,
+    })

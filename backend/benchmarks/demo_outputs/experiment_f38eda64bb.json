@@ -1,0 +1,64 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "response_time_seconds": 6.3376,
+  "execution_trace": [
+    {
+      "node": "understand_request",
+      "elapsed_seconds": 0.0046
+    },
+    {
+      "node": "plan_experiment",
+      "elapsed_seconds": 6.3364
+    },
+    {
+      "node": "validate_plan",
+      "elapsed_seconds": 6.337
+    },
+    {
+      "node": "prepare_mock_scenario",
+      "elapsed_seconds": 6.3374
+    }
+  ],
+  "result": {
+    "objective": "Design an autonomous vehicle simulation experiment to evaluate lane keeping on a curved road at speeds of 40, 60 and 80 km/h with lateral wind speeds of 0, 10 and 20 m/s.",
+    "use_llm": true,
+    "draft": {
+      "objective": "Design an autonomous vehicle simulation experiment to evaluate lane keeping on a curved road at speeds of 40, 60 and 80 km/h with lateral wind speeds of 0, 10 and 20 m/s.",
+      "scenario": {
+        "name": "Lane Keeping Performance under Crosswind and Speed Variation",
+        "environment": "Rural curved road with 200m radius",
+        "weather": "Clear sky with variable crosswind gusts",
+        "road_surface": "Dry asphalt",
+        "traffic_level": "Empty"
+      },
+      "parameter_ranges": {
+        "Vehicle Speed (km/h)": [
+          40.0,
+          60.0,
+          80.0
+        ],
+        "Lateral Wind Speed (m/s)": [
+          0.0,
+          10.0,
+          20.0
+        ]
+      },
+      "evaluation_metrics": [
+        "Mean Lateral Deviation (m)",
+        "Maximum Lateral Deviation (m)",
+        "Standard Deviation of Steering Angle (deg)",
+        "Lane Departure Count (events)"
+      ],
+      "number_of_runs": 27
+    },
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "scenario": {
+      "mock_scenario_id": "21efdc63-3da4-4dbd-a4e5-6b77f3d3a000",
+      "status": "draft",
+      "message": "Mock scenario 'Lane Keeping Performance under Crosswind and Speed Variation' prepared in memory only."
+    }
+  }
+}

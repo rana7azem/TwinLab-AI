@@ -1,0 +1,482 @@
+[
+  {
+    "scenario_id": "S01",
+    "scenario_name": "Emergency braking in heavy rain",
+    "objective": "Test emergency braking under heavy rain at speeds of 30, 50 and 70 km/h.",
+    "mode": "baseline",
+    "model": "deterministic",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 0.0058,
+    "parameter_count": 2,
+    "metric_count": 3,
+    "number_of_runs": 9,
+    "draft": {
+      "objective": "Test emergency braking under heavy rain at speeds of 30, 50 and 70 km/h.",
+      "scenario": {
+        "name": "Emergency braking on a wet road",
+        "environment": "road",
+        "weather": "rain",
+        "road_surface": "wet",
+        "traffic_level": "low"
+      },
+      "parameter_ranges": {
+        "speed_kmh": [
+          30.0,
+          50.0,
+          70.0
+        ],
+        "friction_coefficient": [
+          0.3,
+          0.5,
+          0.7
+        ]
+      },
+      "evaluation_metrics": [
+        "collision",
+        "stopping_distance",
+        "time_to_collision"
+      ],
+      "number_of_runs": 9
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "b271dcee-43d2-4855-b23a-7dbe6a165c6f",
+      "status": "draft",
+      "message": "Mock scenario 'Emergency braking on a wet road' prepared in memory only."
+    },
+    "error": null
+  },
+  {
+    "scenario_id": "S01",
+    "scenario_name": "Emergency braking in heavy rain",
+    "objective": "Test emergency braking under heavy rain at speeds of 30, 50 and 70 km/h.",
+    "mode": "llm",
+    "model": "gemini-3.5-flash",
+    "success": false,
+    "valid": false,
+    "validation_errors": [],
+    "response_time_seconds": 1.9659,
+    "parameter_count": 0,
+    "metric_count": 0,
+    "number_of_runs": 0,
+    "draft": {},
+    "mock_scenario": null,
+    "error": "GoogleAPIError",
+    "worker_elapsed_seconds": 4.4783
+  },
+  {
+    "scenario_id": "S02",
+    "scenario_name": "Pedestrian crossing at night",
+    "objective": "Test pedestrian detection and emergency braking at night at speeds of 20, 40 and 60 km/h.",
+    "mode": "baseline",
+    "model": "deterministic",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 0.0014,
+    "parameter_count": 1,
+    "metric_count": 2,
+    "number_of_runs": 3,
+    "draft": {
+      "objective": "Test pedestrian detection and emergency braking at night at speeds of 20, 40 and 60 km/h.",
+      "scenario": {
+        "name": "Initial engineering scenario",
+        "environment": "road",
+        "weather": "clear",
+        "road_surface": "dry",
+        "traffic_level": "low"
+      },
+      "parameter_ranges": {
+        "speed_kmh": [
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "evaluation_metrics": [
+        "collision",
+        "stopping_distance"
+      ],
+      "number_of_runs": 3
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "f04593e8-df04-4ef2-9968-466bf43f3aa7",
+      "status": "draft",
+      "message": "Mock scenario 'Initial engineering scenario' prepared in memory only."
+    },
+    "error": null
+  },
+  {
+    "scenario_id": "S02",
+    "scenario_name": "Pedestrian crossing at night",
+    "objective": "Test pedestrian detection and emergency braking at night at speeds of 20, 40 and 60 km/h.",
+    "mode": "llm",
+    "model": "gemini-3.5-flash",
+    "success": false,
+    "valid": false,
+    "validation_errors": [],
+    "response_time_seconds": 30.0205,
+    "parameter_count": 0,
+    "metric_count": 0,
+    "number_of_runs": 0,
+    "draft": {},
+    "mock_scenario": null,
+    "error": "Timeout"
+  },
+  {
+    "scenario_id": "S03",
+    "scenario_name": "Highway lane changing",
+    "objective": "Evaluate autonomous highway lane changing at speeds of 80, 100 and 120 km/h with vehicle gaps of 10, 20 and 30 meters.",
+    "mode": "baseline",
+    "model": "deterministic",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 0.0015,
+    "parameter_count": 1,
+    "metric_count": 2,
+    "number_of_runs": 3,
+    "draft": {
+      "objective": "Evaluate autonomous highway lane changing at speeds of 80, 100 and 120 km/h with vehicle gaps of 10, 20 and 30 meters.",
+      "scenario": {
+        "name": "Initial engineering scenario",
+        "environment": "road",
+        "weather": "clear",
+        "road_surface": "dry",
+        "traffic_level": "low"
+      },
+      "parameter_ranges": {
+        "speed_kmh": [
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "evaluation_metrics": [
+        "collision",
+        "stopping_distance"
+      ],
+      "number_of_runs": 3
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "7592cd8e-e5b8-4ad0-9ecb-eb5391ef410c",
+      "status": "draft",
+      "message": "Mock scenario 'Initial engineering scenario' prepared in memory only."
+    },
+    "error": null
+  },
+  {
+    "scenario_id": "S03",
+    "scenario_name": "Highway lane changing",
+    "objective": "Evaluate autonomous highway lane changing at speeds of 80, 100 and 120 km/h with vehicle gaps of 10, 20 and 30 meters.",
+    "mode": "llm",
+    "model": "gemini-3.5-flash",
+    "success": false,
+    "valid": false,
+    "validation_errors": [],
+    "response_time_seconds": 30.0187,
+    "parameter_count": 0,
+    "metric_count": 0,
+    "number_of_runs": 0,
+    "draft": {},
+    "mock_scenario": null,
+    "error": "Timeout"
+  },
+  {
+    "scenario_id": "S04",
+    "scenario_name": "Driving under dense fog",
+    "objective": "Evaluate autonomous vehicle performance in dense fog with visibility distances of 20, 50 and 100 meters.",
+    "mode": "baseline",
+    "model": "deterministic",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 0.002,
+    "parameter_count": 1,
+    "metric_count": 2,
+    "number_of_runs": 3,
+    "draft": {
+      "objective": "Evaluate autonomous vehicle performance in dense fog with visibility distances of 20, 50 and 100 meters.",
+      "scenario": {
+        "name": "Initial engineering scenario",
+        "environment": "road",
+        "weather": "clear",
+        "road_surface": "dry",
+        "traffic_level": "low"
+      },
+      "parameter_ranges": {
+        "speed_kmh": [
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "evaluation_metrics": [
+        "collision",
+        "stopping_distance"
+      ],
+      "number_of_runs": 3
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "a2222cd2-5cc6-4565-adad-05c5ed585393",
+      "status": "draft",
+      "message": "Mock scenario 'Initial engineering scenario' prepared in memory only."
+    },
+    "error": null
+  },
+  {
+    "scenario_id": "S04",
+    "scenario_name": "Driving under dense fog",
+    "objective": "Evaluate autonomous vehicle performance in dense fog with visibility distances of 20, 50 and 100 meters.",
+    "mode": "llm",
+    "model": "gemini-3.5-flash",
+    "success": false,
+    "valid": false,
+    "validation_errors": [],
+    "response_time_seconds": 30.0195,
+    "parameter_count": 0,
+    "metric_count": 0,
+    "number_of_runs": 0,
+    "draft": {},
+    "mock_scenario": null,
+    "error": "Timeout"
+  },
+  {
+    "scenario_id": "S05",
+    "scenario_name": "Adaptive cruise control",
+    "objective": "Test adaptive cruise control with following distances of 10, 20 and 30 meters and lead vehicle speeds of 40, 60 and 80 km/h.",
+    "mode": "baseline",
+    "model": "deterministic",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 0.0014,
+    "parameter_count": 1,
+    "metric_count": 2,
+    "number_of_runs": 3,
+    "draft": {
+      "objective": "Test adaptive cruise control with following distances of 10, 20 and 30 meters and lead vehicle speeds of 40, 60 and 80 km/h.",
+      "scenario": {
+        "name": "Initial engineering scenario",
+        "environment": "road",
+        "weather": "clear",
+        "road_surface": "dry",
+        "traffic_level": "low"
+      },
+      "parameter_ranges": {
+        "speed_kmh": [
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "evaluation_metrics": [
+        "collision",
+        "stopping_distance"
+      ],
+      "number_of_runs": 3
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "8279e696-6cbb-430c-911e-f3c7a14763e4",
+      "status": "draft",
+      "message": "Mock scenario 'Initial engineering scenario' prepared in memory only."
+    },
+    "error": null
+  },
+  {
+    "scenario_id": "S05",
+    "scenario_name": "Adaptive cruise control",
+    "objective": "Test adaptive cruise control with following distances of 10, 20 and 30 meters and lead vehicle speeds of 40, 60 and 80 km/h.",
+    "mode": "llm",
+    "model": "gemini-3.5-flash",
+    "success": false,
+    "valid": false,
+    "validation_errors": [],
+    "response_time_seconds": 30.0234,
+    "parameter_count": 0,
+    "metric_count": 0,
+    "number_of_runs": 0,
+    "draft": {},
+    "mock_scenario": null,
+    "error": "Timeout"
+  },
+  {
+    "scenario_id": "S06",
+    "scenario_name": "Intersection collision avoidance",
+    "objective": "Evaluate collision avoidance at an urban intersection with approach speeds of 20, 30 and 40 km/h under high traffic density.",
+    "mode": "baseline",
+    "model": "deterministic",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 0.0015,
+    "parameter_count": 1,
+    "metric_count": 2,
+    "number_of_runs": 3,
+    "draft": {
+      "objective": "Evaluate collision avoidance at an urban intersection with approach speeds of 20, 30 and 40 km/h under high traffic density.",
+      "scenario": {
+        "name": "Initial engineering scenario",
+        "environment": "road",
+        "weather": "clear",
+        "road_surface": "dry",
+        "traffic_level": "low"
+      },
+      "parameter_ranges": {
+        "speed_kmh": [
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "evaluation_metrics": [
+        "collision",
+        "stopping_distance"
+      ],
+      "number_of_runs": 3
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "187b22f8-40ed-4d6c-bb7c-0d7d9682fa8a",
+      "status": "draft",
+      "message": "Mock scenario 'Initial engineering scenario' prepared in memory only."
+    },
+    "error": null
+  },
+  {
+    "scenario_id": "S06",
+    "scenario_name": "Intersection collision avoidance",
+    "objective": "Evaluate collision avoidance at an urban intersection with approach speeds of 20, 30 and 40 km/h under high traffic density.",
+    "mode": "llm",
+    "model": "gemini-3.5-flash",
+    "success": false,
+    "valid": false,
+    "validation_errors": [],
+    "response_time_seconds": 30.0197,
+    "parameter_count": 0,
+    "metric_count": 0,
+    "number_of_runs": 0,
+    "draft": {},
+    "mock_scenario": null,
+    "error": "Timeout"
+  },
+  {
+    "scenario_id": "S07",
+    "scenario_name": "Sensor degradation",
+    "objective": "Evaluate autonomous vehicle perception with sensor noise levels of 0.1, 0.2 and 0.3.",
+    "mode": "baseline",
+    "model": "deterministic",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 0.0027,
+    "parameter_count": 1,
+    "metric_count": 2,
+    "number_of_runs": 3,
+    "draft": {
+      "objective": "Evaluate autonomous vehicle perception with sensor noise levels of 0.1, 0.2 and 0.3.",
+      "scenario": {
+        "name": "Initial engineering scenario",
+        "environment": "road",
+        "weather": "clear",
+        "road_surface": "dry",
+        "traffic_level": "low"
+      },
+      "parameter_ranges": {
+        "speed_kmh": [
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "evaluation_metrics": [
+        "collision",
+        "stopping_distance"
+      ],
+      "number_of_runs": 3
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "3fc71d5d-66ec-4193-ab58-07b2ce2f11ad",
+      "status": "draft",
+      "message": "Mock scenario 'Initial engineering scenario' prepared in memory only."
+    },
+    "error": null
+  },
+  {
+    "scenario_id": "S07",
+    "scenario_name": "Sensor degradation",
+    "objective": "Evaluate autonomous vehicle perception with sensor noise levels of 0.1, 0.2 and 0.3.",
+    "mode": "llm",
+    "model": "gemini-3.5-flash",
+    "success": false,
+    "valid": false,
+    "validation_errors": [],
+    "response_time_seconds": 30.0289,
+    "parameter_count": 0,
+    "metric_count": 0,
+    "number_of_runs": 0,
+    "draft": {},
+    "mock_scenario": null,
+    "error": "Timeout"
+  },
+  {
+    "scenario_id": "S08",
+    "scenario_name": "Emergency braking on icy roads",
+    "objective": "Test emergency braking on icy roads at speeds of 20, 40 and 60 km/h with friction coefficients of 0.1, 0.2 and 0.3.",
+    "mode": "baseline",
+    "model": "deterministic",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 0.0025,
+    "parameter_count": 1,
+    "metric_count": 2,
+    "number_of_runs": 3,
+    "draft": {
+      "objective": "Test emergency braking on icy roads at speeds of 20, 40 and 60 km/h with friction coefficients of 0.1, 0.2 and 0.3.",
+      "scenario": {
+        "name": "Initial engineering scenario",
+        "environment": "road",
+        "weather": "clear",
+        "road_surface": "dry",
+        "traffic_level": "low"
+      },
+      "parameter_ranges": {
+        "speed_kmh": [
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "evaluation_metrics": [
+        "collision",
+        "stopping_distance"
+      ],
+      "number_of_runs": 3
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "a2d83615-a4d6-4a22-ac66-e4ee2b73b1ce",
+      "status": "draft",
+      "message": "Mock scenario 'Initial engineering scenario' prepared in memory only."
+    },
+    "error": null
+  },
+  {
+    "scenario_id": "S08",
+    "scenario_name": "Emergency braking on icy roads",
+    "objective": "Test emergency braking on icy roads at speeds of 20, 40 and 60 km/h with friction coefficients of 0.1, 0.2 and 0.3.",
+    "mode": "llm",
+    "model": "gemini-3.5-flash",
+    "success": false,
+    "valid": false,
+    "validation_errors": [],
+    "response_time_seconds": 14.6249,
+    "parameter_count": 0,
+    "metric_count": 0,
+    "number_of_runs": 0,
+    "draft": {},
+    "mock_scenario": null,
+    "error": "RemoteProtocolError",
+    "worker_elapsed_seconds": 16.7948
+  }
+]

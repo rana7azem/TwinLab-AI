@@ -1,0 +1,284 @@
+[
+  {
+    "scenario_id": "H01",
+    "scenario_name": "Autonomous reverse parking",
+    "objective": "Evaluate autonomous reverse parking at reversing speeds of 2, 4 and 6 km/h and obstacle distances of 0.5, 1 and 1.5 meters.",
+    "mode": "baseline",
+    "model": "deterministic",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 0.0063,
+    "parameter_count": 1,
+    "metric_count": 2,
+    "number_of_runs": 3,
+    "draft": {
+      "objective": "Evaluate autonomous reverse parking at reversing speeds of 2, 4 and 6 km/h and obstacle distances of 0.5, 1 and 1.5 meters.",
+      "scenario": {
+        "name": "Initial engineering scenario",
+        "environment": "road",
+        "weather": "clear",
+        "road_surface": "dry",
+        "traffic_level": "low"
+      },
+      "parameter_ranges": {
+        "speed_kmh": [
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "evaluation_metrics": [
+        "collision",
+        "stopping_distance"
+      ],
+      "number_of_runs": 3
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "14a780c8-6fd6-4768-a117-f48ad3f43624",
+      "status": "draft",
+      "message": "Mock scenario 'Initial engineering scenario' prepared in memory only."
+    },
+    "error": null,
+    "all_constraints_matched": false
+  },
+  {
+    "scenario_id": "H01",
+    "scenario_name": "Autonomous reverse parking",
+    "objective": "Evaluate autonomous reverse parking at reversing speeds of 2, 4 and 6 km/h and obstacle distances of 0.5, 1 and 1.5 meters.",
+    "mode": "llm",
+    "model": "gemini-3.1-flash-lite",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 15.7615,
+    "parameter_count": 2,
+    "metric_count": 4,
+    "number_of_runs": 27,
+    "draft": {
+      "objective": "Evaluate autonomous reverse parking at reversing speeds of 2, 4 and 6 km/h and obstacle distances of 0.5, 1 and 1.5 meters.",
+      "scenario": {
+        "name": "Autonomous Reverse Parking Performance Analysis",
+        "environment": "Urban Parking Lot",
+        "weather": "Clear",
+        "road_surface": "Dry Asphalt",
+        "traffic_level": "Low (Static Obstacles)"
+      },
+      "parameter_ranges": {
+        "Reversing Speed (km/h)": [
+          2.0,
+          4.0,
+          6.0
+        ],
+        "Obstacle Distance (m)": [
+          0.5,
+          1.0,
+          1.5
+        ]
+      },
+      "evaluation_metrics": [
+        "Parking Success Rate (boolean)",
+        "Final Parking Precision (meters from target)",
+        "Time-to-Park (seconds)",
+        "Maximum Longitudinal Jerk (m/s^3)"
+      ],
+      "number_of_runs": 27
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "a817e7fb-c1e5-4819-a3c7-96546cfb8141",
+      "status": "draft",
+      "message": "Mock scenario 'Autonomous Reverse Parking Performance Analysis' prepared in memory only."
+    },
+    "error": null,
+    "worker_elapsed_seconds": 18.5208,
+    "all_constraints_matched": true
+  },
+  {
+    "scenario_id": "H02",
+    "scenario_name": "Roundabout entry",
+    "objective": "Evaluate autonomous roundabout entry under moderate traffic at entry speeds of 15, 25 and 35 km/h with circulating vehicle time gaps of 2, 4 and 6 seconds.",
+    "mode": "baseline",
+    "model": "deterministic",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 0.0028,
+    "parameter_count": 1,
+    "metric_count": 2,
+    "number_of_runs": 3,
+    "draft": {
+      "objective": "Evaluate autonomous roundabout entry under moderate traffic at entry speeds of 15, 25 and 35 km/h with circulating vehicle time gaps of 2, 4 and 6 seconds.",
+      "scenario": {
+        "name": "Initial engineering scenario",
+        "environment": "road",
+        "weather": "clear",
+        "road_surface": "dry",
+        "traffic_level": "low"
+      },
+      "parameter_ranges": {
+        "speed_kmh": [
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "evaluation_metrics": [
+        "collision",
+        "stopping_distance"
+      ],
+      "number_of_runs": 3
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "1b586635-d369-4399-a48c-4c4ad96b096f",
+      "status": "draft",
+      "message": "Mock scenario 'Initial engineering scenario' prepared in memory only."
+    },
+    "error": null,
+    "all_constraints_matched": false
+  },
+  {
+    "scenario_id": "H02",
+    "scenario_name": "Roundabout entry",
+    "objective": "Evaluate autonomous roundabout entry under moderate traffic at entry speeds of 15, 25 and 35 km/h with circulating vehicle time gaps of 2, 4 and 6 seconds.",
+    "mode": "llm",
+    "model": "gemini-3.1-flash-lite",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 2.0079,
+    "parameter_count": 2,
+    "metric_count": 4,
+    "number_of_runs": 27,
+    "draft": {
+      "objective": "Evaluate autonomous roundabout entry under moderate traffic at entry speeds of 15, 25 and 35 km/h with circulating vehicle time gaps of 2, 4 and 6 seconds.",
+      "scenario": {
+        "name": "Autonomous Roundabout Entry Performance Evaluation",
+        "environment": "Single-lane roundabout",
+        "weather": "Clear",
+        "road_surface": "Dry asphalt",
+        "traffic_level": "Moderate"
+      },
+      "parameter_ranges": {
+        "Entry Velocity [km/h]": [
+          15.0,
+          25.0,
+          35.0
+        ],
+        "Circulating Traffic Gap [s]": [
+          2.0,
+          4.0,
+          6.0
+        ]
+      },
+      "evaluation_metrics": [
+        "Time-to-Collision (TTC) [s]",
+        "Minimum distance to circulating vehicle [m]",
+        "Success rate of entry maneuvers [%]",
+        "Longitudinal jerk [m/s^3]"
+      ],
+      "number_of_runs": 27
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "fb451415-7693-47d6-9416-b8d41a56f6c5",
+      "status": "draft",
+      "message": "Mock scenario 'Autonomous Roundabout Entry Performance Evaluation' prepared in memory only."
+    },
+    "error": null,
+    "worker_elapsed_seconds": 4.4275,
+    "all_constraints_matched": true
+  },
+  {
+    "scenario_id": "H03",
+    "scenario_name": "Hill-start performance",
+    "objective": "Evaluate autonomous vehicle hill-start performance with uphill road gradients of 5, 10 and 15 percent and vehicle masses of 1200, 1600 and 2000 kg.",
+    "mode": "baseline",
+    "model": "deterministic",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 0.0016,
+    "parameter_count": 1,
+    "metric_count": 2,
+    "number_of_runs": 3,
+    "draft": {
+      "objective": "Evaluate autonomous vehicle hill-start performance with uphill road gradients of 5, 10 and 15 percent and vehicle masses of 1200, 1600 and 2000 kg.",
+      "scenario": {
+        "name": "Initial engineering scenario",
+        "environment": "road",
+        "weather": "clear",
+        "road_surface": "dry",
+        "traffic_level": "low"
+      },
+      "parameter_ranges": {
+        "speed_kmh": [
+          30.0,
+          50.0,
+          70.0
+        ]
+      },
+      "evaluation_metrics": [
+        "collision",
+        "stopping_distance"
+      ],
+      "number_of_runs": 3
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "bd32e2b8-58eb-40e0-a0e8-766c8822520c",
+      "status": "draft",
+      "message": "Mock scenario 'Initial engineering scenario' prepared in memory only."
+    },
+    "error": null,
+    "all_constraints_matched": false
+  },
+  {
+    "scenario_id": "H03",
+    "scenario_name": "Hill-start performance",
+    "objective": "Evaluate autonomous vehicle hill-start performance with uphill road gradients of 5, 10 and 15 percent and vehicle masses of 1200, 1600 and 2000 kg.",
+    "mode": "llm",
+    "model": "gemini-3.1-flash-lite",
+    "success": true,
+    "valid": true,
+    "validation_errors": [],
+    "response_time_seconds": 1.8861,
+    "parameter_count": 2,
+    "metric_count": 4,
+    "number_of_runs": 27,
+    "draft": {
+      "objective": "Evaluate autonomous vehicle hill-start performance with uphill road gradients of 5, 10 and 15 percent and vehicle masses of 1200, 1600 and 2000 kg.",
+      "scenario": {
+        "name": "Hill-Start Performance Evaluation",
+        "environment": "Closed Test Track - Uphill Slope",
+        "weather": "Clear",
+        "road_surface": "Asphalt (dry)",
+        "traffic_level": "None"
+      },
+      "parameter_ranges": {
+        "Road Gradient (%)": [
+          5.0,
+          10.0,
+          15.0
+        ],
+        "Vehicle Mass (kg)": [
+          1200.0,
+          1600.0,
+          2000.0
+        ]
+      },
+      "evaluation_metrics": [
+        "Time to start movement (s)",
+        "Peak slip ratio (%)",
+        "Maximum rollback distance (cm)",
+        "Jerk (m/s^3)"
+      ],
+      "number_of_runs": 27
+    },
+    "mock_scenario": {
+      "mock_scenario_id": "88d413ef-e63f-4750-aadf-cf2b6c5e7b49",
+      "status": "draft",
+      "message": "Mock scenario 'Hill-Start Performance Evaluation' prepared in memory only."
+    },
+    "error": null,
+    "worker_elapsed_seconds": 4.2629,
+    "all_constraints_matched": true
+  }
+]
