@@ -11,12 +11,10 @@ future Simulation Hub and is not required to run the foundation.
 ## Development status
 
 F9 — Engineering Foundation establishes the application structure, local services, provisional
-contracts, documentation, tests, and CI. The current backend implements health and readiness
-only. The Experiment, Scenario, Run, Telemetry, and Simulation Hub contracts are provisional;
-they do not imply CRUD endpoints, business tables, or simulator execution.
-
-F9 does not implement experiment management, AI agents, evaluation, or real simulator
-integrations.
+contracts, documentation, tests, and CI. The backend implements health, readiness and
+the [persistent Experiment Draft API](docs/api/experiment-v1.md). The API requires a
+configured development engineer. The frontend remains in demo mode by default.
+Approval, evaluation and simulator execution are outside this slice.
 
 ## Repository structure
 

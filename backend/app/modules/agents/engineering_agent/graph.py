@@ -1,4 +1,4 @@
-from typing import Any, NotRequired, TypedDict
+from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
@@ -6,11 +6,20 @@ from app.modules.agents.engineering_agent.schemas import ExperimentDraft, Scenar
 from app.modules.agents.engineering_agent.tools import create_scenario, validate_experiment
 
 
-class EngineeringAgentState(TypedDict):
+class EngineeringAgentState(TypedDict, total=False):
+    """Partial state accepted before the graph validates the request."""
+
     objective: str
-    draft: NotRequired[dict[str, Any]]
-    validation: NotRequired[dict[str, Any]]
-    scenario: NotRequired[dict[str, Any] | None]
+    draft: dict[str, Any]
+    validation: dict[str, Any]
+    scenario: dict[str, Any] | None
+
+
+class EngineeringAgentResult(TypedDict):
+    objective: str
+    draft: dict[str, Any]
+    validation: dict[str, Any]
+    scenario: dict[str, Any] | None
 
 
 def understand_request(state: EngineeringAgentState) -> dict[str, Any]:
@@ -25,6 +34,8 @@ def understand_request(state: EngineeringAgentState) -> dict[str, Any]:
 
 def plan_experiment(state: EngineeringAgentState) -> dict[str, Any]:
     """Use deterministic offline templates to prepare an experiment draft."""
+    if "objective" not in state:
+        raise KeyError("objective")
     objective = state["objective"]
     is_wet_braking = "brak" in objective.lower() and (
         "wet" in objective.lower() or "rain" in objective.lower()
@@ -67,14 +78,20 @@ def plan_experiment(state: EngineeringAgentState) -> dict[str, Any]:
 
 
 def validate_plan(state: EngineeringAgentState) -> dict[str, Any]:
+    if "draft" not in state:
+        raise KeyError("draft")
     draft = ExperimentDraft.model_validate(state["draft"])
     result = validate_experiment(draft)
     return {"validation": result.model_dump()}
 
 
 def prepare_mock_scenario(state: EngineeringAgentState) -> dict[str, Any]:
+    if "validation" not in state:
+        raise KeyError("validation")
     if not state["validation"]["valid"]:
         return {"scenario": None}
+    if "draft" not in state:
+        raise KeyError("draft")
     draft = ExperimentDraft.model_validate(state["draft"])
     result = create_scenario(draft)
     return {"scenario": result.model_dump()}
@@ -99,6 +116,12 @@ def build_engineering_agent():
 engineering_agent = build_engineering_agent()
 
 
-def create_experiment_draft(objective: str) -> EngineeringAgentState:
+def create_experiment_draft(objective: str) -> EngineeringAgentResult:
     """Run the offline Engineering Agent workflow for one engineer request."""
-    return engineering_agent.invoke({"objective": objective})
+    result = engineering_agent.invoke({"objective": objective})
+    return EngineeringAgentResult(
+        objective=result["objective"],
+        draft=result["draft"],
+        validation=result["validation"],
+        scenario=result["scenario"],
+    )

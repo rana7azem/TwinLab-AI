@@ -2,7 +2,30 @@
 
 [Canonical JSON Schema](../../contracts/api/v1/experiment.schema.json) · [Pydantic models](../../backend/app/api/v1/experiments.py) · [TypeScript](../../frontend/src/lib/experimentApi.ts) · [Shared examples](../../contracts/api/v1/fixtures/experiment)
 
-Scope is Draft exchange. No HTTP operations or storage exist. This replaces the unpublished provisional Experiment shape before release. It follows Milestone 5 FR-06–16, FR-19–24 and Appendix B, ERD 02A and sequences 04A/B referenced in the [Task 01 audit](../architecture/f9-task-01-experiment-audit.md). Field spellings and request envelopes are API design choices.
+The FastAPI Draft endpoints persist specifications in PostgreSQL. Design references include Milestone 5 FR-06–16, FR-19–24 and Appendix B, ERD 02A and sequences 04A/B in the [Task 01 audit](../architecture/f9-task-01-experiment-audit.md).
+
+## HTTP operations
+
+Configure [PostgreSQL](../architecture/postgres-local-development.md) and an [existing development engineer](../architecture/f9-task-03-persistence.md#local-development-identity) in the backend process. All operations require APP_ENV=development and DEVELOPMENT_ENGINEER_ID. Restart the process after changing settings. The configured actor is shared by local callers. There is no authentication or per-user access control.
+
+| Method and path | Request | Response |
+| --- | --- | --- |
+| POST /api/v1/experiments | ExperimentDraft | 201 ExperimentResponse and Location pointing to the new resource |
+| GET /api/v1/experiments?limit=25&offset=0 | No body | 200 array of ExperimentResponse, empty past the end |
+| GET /api/v1/experiments/{id} | Lowercase canonical UUID | 200 ExperimentResponse |
+| PUT /api/v1/experiments/{id} | ReplaceExperimentDraft | 200 ExperimentResponse with the current revision |
+
+List order is descending createdAt, then descending id. The default limit is 25, allowed range 1–100. Offset defaults to zero and must be a nonnegative signed 64-bit integer. Pages can shift when concurrent inserts occur.
+
+Use the POST example below, then GET its Location. Send the replacement example to the same URI. The first changed replacement returns version 2. Repeating that request with expectedSpecificationVersion 1 returns HTTP 409, even if the content now matches.
+
+```json
+{"status":"http_error","detail":{"code":"version_conflict","requestedVersion":1,"currentVersion":2}}
+```
+
+Refresh the resource and reconcile changes before resubmitting. Sending identical content with the current version returns the existing resource without a new revision, timestamp or audit event.
+
+Other errors include 404 experiment_not_found, 422 validation_error with detail entries containing loc, type and msg, and 503 development_identity_unavailable, database_unavailable or experiment_storage_unavailable. A 422 response omits submitted values. Never send identity, status, timestamps or other response metadata in a write.
 
 ## Which shape to validate
 
@@ -10,7 +33,7 @@ The schema root resolves to ExperimentResponse. For requests resolve the indicat
 
 | Schema fragment | Purpose | Required keys |
 | --- | --- | --- |
-| #/$defs/ExperimentDraft | Proposed manual create | specification |
+| #/$defs/ExperimentDraft | Manual create | specification |
 | #/$defs/ReplaceExperimentDraft | Full replacement of editable content | specification, expectedSpecificationVersion |
 | #/$defs/ExperimentResponse | Persisted Experiment, including one still in DRAFT | All response fields shown below |
 | #/$defs/ScenarioDraft | Embedded input, no ID | name, parameterDefinition |
@@ -21,7 +44,7 @@ A minimal create request follows. The scenario array may be empty during draftin
 {"specification":{"objective":"Study stopping distance","scenarios":[]}}
 ```
 
-A complete replacement request supplies the last observed positive version. A future service must reject stale writes. Missing optional fields in a replacement are removed.
+A complete replacement request supplies the last observed positive version. Missing optional fields in a replacement are removed.
 
 ```json
 {
@@ -63,7 +86,7 @@ Example response for the minimal create request:
 
 ## Server fields and lifecycle
 
-id and createdBy are the resource and authenticated creator UUIDs. sourceType is manual, ai_drafted, red_team_candidate or follow_up. sourceExperimentId is a UUID for linked experiments and null for originals. failureCategory is nonblank text or null. Both nullable keys must be present. UUIDs use lowercase canonical hyphenated spelling. createdAt and updatedAt are UTC RFC 3339 strings with uppercase T and Z and optional fractional seconds. Future persistence must preserve creation time and prevent modification times preceding it.
+id and createdBy are the resource and configured creator UUIDs. sourceType is manual, ai_drafted, red_team_candidate or follow_up. This API creates manual originals only. sourceExperimentId is a UUID for linked experiments and null for originals. failureCategory is nonblank text or null. Both nullable keys must be present. UUIDs use lowercase canonical hyphenated spelling. createdAt and updatedAt are UTC RFC 3339 strings with uppercase T and Z and optional fractional seconds. Replacements preserve creation time.
 
 | status | Meaning |
 | --- | --- |
@@ -85,7 +108,7 @@ Use Draft 2020-12 **with format assertions enabled**, including calendar checkin
 
 - API v1 identifies the wire contract. Coordinate breaking changes with a new endpoint major and schema ID. Review optional additions with strict readers before rollout.
 - schemaVersion identifies the specification definition, currently schema:experiment@1. A changed definition must have its own identifier.
-- specificationVersion identifies a revision within one Experiment, starting at 1. A content change advances it and must invalidate prior validation and approval. The server checks expectedSpecificationVersion against the current revision. Exact change normalization remains open.
-- A snapshot is the actual content for a revision. A revision number or digest cannot reconstruct it. Historical retention, duration, location, hashing and storage strategy remain undecided. No snapshot store is implied.
+- specificationVersion identifies a revision within one Experiment, starting at 1. A content change advances it. The server checks expectedSpecificationVersion against the current revision before comparing the complete specification.
+- PostgreSQL stores immutable snapshots indefinitely in the pilot. See [Task 03](../architecture/f9-task-03-persistence.md) for canonical hashing and retention.
 
 Regenerate types from the repository root with `python scripts/experiment_types.py`. Verify with `python scripts/experiment_types.py --check`. Run `python -m pytest tests/test_experiment_contract.py` from backend in its environment. Both validators consume the same fixture files. The filename prefix selects the operation and parent directory gives the expected outcome. Frontend lint and build type-check the generated file.

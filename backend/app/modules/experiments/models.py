@@ -85,7 +85,7 @@ class ExperimentSpecificationVersion(Base):
     )
     specification_version: Mapped[int] = mapped_column(primary_key=True)
     schema_version: Mapped[str]
-    specification: Mapped[dict] = mapped_column(JSONB)
+    specification: Mapped[dict[str, object]] = mapped_column(JSONB)
     specification_definition_hash: Mapped[str] = mapped_column(
         sa.String(64), server_default=sa.FetchedValue()
     )
@@ -124,7 +124,7 @@ class ScenarioInstance(Base):
     instance_id: Mapped[Identifier]
     scenario_id: Mapped[UUID] = mapped_column(sa.ForeignKey("scenario.scenario_id"))
     instance_number: Mapped[int]
-    parameter_values: Mapped[dict] = mapped_column(JSONB)
+    parameter_values: Mapped[dict[str, object]] = mapped_column(JSONB)
 
 
 class AuditEvent(Base):
@@ -154,5 +154,5 @@ class AuditEvent(Base):
     actor_type: Mapped[str]
     actor_identity: Mapped[str]
     event_type: Mapped[str]
-    event_details: Mapped[dict] = mapped_column(JSONB)
+    event_details: Mapped[dict[str, object]] = mapped_column(JSONB)
     occurred_at: Mapped[Timestamp]

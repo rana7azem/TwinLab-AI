@@ -2,23 +2,20 @@
 
 import hashlib
 import json
-import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
 from threading import Barrier
 from uuid import uuid4
 
+import psycopg
 import pytest
 import sqlalchemy as sa
-from alembic.migration import MigrationContext
-from alembic.script import ScriptDirectory
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.api.v1.experiments import ExperimentDraft
 from app.core.config import Settings
-from app.core.database import get_engine, verify_test_database
 from app.modules.experiments.identity import development_engineer
 from app.modules.experiments.models import (
     AuditEvent,
@@ -32,23 +29,18 @@ from app.modules.experiments.models import ExperimentSpecificationVersion as Rev
 FIXTURES = Path(__file__).resolve().parents[2] / "contracts/api/v1/fixtures/experiment/valid"
 
 
-@pytest.fixture(scope="module")
-def engine():
-    if os.getenv("TWINLAB_POSTGRES_TESTS") != "1":
-        pytest.skip("Set TWINLAB_POSTGRES_TESTS=1 on a dedicated migrated database")
-    db = get_engine()
-    with db.connect() as connection:
-        verify_test_database(connection)
-        scripts = ScriptDirectory(str(Path(__file__).resolve().parents[1] / "migrations"))
-        if MigrationContext.configure(connection).get_current_heads() != tuple(scripts.get_heads()):
-            pytest.fail("Migrate twinlab_test with the test flag enabled before running pytest")
-    return db
-
-
 @pytest.fixture
 def session(engine):
     with Session(engine) as db:
         yield db
+
+
+def sqlstate(error: IntegrityError) -> str:
+    driver_error = error.orig
+    assert isinstance(driver_error, psycopg.Error)
+    code = driver_error.sqlstate
+    assert code is not None
+    return code
 
 
 def snapshot(name="basic"):
@@ -91,7 +83,7 @@ def test_snapshot_scenario_audit_and_time(session):
     assert exp.specification_version == 2
     assert exp.updated_at >= exp.created_at
     assert exp.created_at.utcoffset() == timedelta(0)
-    assert session.get(Revision, (exp.experiment_id, 1)).specification == snapshot()
+    assert session.get_one(Revision, (exp.experiment_id, 1)).specification == snapshot()
     scenario = session.scalars(sa.select(Scenario).filter_by(experiment_id=exp.experiment_id)).one()
     assert scenario.specification_version == 2 and scenario.position == 0
     session.add(
@@ -163,7 +155,7 @@ def test_revision_integrity(session, number, name, code):
     exp = initial(session)
     with pytest.raises(IntegrityError) as error:
         append(session, exp, number, snapshot(name))
-    assert error.value.orig.sqlstate == code
+    assert sqlstate(error.value) == code
 
 
 def test_rollback(session):
@@ -189,7 +181,7 @@ def test_missing_instance_parent(session):
     )
     with pytest.raises(IntegrityError) as error:
         session.flush()
-    assert error.value.orig.sqlstate == "23503"
+    assert sqlstate(error.value) == "23503"
 
 
 def test_invalid_scenario_position(session):
@@ -208,18 +200,18 @@ def test_racing_writers(engine):
         try:
             with Session(engine) as db, db.begin():
                 db.execute(sa.text("SET LOCAL lock_timeout = '10s'"))
-                exp = db.get(Experiment, key)
+                exp = db.get_one(Experiment, key)
                 expected = exp.specification_version
                 barrier.wait()
                 append(db, exp, expected + 1, {"objective": objective, "scenarios": []})
             return "committed"
         except IntegrityError as exc:
-            return exc.orig.sqlstate
+            return sqlstate(exc)
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         assert sorted(pool.map(writer, ["A", "B"])) == ["23505", "committed"]
     with Session(engine) as db:
-        assert db.get(Experiment, key).specification_version == 2
-        assert db.get(Revision, (key, 1)).specification == snapshot()
-        assert db.get(Revision, (key, 2)).specification["objective"] in {"A", "B"}
+        assert db.get_one(Experiment, key).specification_version == 2
+        assert db.get_one(Revision, (key, 1)).specification == snapshot()
+        assert db.get_one(Revision, (key, 2)).specification["objective"] in {"A", "B"}
         assert len(db.scalars(sa.select(AuditEvent).filter_by(experiment_id=key)).all()) == 2

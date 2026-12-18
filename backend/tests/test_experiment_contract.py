@@ -3,6 +3,7 @@ import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
+from typing import get_args
 
 import pytest
 from jsonschema import Draft202012Validator, FormatChecker
@@ -123,11 +124,8 @@ def test_response_constraints(key, value):
 def test_enum_parity():
     for key, definition in (("status", "ExperimentStatus"), ("sourceType", "SourceType")):
         values = SCHEMA["$defs"][definition]["enum"]
-        assert set(
-            ExperimentResponse.model_fields[
-                "status" if key == "status" else "source_type"
-            ].annotation.__args__
-        ) == set(values)
+        field = ExperimentResponse.model_fields["status" if key == "status" else "source_type"]
+        assert set(get_args(field.annotation)) == set(values)
         for value in values:
             assert_contract("response", {**example("response-basic"), key: value}, True)
 

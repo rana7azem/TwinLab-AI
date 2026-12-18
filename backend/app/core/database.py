@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.core.config import get_settings
+from app.core.exceptions import DatabaseUnavailableError
 
 _engine: Engine | None = None
 _session_factory: sessionmaker[Session] | None = None
@@ -66,9 +67,12 @@ def get_engine() -> Engine:
 
 
 def get_session() -> Generator[Session, None, None]:
-    get_engine()
+    try:
+        get_engine()
+    except (RuntimeError, SQLAlchemyError) as exc:
+        raise DatabaseUnavailableError from exc
     if _session_factory is None:
-        raise RuntimeError("Database session factory is not initialized")
+        raise DatabaseUnavailableError
 
     with _session_factory() as session:
         yield session

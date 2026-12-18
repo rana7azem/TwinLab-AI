@@ -10,14 +10,17 @@ base URL from `VITE_API_BASE_URL` in its centralized API service.
 | --- | --- | --- | --- |
 | `GET` | `/api/v1/health` | `200` | Confirms the API process responds. |
 | `GET` | `/api/v1/health/ready` | `200` or `503` | Confirms database connectivity. |
+| `POST` | `/api/v1/experiments` | `201` | Save a manual Draft and return its Location. |
+| `GET` | `/api/v1/experiments?limit=25&offset=0` | `200` | List current resources newest first. |
+| `GET` | `/api/v1/experiments/{id}` | `200` | Read the current specification. |
+| `PUT` | `/api/v1/experiments/{id}` | `200` | Replace editable content at an expected revision. |
 
 Response shapes are captured in `contracts/api/v1/health.schema.json` and
 `contracts/api/v1/readiness.schema.json`. FastAPI publishes the current OpenAPI document at
 `/openapi.json` and interactive docs at `/docs`.
 
-The backend currently implements no Experiment, Scenario, Run, or Telemetry endpoints. Their
-schemas describe payloads only. [Experiment v1](experiment-v1.md) defines Draft request
-and persisted response shapes ahead of any HTTP implementation.
+See [Experiment v1](experiment-v1.md) for examples and development identity requirements.
+Scenario, Run and Telemetry endpoints remain unavailable. Keep the demo UI in mock mode.
 
 ## Request and response conventions
 
@@ -32,8 +35,7 @@ and persisted response shapes ahead of any HTTP implementation.
 
 Current handled error responses use `{ "status": "http_error", "detail": ... }` for HTTP
 errors and `{ "status": "validation_error", "detail": [...] }` for request validation errors.
-Authentication, authorization, pagination, resource CRUD, and a general error taxonomy have
-not been designed.
+Authentication and authorization remain outside the development Draft API.
 
 ## Provisional resource contracts
 
