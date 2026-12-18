@@ -114,7 +114,7 @@ export const DashboardPage: React.FC = () => {
                   size="sm"
                   onClick={() => {
                     startLocalUnsavedDraft();
-                    navigate('/experiments');
+                    navigate('/experiments?mode=demo');
                   }}
                 >
                   <FlaskConical className="w-3.5 h-3.5" />
@@ -219,7 +219,7 @@ export const DashboardPage: React.FC = () => {
               type="button"
               onClick={() => {
                 setStudioFocusMode(true);
-                navigate('/experiments');
+                navigate('/experiments?mode=demo');
               }}
               className="text-slate-300 hover:text-white inline-flex items-center gap-1 cursor-pointer"
             >
@@ -323,7 +323,7 @@ export const DashboardPage: React.FC = () => {
                 actionLabel="New Experiment Draft"
                 onAction={() => {
                   startLocalUnsavedDraft();
-                  navigate('/experiments');
+                  navigate('/experiments?mode=demo');
                 }}
               />
             </div>

@@ -1,11 +1,24 @@
 import React from 'react';
 import { ListChecks, Sliders } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { Button } from '../../components/ui/Primitives';
+import { isLiveRegistry } from '../../services/api';
 import { useTwinLab } from '../../hooks/useTwinLab';
 import { ExperimentsRegistryView } from './components/ExperimentsRegistryView';
 import { ExperimentStudioView } from './components/ExperimentStudioView';
 
+const LiveExperiments = React.lazy(() => import('./components/LiveExperiments'));
+
 export const ExperimentsPage: React.FC = () => {
   const { activeExperiment, studioFocusMode, setStudioFocusMode } = useTwinLab();
+  const [params, setParams] = useSearchParams();
+  if (isLiveRegistry(params)) {
+    return (
+      <React.Suspense fallback={<p role="status">Loading live workspace…</p>}>
+        <LiveExperiments />
+      </React.Suspense>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -32,6 +45,7 @@ export const ExperimentsPage: React.FC = () => {
             <span>Experiment Studio ({activeExperiment?.code ?? 'New'})</span>
           </button>
         </div>
+        <Button size="sm" onClick={() => setParams({ mode: 'live' })}>Open live Registry</Button>
       </div>
 
       {studioFocusMode ? <ExperimentStudioView /> : <ExperimentsRegistryView />}

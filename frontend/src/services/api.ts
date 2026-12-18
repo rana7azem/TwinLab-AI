@@ -1,8 +1,12 @@
 export const API_BASE_URL: string =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
+  import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
 
-export const USE_MOCK_DATA: boolean =
-  import.meta.env.VITE_USE_MOCK_DATA !== 'false';
+// The legacy workspace requires several APIs that do not yet exist.
+export const USE_MOCK_DATA: boolean = true;
+export function isLiveRegistry(params: URLSearchParams) {
+  const defaultMode = import.meta.env?.VITE_USE_MOCK_DATA === 'false' ? 'live' : 'demo';
+  return (params.get('mode') ?? defaultMode) === 'live';
+}
 
 const DEFAULT_TIMEOUT_MS = 15000;
 

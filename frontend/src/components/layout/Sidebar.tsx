@@ -1,5 +1,6 @@
 import React from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { isLiveRegistry } from '../../services/api';
 import {
   Activity,
   BarChart3,
@@ -56,6 +57,8 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
   const navigate = useNavigate();
+  const { pathname, search } = useLocation();
+  const live = pathname === '/experiments' && isLiveRegistry(new URLSearchParams(search));
   const { isMockMode, loadError, experiments, activeExperiment, setActiveExperimentId, setStudioFocusMode } =
     useTwinLab();
 
@@ -93,6 +96,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
       </div>
 
       {/* Active Experiment Context Switcher */}
+      {live ? <div className="p-4 text-xs text-cyan-300">Live drafts · Other tools use demo data</div> :
       <div className="px-4 py-3.5 border-b border-slate-800/80 bg-[#0C121D]">
         <label htmlFor="active-exp-select" className="block text-[11px] font-medium text-slate-400 mb-1.5">
           Active Experiment Context
@@ -122,7 +126,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
             </span>
           </div>
         )}
-      </div>
+      </div>}
 
       {/* Navigation Groups */}
       <nav aria-label="Primary Engineering Navigation" className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
@@ -131,11 +135,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
             <div className="px-2.5 mb-1.5 text-[11px] font-medium text-slate-500">{group.label}</div>
             <ul className="space-y-0.5">
               {group.items.map(({ to, label, Icon }) => {
-                const showApprovalHint = to === '/experiments' && pendingApprovalsCount > 0;
+                const showApprovalHint = !live && to === '/experiments' && pendingApprovalsCount > 0;
                 return (
                   <li key={to}>
                     <NavLink
-                      to={to}
+                      to={live && to === '/experiments' ? '/experiments?mode=live' : to}
                       end={to === '/'}
                       onClick={() => {
                         if (to === '/experiments') {
@@ -179,7 +183,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
       {/* Honest Boundary Footer */}
       <div className="px-4 py-3 border-t border-slate-800/90 text-[11px] text-slate-400 space-y-0.5">
         <div className="text-slate-300 font-medium">
-          {loadError ? 'Backend Disconnected' : isMockMode ? 'Demo Service Mode' : 'Live FastAPI Backend'}
+          {live ? 'Live Experiment API' : loadError ? 'Backend Disconnected' : isMockMode ? 'Demo Service Mode' : 'Live FastAPI Backend'}
         </div>
         <div>CARLA / ROS2 / VSI runner offline</div>
       </div>

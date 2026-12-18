@@ -1,5 +1,6 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { isLiveRegistry } from '../../services/api';
 import { Bot, Menu, Plus } from 'lucide-react';
 import { useTwinLab } from '../../hooks/useTwinLab';
 import { Button } from '../ui/Primitives';
@@ -11,6 +12,8 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ currentTitle, onOpenMobileMenu }) => {
   const navigate = useNavigate();
+  const { pathname, search } = useLocation();
+  const live = pathname === '/experiments' && isLiveRegistry(new URLSearchParams(search));
   const { activeExperiment, agentDrawerOpen, toggleAgentDrawer, setStudioFocusMode } = useTwinLab();
 
   return (
@@ -33,7 +36,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTitle, onOpenMobileMenu }
         </div>
       </div>
 
-      <div className="hidden md:flex items-center gap-5 text-xs text-slate-400 shrink-0">
+      {!live && <div className="hidden md:flex items-center gap-5 text-xs text-slate-400 shrink-0">
         <span className="whitespace-nowrap">
           Context: <strong className="text-slate-200 font-mono">{activeExperiment?.code ?? '—'}</strong>
         </span>
@@ -41,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTitle, onOpenMobileMenu }
           ·
         </span>
         <span className="whitespace-nowrap">CARLA / VSI: Disconnected</span>
-      </div>
+      </div>}
 
       <div className="flex items-center gap-2.5 shrink-0">
         <Button
@@ -58,8 +61,12 @@ export const Header: React.FC<HeaderProps> = ({ currentTitle, onOpenMobileMenu }
           variant="primary"
           size="sm"
           onClick={() => {
+            if (isLiveRegistry(new URLSearchParams(search))) {
+              navigate('/experiments?mode=live&draft=new');
+              return;
+            }
             setStudioFocusMode(true);
-            navigate('/experiments');
+            navigate('/experiments?mode=demo');
           }}
         >
           <Plus className="w-3.5 h-3.5" />

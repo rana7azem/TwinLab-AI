@@ -17,7 +17,7 @@ export function useTwinLabNavigation() {
     (experimentId: string) => {
       setActiveExperimentId(experimentId);
       setStudioFocusMode(true);
-      navigate('/experiments');
+      navigate('/experiments?mode=demo');
     },
     [navigate, setActiveExperimentId, setStudioFocusMode]
   );
@@ -56,7 +56,7 @@ export function useTwinLabNavigation() {
       if (!created) return;
       setActiveExperimentId(created.id);
       setStudioFocusMode(true);
-      navigate('/experiments');
+      navigate('/experiments?mode=demo');
     },
     [createDraftExperiment, navigate, setActiveExperimentId, setStudioFocusMode]
   );

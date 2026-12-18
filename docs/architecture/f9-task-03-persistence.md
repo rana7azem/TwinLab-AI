@@ -39,7 +39,9 @@ ON CONFLICT (identity_key) DO NOTHING;
 SELECT user_id FROM app_user WHERE identity_key = :'local_key';
 ```
 
-Set APP_ENV=development and DEVELOPMENT_ENGINEER_ID to the returned UUID in the backend process environment. For Docker inject the variables into the backend container explicitly. The development_engineer helper looks up the existing row and refuses missing, unknown or non-development configuration. This is a local selection mechanism only. No accounts were seeded and no authentication is implemented.
+Use this procedure only for the local development database. Reuse the same key (for example `local:engineer`) on subsequent runs. Set `APP_ENV=development` and `DEVELOPMENT_ENGINEER_ID` to the returned UUID in the ignored repository root `.env`. Keep the UUID setting absent until provisioned. Compose now forwards this setting because its interpolation file alone does not inject it into the backend. Apply changed environment values with `docker compose up -d --no-deps --no-build --wait backend` from the repository root. A simple restart retains the old environment.
+
+The development_engineer helper looks up the existing row and refuses missing, unknown or non-development configuration. No accounts are automatically seeded and no authentication is implemented.
 
 ## Migration and verification
 
