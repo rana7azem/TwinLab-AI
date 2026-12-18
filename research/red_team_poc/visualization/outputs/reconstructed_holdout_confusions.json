@@ -1,0 +1,613 @@
+{
+  "metadata": {
+    "study": "final_30_paired_seed_v1",
+    "study_status": "Internal synthetic development study \u2014 formal research protocol approval pending.",
+    "workflow_artifacts_sha256": "93deb3cd10947a6655159157eb7ecbe5f9e038378339608dbca6096057ac2484",
+    "holdout_resolution": [
+      31,
+      31
+    ],
+    "class_order": [
+      "SAFE",
+      "WARNING",
+      "FAILURE"
+    ],
+    "reconstruction": "per-trial GPC replay on frozen synthetic reference holdout",
+    "recorded_source_sha256": {
+      "research\\red_team_poc\\run_adaptive_comparison.py": "acc1138571c7bbd734fcdd458b0ded37aed5a5b527d0aa67208a9fc030f499d3",
+      "backend\\pyproject.toml": "d5343b44293303da8c4d1a7fc4ce54949ff473a6cbfbeda6499d3b8dd4ed1ba2",
+      "backend\\app\\modules\\agents\\red_team\\algorithms\\gpc.py": "af58f66859ee854ef17ed837c2928af0a1cbeb22f5a24e2ce62170d685000017",
+      "backend\\app\\modules\\agents\\red_team\\algorithms\\gpc_model.py": "257a314c346ef5755f911409bf009fe32424a5c60901df8d2e9a6e9d32377d14",
+      "backend\\app\\modules\\agents\\red_team\\algorithms\\acquisition.py": "189e490494f0bc857f6c429ebf518713ef28969b4f142f5cf29dda9d99670eb6",
+      "backend\\app\\modules\\agents\\red_team\\algorithms\\sampling.py": "eee79f98089671c4abbd235bc529cbe8dc23a5b7d2d4078e523690ad0e699198",
+      "backend\\app\\modules\\agents\\red_team\\application\\estimation.py": "d04832c869fab01186b59524519707740304e0c031e977e8636cb6dbb1df806e",
+      "backend\\app\\modules\\agents\\red_team\\application\\service.py": "dded97a9add6e274f722e0778d925c191f540a2dffff87bbe79982335fadb595",
+      "research\\red_team_poc\\holdout.py": "7ce714a9e81a3497284b409ca1a7ca5418d533711a4a59a7a542591cf1f941cb"
+    },
+    "recorded_libraries": {
+      "python": "3.12.10",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit_learn": "1.10.0"
+    }
+  },
+  "trials_replayed": 720,
+  "matrices": [
+    {
+      "benchmark": "linear",
+      "budget": 20,
+      "strategy": "random",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          9075,
+          1095,
+          0
+        ],
+        [
+          1055,
+          10350,
+          775
+        ],
+        [
+          0,
+          1071,
+          5409
+        ]
+      ]
+    },
+    {
+      "benchmark": "linear",
+      "budget": 20,
+      "strategy": "grid",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          9600,
+          570,
+          0
+        ],
+        [
+          870,
+          11010,
+          300
+        ],
+        [
+          0,
+          270,
+          6210
+        ]
+      ]
+    },
+    {
+      "benchmark": "linear",
+      "budget": 20,
+      "strategy": "gpc_uncertainty",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          9135,
+          1035,
+          0
+        ],
+        [
+          568,
+          10943,
+          669
+        ],
+        [
+          0,
+          1201,
+          5279
+        ]
+      ]
+    },
+    {
+      "benchmark": "linear",
+      "budget": 20,
+      "strategy": "gpc_boundary",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          9400,
+          770,
+          0
+        ],
+        [
+          623,
+          11143,
+          414
+        ],
+        [
+          0,
+          690,
+          5790
+        ]
+      ]
+    },
+    {
+      "benchmark": "linear",
+      "budget": 40,
+      "strategy": "random",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          9636,
+          534,
+          0
+        ],
+        [
+          666,
+          11175,
+          339
+        ],
+        [
+          0,
+          669,
+          5811
+        ]
+      ]
+    },
+    {
+      "benchmark": "linear",
+      "budget": 40,
+      "strategy": "grid",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          9930,
+          240,
+          0
+        ],
+        [
+          270,
+          11910,
+          0
+        ],
+        [
+          0,
+          480,
+          6000
+        ]
+      ]
+    },
+    {
+      "benchmark": "linear",
+      "budget": 40,
+      "strategy": "gpc_uncertainty",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          9626,
+          544,
+          0
+        ],
+        [
+          170,
+          11770,
+          240
+        ],
+        [
+          0,
+          1101,
+          5379
+        ]
+      ]
+    },
+    {
+      "benchmark": "linear",
+      "budget": 40,
+      "strategy": "gpc_boundary",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          9996,
+          174,
+          0
+        ],
+        [
+          108,
+          11971,
+          101
+        ],
+        [
+          0,
+          168,
+          6312
+        ]
+      ]
+    },
+    {
+      "benchmark": "linear",
+      "budget": 60,
+      "strategy": "random",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          9784,
+          386,
+          0
+        ],
+        [
+          416,
+          11471,
+          293
+        ],
+        [
+          0,
+          511,
+          5969
+        ]
+      ]
+    },
+    {
+      "benchmark": "linear",
+      "budget": 60,
+      "strategy": "grid",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          9870,
+          300,
+          0
+        ],
+        [
+          150,
+          11820,
+          210
+        ],
+        [
+          0,
+          60,
+          6420
+        ]
+      ]
+    },
+    {
+      "benchmark": "linear",
+      "budget": 60,
+      "strategy": "gpc_uncertainty",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          9963,
+          207,
+          0
+        ],
+        [
+          51,
+          11999,
+          130
+        ],
+        [
+          0,
+          739,
+          5741
+        ]
+      ]
+    },
+    {
+      "benchmark": "linear",
+      "budget": 60,
+      "strategy": "gpc_boundary",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          10128,
+          42,
+          0
+        ],
+        [
+          30,
+          12132,
+          18
+        ],
+        [
+          0,
+          43,
+          6437
+        ]
+      ]
+    },
+    {
+      "benchmark": "nonlinear",
+      "budget": 20,
+      "strategy": "random",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          5164,
+          853,
+          703
+        ],
+        [
+          1881,
+          2083,
+          2426
+        ],
+        [
+          1222,
+          2516,
+          11982
+        ]
+      ]
+    },
+    {
+      "benchmark": "nonlinear",
+      "budget": 20,
+      "strategy": "grid",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          6150,
+          570,
+          0
+        ],
+        [
+          2970,
+          1860,
+          1560
+        ],
+        [
+          360,
+          0,
+          15360
+        ]
+      ]
+    },
+    {
+      "benchmark": "nonlinear",
+      "budget": 20,
+      "strategy": "gpc_uncertainty",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          4388,
+          2061,
+          271
+        ],
+        [
+          1256,
+          3112,
+          2022
+        ],
+        [
+          469,
+          3009,
+          12242
+        ]
+      ]
+    },
+    {
+      "benchmark": "nonlinear",
+      "budget": 20,
+      "strategy": "gpc_boundary",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          5242,
+          1203,
+          275
+        ],
+        [
+          1693,
+          2384,
+          2313
+        ],
+        [
+          868,
+          2114,
+          12738
+        ]
+      ]
+    },
+    {
+      "benchmark": "nonlinear",
+      "budget": 40,
+      "strategy": "random",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          5939,
+          746,
+          35
+        ],
+        [
+          2050,
+          2831,
+          1509
+        ],
+        [
+          149,
+          1323,
+          14248
+        ]
+      ]
+    },
+    {
+      "benchmark": "nonlinear",
+      "budget": 40,
+      "strategy": "grid",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          6720,
+          0,
+          0
+        ],
+        [
+          3420,
+          2880,
+          90
+        ],
+        [
+          0,
+          0,
+          15720
+        ]
+      ]
+    },
+    {
+      "benchmark": "nonlinear",
+      "budget": 40,
+      "strategy": "gpc_uncertainty",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          3978,
+          2742,
+          0
+        ],
+        [
+          266,
+          5852,
+          272
+        ],
+        [
+          0,
+          1566,
+          14154
+        ]
+      ]
+    },
+    {
+      "benchmark": "nonlinear",
+      "budget": 40,
+      "strategy": "gpc_boundary",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          5850,
+          835,
+          35
+        ],
+        [
+          1870,
+          3493,
+          1027
+        ],
+        [
+          422,
+          657,
+          14641
+        ]
+      ]
+    },
+    {
+      "benchmark": "nonlinear",
+      "budget": 60,
+      "strategy": "random",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          6207,
+          513,
+          0
+        ],
+        [
+          1910,
+          3318,
+          1162
+        ],
+        [
+          12,
+          882,
+          14826
+        ]
+      ]
+    },
+    {
+      "benchmark": "nonlinear",
+      "budget": 60,
+      "strategy": "grid",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          6720,
+          0,
+          0
+        ],
+        [
+          3420,
+          570,
+          2400
+        ],
+        [
+          0,
+          0,
+          15720
+        ]
+      ]
+    },
+    {
+      "benchmark": "nonlinear",
+      "budget": 60,
+      "strategy": "gpc_uncertainty",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          2208,
+          4512,
+          0
+        ],
+        [
+          65,
+          6260,
+          65
+        ],
+        [
+          0,
+          1125,
+          14595
+        ]
+      ]
+    },
+    {
+      "benchmark": "nonlinear",
+      "budget": 60,
+      "strategy": "gpc_boundary",
+      "n_seed_fits": 30,
+      "holdout_samples_per_fit": 961,
+      "counts": [
+        [
+          6334,
+          381,
+          5
+        ],
+        [
+          916,
+          5065,
+          409
+        ],
+        [
+          114,
+          556,
+          15050
+        ]
+      ]
+    }
+  ]
+}

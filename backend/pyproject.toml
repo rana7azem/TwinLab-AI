@@ -20,6 +20,9 @@ test = [
   "ruff>=0.9,<1",
   "jsonschema>=4.23,<5",
 ]
+red-team-ml = [
+  "scikit-learn>=1.5,<2",
+]
 
 [build-system]
 requires = ["setuptools>=75,<80"]
@@ -29,8 +32,8 @@ build-backend = "setuptools.build_meta"
 include = ["app*"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["."]
+testpaths = ["tests", "app/modules/agents/red_team/tests"]
+pythonpath = [".", ".."]
 addopts = "-q"
 
 [tool.ruff]

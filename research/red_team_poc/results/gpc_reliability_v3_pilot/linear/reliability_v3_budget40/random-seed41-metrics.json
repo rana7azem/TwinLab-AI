@@ -1,0 +1,123 @@
+{
+  "provenance": "SYNTHETIC",
+  "benchmark": "linear",
+  "benchmark_version": "synthetic-2d-v1",
+  "strategy": "random",
+  "strategy_version": "1.0",
+  "seed": 41,
+  "parameter_space": {
+    "x1_bounds": [
+      0.0,
+      1.0
+    ],
+    "x2_bounds": [
+      0.0,
+      1.0
+    ],
+    "version": "normalized-2d-v1"
+  },
+  "budget": 40,
+  "initial_training_budget": 0,
+  "warmup_configuration": null,
+  "budget_consumed": 40,
+  "observation_count": 40,
+  "termination_reason": "BUDGET_EXHAUSTED",
+  "boundary_diagnostic_error": 0.13126619443733584,
+  "holdout_metrics": {
+    "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+    "benchmark_version": "synthetic-2d-v1",
+    "holdout_resolution": [
+      31,
+      31
+    ],
+    "sample_count": 961,
+    "macro_f1": 0.8933442136441406,
+    "balanced_accuracy": 0.8829175365260199,
+    "per_class_recall": {
+      "SAFE": 0.8761061946902655,
+      "WARNING": 0.9532019704433498,
+      "FAILURE": 0.8194444444444444
+    },
+    "log_loss": 0.5040471896172575,
+    "multiclass_brier_score": 0.25730523504360214
+  },
+  "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+  "model_configuration": {
+    "library": "scikit-learn",
+    "library_version": "1.10.0",
+    "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+    "classifier": "GaussianProcessClassifier",
+    "multi_class": "one_vs_rest",
+    "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+    "optimizer": "fmin_l_bfgs_b",
+    "n_restarts_optimizer": 0,
+    "max_iter_predict": 100,
+    "n_jobs": 1,
+    "class_order": [
+      "SAFE",
+      "WARNING",
+      "FAILURE"
+    ],
+    "random_state": 41,
+    "feature_normalization": "min-max from configured parameter bounds",
+    "training_observation_sequences": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "training_class_counts": {
+      "SAFE": 12,
+      "WARNING": 20,
+      "FAILURE": 8
+    },
+    "prediction_reliability": "TRAINED_NOT_VALIDATED"
+  },
+  "acquisition_configuration": null,
+  "acquisition_records": [],
+  "runtime_seconds": {
+    "workflow_including_adaptive_fits": 0.05969539999932749,
+    "final_holdout_scoring": 0.2441240000007383,
+    "total": 0.3038194000000658
+  },
+  "convergence_warning_count": 3,
+  "workflow_convergence_warning_count": 0,
+  "scoring_convergence_warning_count": 3,
+  "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+}

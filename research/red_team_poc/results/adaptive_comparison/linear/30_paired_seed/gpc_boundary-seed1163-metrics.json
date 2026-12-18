@@ -1,0 +1,484 @@
+{
+  "provenance": "SYNTHETIC",
+  "benchmark": "linear",
+  "benchmark_version": "synthetic-2d-v1",
+  "strategy": "gpc_boundary",
+  "strategy_version": "gpc-active-v1",
+  "seed": 1163,
+  "parameter_space": {
+    "x1_bounds": [
+      0.0,
+      1.0
+    ],
+    "x2_bounds": [
+      0.0,
+      1.0
+    ],
+    "version": "normalized-2d-v1"
+  },
+  "budget": 20,
+  "initial_training_budget": 5,
+  "budget_consumed": 20,
+  "observation_count": 20,
+  "termination_reason": "BUDGET_EXHAUSTED",
+  "boundary_diagnostic_error": 0.10558036916055866,
+  "holdout_metrics": {
+    "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+    "benchmark_version": "synthetic-2d-v1",
+    "holdout_resolution": [
+      31,
+      31
+    ],
+    "sample_count": 961,
+    "macro_f1": 0.9094936090550125,
+    "balanced_accuracy": 0.8971999812707777,
+    "per_class_recall": {
+      "SAFE": 0.9852507374631269,
+      "WARNING": 0.9285714285714286,
+      "FAILURE": 0.7777777777777778
+    },
+    "log_loss": 0.5342714151978213,
+    "multiclass_brier_score": 0.28278719931481433
+  },
+  "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+  "model_configuration": {
+    "library": "scikit-learn",
+    "library_version": "1.10.0",
+    "classifier": "GaussianProcessClassifier",
+    "multi_class": "one_vs_rest",
+    "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+    "optimizer": "fmin_l_bfgs_b",
+    "random_state": 1163,
+    "feature_normalization": "min-max from configured parameter bounds",
+    "training_observation_sequences": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "training_class_counts": {
+      "SAFE": 5,
+      "WARNING": 12,
+      "FAILURE": 3
+    },
+    "prediction_reliability": "TRAINED_NOT_VALIDATED"
+  },
+  "acquisition_configuration": "adjacent_class_probability_mass",
+  "acquisition_records": [
+    {
+      "candidate_sequence": 6,
+      "score": 0.2495266760082456,
+      "rationale": "Adjacent WARNING/FAILURE probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "class_counts": {
+        "SAFE": 1,
+        "WARNING": 3,
+        "FAILURE": 1
+      },
+      "prediction_reliability": "LOW_SAMPLE"
+    },
+    {
+      "candidate_sequence": 7,
+      "score": 0.24999931716230667,
+      "rationale": "Adjacent SAFE/WARNING probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "class_counts": {
+        "SAFE": 1,
+        "WARNING": 4,
+        "FAILURE": 1
+      },
+      "prediction_reliability": "LOW_SAMPLE"
+    },
+    {
+      "candidate_sequence": 8,
+      "score": 0.2499997874884562,
+      "rationale": "Adjacent SAFE/WARNING probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "class_counts": {
+        "SAFE": 2,
+        "WARNING": 4,
+        "FAILURE": 1
+      },
+      "prediction_reliability": "LOW_SAMPLE"
+    },
+    {
+      "candidate_sequence": 9,
+      "score": 0.24999903531402812,
+      "rationale": "Adjacent SAFE/WARNING probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "class_counts": {
+        "SAFE": 3,
+        "WARNING": 4,
+        "FAILURE": 1
+      },
+      "prediction_reliability": "LOW_SAMPLE"
+    },
+    {
+      "candidate_sequence": 10,
+      "score": 0.249999762192669,
+      "rationale": "Adjacent WARNING/FAILURE probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "class_counts": {
+        "SAFE": 3,
+        "WARNING": 5,
+        "FAILURE": 1
+      },
+      "prediction_reliability": "LOW_SAMPLE"
+    },
+    {
+      "candidate_sequence": 11,
+      "score": 0.2499999943222317,
+      "rationale": "Adjacent SAFE/WARNING probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "class_counts": {
+        "SAFE": 3,
+        "WARNING": 5,
+        "FAILURE": 2
+      },
+      "prediction_reliability": "LOW_SAMPLE"
+    },
+    {
+      "candidate_sequence": 12,
+      "score": 0.24999829326696726,
+      "rationale": "Adjacent WARNING/FAILURE probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "class_counts": {
+        "SAFE": 3,
+        "WARNING": 6,
+        "FAILURE": 2
+      },
+      "prediction_reliability": "LOW_SAMPLE"
+    },
+    {
+      "candidate_sequence": 13,
+      "score": 0.2499999760802688,
+      "rationale": "Adjacent SAFE/WARNING probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "class_counts": {
+        "SAFE": 3,
+        "WARNING": 7,
+        "FAILURE": 2
+      },
+      "prediction_reliability": "TRAINED_NOT_VALIDATED"
+    },
+    {
+      "candidate_sequence": 14,
+      "score": 0.2499994399259139,
+      "rationale": "Adjacent WARNING/FAILURE probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "class_counts": {
+        "SAFE": 4,
+        "WARNING": 7,
+        "FAILURE": 2
+      },
+      "prediction_reliability": "TRAINED_NOT_VALIDATED"
+    },
+    {
+      "candidate_sequence": 15,
+      "score": 0.24999977086950737,
+      "rationale": "Adjacent WARNING/FAILURE probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "class_counts": {
+        "SAFE": 4,
+        "WARNING": 7,
+        "FAILURE": 3
+      },
+      "prediction_reliability": "TRAINED_NOT_VALIDATED"
+    },
+    {
+      "candidate_sequence": 16,
+      "score": 0.24999986038413566,
+      "rationale": "Adjacent SAFE/WARNING probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "class_counts": {
+        "SAFE": 4,
+        "WARNING": 8,
+        "FAILURE": 3
+      },
+      "prediction_reliability": "TRAINED_NOT_VALIDATED"
+    },
+    {
+      "candidate_sequence": 17,
+      "score": 0.24999997731261842,
+      "rationale": "Adjacent WARNING/FAILURE probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "class_counts": {
+        "SAFE": 4,
+        "WARNING": 9,
+        "FAILURE": 3
+      },
+      "prediction_reliability": "TRAINED_NOT_VALIDATED"
+    },
+    {
+      "candidate_sequence": 18,
+      "score": 0.2499997974099843,
+      "rationale": "Adjacent WARNING/FAILURE probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "class_counts": {
+        "SAFE": 4,
+        "WARNING": 10,
+        "FAILURE": 3
+      },
+      "prediction_reliability": "TRAINED_NOT_VALIDATED"
+    },
+    {
+      "candidate_sequence": 19,
+      "score": 0.24999988387558778,
+      "rationale": "Adjacent SAFE/WARNING probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "class_counts": {
+        "SAFE": 4,
+        "WARNING": 11,
+        "FAILURE": 3
+      },
+      "prediction_reliability": "TRAINED_NOT_VALIDATED"
+    },
+    {
+      "candidate_sequence": 20,
+      "score": 0.24999986423521253,
+      "rationale": "Adjacent WARNING/FAILURE probability mass",
+      "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+      "training_observation_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "class_counts": {
+        "SAFE": 5,
+        "WARNING": 11,
+        "FAILURE": 3
+      },
+      "prediction_reliability": "TRAINED_NOT_VALIDATED"
+    }
+  ],
+  "runtime_seconds": {
+    "workflow_including_adaptive_fits": 3.878545600000507,
+    "final_holdout_scoring": 0.34063590000005206,
+    "total": 4.219181500000559
+  },
+  "convergence_warning_count": 4,
+  "workflow_convergence_warning_count": 3,
+  "scoring_convergence_warning_count": 1,
+  "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+}

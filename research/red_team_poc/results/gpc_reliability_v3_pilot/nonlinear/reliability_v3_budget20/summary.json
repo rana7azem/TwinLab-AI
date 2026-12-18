@@ -1,0 +1,2912 @@
+{
+  "provenance": "SYNTHETIC",
+  "benchmark": "nonlinear",
+  "study": "reliability_v3_budget20",
+  "paired_seeds": [
+    17,
+    23,
+    41,
+    53,
+    67
+  ],
+  "strategies": [
+    "random",
+    "grid",
+    "gpc_uncertainty",
+    "gpc_boundary"
+  ],
+  "equal_evaluation_budget": 20,
+  "candidate_pool_resolution": 20,
+  "holdout_resolution": 31,
+  "results": [
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "random",
+      "strategy_version": "1.0",
+      "seed": 17,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 0,
+      "warmup_configuration": null,
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.2077529906164028,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.6301258458331594,
+        "balanced_accuracy": 0.6808327701578428,
+        "per_class_recall": {
+          "SAFE": 0.9553571428571429,
+          "WARNING": 0.09859154929577464,
+          "FAILURE": 0.9885496183206107
+        },
+        "log_loss": 0.7712415359214849,
+        "multiclass_brier_score": 0.4289816079202958
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 17,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 3,
+          "WARNING": 4,
+          "FAILURE": 13
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": null,
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.0293576000003668,
+        "final_holdout_scoring": 1.688009500001499,
+        "total": 1.7173671000018658
+      },
+      "convergence_warning_count": 2,
+      "workflow_convergence_warning_count": 0,
+      "scoring_convergence_warning_count": 2,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "random",
+      "strategy_version": "1.0",
+      "seed": 23,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 0,
+      "warmup_configuration": null,
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.1605546276541551,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.6226815842164772,
+        "balanced_accuracy": 0.6699008192496795,
+        "per_class_recall": {
+          "SAFE": 0.9151785714285714,
+          "WARNING": 0.5258215962441315,
+          "FAILURE": 0.5687022900763359
+        },
+        "log_loss": 0.9259193110098072,
+        "multiclass_brier_score": 0.5430070066217236
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 23,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 8,
+          "WARNING": 6,
+          "FAILURE": 6
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": null,
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.021972999998979503,
+        "final_holdout_scoring": 0.1865245999979379,
+        "total": 0.20849759999691742
+      },
+      "convergence_warning_count": 1,
+      "workflow_convergence_warning_count": 0,
+      "scoring_convergence_warning_count": 1,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "random",
+      "strategy_version": "1.0",
+      "seed": 41,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 0,
+      "warmup_configuration": null,
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.17558682725928912,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.6332278645937367,
+        "balanced_accuracy": 0.6393680147040001,
+        "per_class_recall": {
+          "SAFE": 0.8571428571428571,
+          "WARNING": 0.18309859154929578,
+          "FAILURE": 0.8778625954198473
+        },
+        "log_loss": 0.8170800515022314,
+        "multiclass_brier_score": 0.4615901258087493
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 41,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 5,
+          "WARNING": 4,
+          "FAILURE": 11
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": null,
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.019838899999740534,
+        "final_holdout_scoring": 0.18438810000225203,
+        "total": 0.20422700000199256
+      },
+      "convergence_warning_count": 1,
+      "workflow_convergence_warning_count": 0,
+      "scoring_convergence_warning_count": 1,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "random",
+      "strategy_version": "1.0",
+      "seed": 53,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 0,
+      "warmup_configuration": null,
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.1099100373460145,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.6495983929199688,
+        "balanced_accuracy": 0.677516114498697,
+        "per_class_recall": {
+          "SAFE": 0.9464285714285714,
+          "WARNING": 0.3380281690140845,
+          "FAILURE": 0.7480916030534351
+        },
+        "log_loss": 0.8523085359085489,
+        "multiclass_brier_score": 0.48428146653404014
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 53,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 6,
+          "WARNING": 5,
+          "FAILURE": 9
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": null,
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.045697800000198185,
+        "final_holdout_scoring": 0.19617859999925713,
+        "total": 0.24187639999945532
+      },
+      "convergence_warning_count": 3,
+      "workflow_convergence_warning_count": 0,
+      "scoring_convergence_warning_count": 3,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "random",
+      "strategy_version": "1.0",
+      "seed": 67,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 0,
+      "warmup_configuration": null,
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": null,
+      "holdout_metrics": {
+        "unavailable_reason": "probabilities unavailable until each class has observed training data; missing: SAFE"
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 67,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 0,
+          "WARNING": 4,
+          "FAILURE": 16
+        },
+        "prediction_reliability": "LOW_SAMPLE"
+      },
+      "acquisition_configuration": null,
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.02655860000231769,
+        "final_holdout_scoring": 0.0456914999995206,
+        "total": 0.07225010000183829
+      },
+      "convergence_warning_count": 1,
+      "workflow_convergence_warning_count": 0,
+      "scoring_convergence_warning_count": 1,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "grid",
+      "strategy_version": "2.0",
+      "seed": 17,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 0,
+      "warmup_configuration": null,
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.09140976552247199,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.7074014791101626,
+        "balanced_accuracy": 0.7277858734254551,
+        "per_class_recall": {
+          "SAFE": 0.9151785714285714,
+          "WARNING": 0.29107981220657275,
+          "FAILURE": 0.9770992366412213
+        },
+        "log_loss": 0.6821005198294556,
+        "multiclass_brier_score": 0.38214371179895945
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 17,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 4,
+          "WARNING": 4,
+          "FAILURE": 12
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": null,
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.02483099999881233,
+        "final_holdout_scoring": 0.15099589999954333,
+        "total": 0.17582689999835566
+      },
+      "convergence_warning_count": 3,
+      "workflow_convergence_warning_count": 0,
+      "scoring_convergence_warning_count": 3,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "grid",
+      "strategy_version": "2.0",
+      "seed": 23,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 0,
+      "warmup_configuration": null,
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.09140976552247199,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.7074014791101626,
+        "balanced_accuracy": 0.7277858734254551,
+        "per_class_recall": {
+          "SAFE": 0.9151785714285714,
+          "WARNING": 0.29107981220657275,
+          "FAILURE": 0.9770992366412213
+        },
+        "log_loss": 0.6821005198294556,
+        "multiclass_brier_score": 0.38214371179895945
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 23,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 4,
+          "WARNING": 4,
+          "FAILURE": 12
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": null,
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.03285109999706037,
+        "final_holdout_scoring": 0.21706170000106795,
+        "total": 0.24991279999812832
+      },
+      "convergence_warning_count": 3,
+      "workflow_convergence_warning_count": 0,
+      "scoring_convergence_warning_count": 3,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "grid",
+      "strategy_version": "2.0",
+      "seed": 41,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 0,
+      "warmup_configuration": null,
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.09140976552247199,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.7074014791101626,
+        "balanced_accuracy": 0.7277858734254551,
+        "per_class_recall": {
+          "SAFE": 0.9151785714285714,
+          "WARNING": 0.29107981220657275,
+          "FAILURE": 0.9770992366412213
+        },
+        "log_loss": 0.6821005198294556,
+        "multiclass_brier_score": 0.38214371179895945
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 41,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 4,
+          "WARNING": 4,
+          "FAILURE": 12
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": null,
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.03884659999675932,
+        "final_holdout_scoring": 0.17698920000111684,
+        "total": 0.21583579999787617
+      },
+      "convergence_warning_count": 3,
+      "workflow_convergence_warning_count": 0,
+      "scoring_convergence_warning_count": 3,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "grid",
+      "strategy_version": "2.0",
+      "seed": 53,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 0,
+      "warmup_configuration": null,
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.09140976552247199,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.7074014791101626,
+        "balanced_accuracy": 0.7277858734254551,
+        "per_class_recall": {
+          "SAFE": 0.9151785714285714,
+          "WARNING": 0.29107981220657275,
+          "FAILURE": 0.9770992366412213
+        },
+        "log_loss": 0.6821005198294556,
+        "multiclass_brier_score": 0.38214371179895945
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 53,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 4,
+          "WARNING": 4,
+          "FAILURE": 12
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": null,
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.040466800001013326,
+        "final_holdout_scoring": 0.13179780000064056,
+        "total": 0.1722646000016539
+      },
+      "convergence_warning_count": 3,
+      "workflow_convergence_warning_count": 0,
+      "scoring_convergence_warning_count": 3,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "grid",
+      "strategy_version": "2.0",
+      "seed": 67,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 0,
+      "warmup_configuration": null,
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.09140976552247199,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.7074014791101626,
+        "balanced_accuracy": 0.7277858734254551,
+        "per_class_recall": {
+          "SAFE": 0.9151785714285714,
+          "WARNING": 0.29107981220657275,
+          "FAILURE": 0.9770992366412213
+        },
+        "log_loss": 0.6821005198294556,
+        "multiclass_brier_score": 0.38214371179895945
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 67,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 4,
+          "WARNING": 4,
+          "FAILURE": 12
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": null,
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.023526299999502953,
+        "final_holdout_scoring": 0.13409469999896828,
+        "total": 0.15762099999847123
+      },
+      "convergence_warning_count": 3,
+      "workflow_convergence_warning_count": 0,
+      "scoring_convergence_warning_count": 3,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "gpc_uncertainty",
+      "strategy_version": "gpc-active-v2-low-sample-gate",
+      "seed": 17,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": null,
+      "warmup_configuration": {
+        "policy": "stratified_latin_hypercube_then_maximin",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2
+      },
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.1315440768071989,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.38818410246981677,
+        "balanced_accuracy": 0.44901384558410684,
+        "per_class_recall": {
+          "SAFE": 0.0,
+          "WARNING": 0.48826291079812206,
+          "FAILURE": 0.8587786259541985
+        },
+        "log_loss": 1.087978473197561,
+        "multiclass_brier_score": 0.5919402505866329
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 17,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 1,
+          "WARNING": 6,
+          "FAILURE": 13
+        },
+        "prediction_reliability": "LOW_SAMPLE"
+      },
+      "acquisition_configuration": "predictive_entropy",
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.43552789999739616,
+        "final_holdout_scoring": 0.1902263000010862,
+        "total": 0.6257541999984824
+      },
+      "convergence_warning_count": 6,
+      "workflow_convergence_warning_count": 3,
+      "scoring_convergence_warning_count": 3,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "gpc_uncertainty",
+      "strategy_version": "gpc-active-v2-low-sample-gate",
+      "seed": 23,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 14,
+      "warmup_configuration": {
+        "policy": "stratified_latin_hypercube_then_maximin",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2
+      },
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.25014329554586884,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.48313305326361816,
+        "balanced_accuracy": 0.5071921669968923,
+        "per_class_recall": {
+          "SAFE": 0.7366071428571429,
+          "WARNING": 0.19718309859154928,
+          "FAILURE": 0.5877862595419847
+        },
+        "log_loss": 1.0250193474056988,
+        "multiclass_brier_score": 0.6142520930331817
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 23,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 5,
+          "WARNING": 8,
+          "FAILURE": 7
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": "predictive_entropy",
+      "acquisition_records": [
+        {
+          "candidate_sequence": 15,
+          "score": 1.0985420523688618,
+          "rationale": "Maximum predictive class entropy",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "class_counts": {
+            "SAFE": 4,
+            "WARNING": 8,
+            "FAILURE": 2
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 16,
+          "score": 1.0974314447575284,
+          "rationale": "Maximum predictive class entropy",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "class_counts": {
+            "SAFE": 4,
+            "WARNING": 8,
+            "FAILURE": 3
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 17,
+          "score": 1.0288250620521238,
+          "rationale": "Maximum predictive class entropy",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "class_counts": {
+            "SAFE": 4,
+            "WARNING": 8,
+            "FAILURE": 4
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 18,
+          "score": 1.0966553376391244,
+          "rationale": "Maximum predictive class entropy",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "class_counts": {
+            "SAFE": 4,
+            "WARNING": 8,
+            "FAILURE": 5
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 19,
+          "score": 1.086543742394483,
+          "rationale": "Maximum predictive class entropy",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 8,
+            "FAILURE": 5
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 20,
+          "score": 1.0946522987612703,
+          "rationale": "Maximum predictive class entropy",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 8,
+            "FAILURE": 6
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        }
+      ],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 1.810679899997922,
+        "final_holdout_scoring": 0.2364382999985537,
+        "total": 2.0471181999964756
+      },
+      "convergence_warning_count": 21,
+      "workflow_convergence_warning_count": 19,
+      "scoring_convergence_warning_count": 2,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "gpc_uncertainty",
+      "strategy_version": "gpc-active-v2-low-sample-gate",
+      "seed": 41,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 14,
+      "warmup_configuration": {
+        "policy": "stratified_latin_hypercube_then_maximin",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2
+      },
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.14034166385927196,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.5827437301519375,
+        "balanced_accuracy": 0.5958741742226045,
+        "per_class_recall": {
+          "SAFE": 0.71875,
+          "WARNING": 0.460093896713615,
+          "FAILURE": 0.6087786259541985
+        },
+        "log_loss": 0.944912372894117,
+        "multiclass_brier_score": 0.5577307182575137
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 41,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 5,
+          "WARNING": 9,
+          "FAILURE": 6
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": "predictive_entropy",
+      "acquisition_records": [
+        {
+          "candidate_sequence": 15,
+          "score": 1.0985208257725285,
+          "rationale": "Maximum predictive class entropy",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 7,
+            "FAILURE": 2
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 16,
+          "score": 1.0986102240532043,
+          "rationale": "Maximum predictive class entropy",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 7,
+            "FAILURE": 3
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 17,
+          "score": 1.0671212011456022,
+          "rationale": "Maximum predictive class entropy",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 7,
+            "FAILURE": 4
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 18,
+          "score": 1.0980398343425897,
+          "rationale": "Maximum predictive class entropy",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 7,
+            "FAILURE": 5
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 19,
+          "score": 1.0985437623089958,
+          "rationale": "Maximum predictive class entropy",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 8,
+            "FAILURE": 5
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 20,
+          "score": 1.098575318323549,
+          "rationale": "Maximum predictive class entropy",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 9,
+            "FAILURE": 5
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        }
+      ],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 2.1085055000003194,
+        "final_holdout_scoring": 0.18007159999979194,
+        "total": 2.2885771000001114
+      },
+      "convergence_warning_count": 19,
+      "workflow_convergence_warning_count": 16,
+      "scoring_convergence_warning_count": 3,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "gpc_uncertainty",
+      "strategy_version": "gpc-active-v2-low-sample-gate",
+      "seed": 53,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 19,
+      "warmup_configuration": {
+        "policy": "stratified_latin_hypercube_then_maximin",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2
+      },
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.18379543830152467,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.5369109215803518,
+        "balanced_accuracy": 0.5425723872497069,
+        "per_class_recall": {
+          "SAFE": 0.6294642857142857,
+          "WARNING": 0.22535211267605634,
+          "FAILURE": 0.7729007633587787
+        },
+        "log_loss": 0.8796521253114215,
+        "multiclass_brier_score": 0.5177047037507316
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 53,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 2,
+          "WARNING": 4,
+          "FAILURE": 14
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": "predictive_entropy",
+      "acquisition_records": [
+        {
+          "candidate_sequence": 20,
+          "score": 1.098161659070588,
+          "rationale": "Maximum predictive class entropy",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "class_counts": {
+            "SAFE": 2,
+            "WARNING": 4,
+            "FAILURE": 13
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        }
+      ],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.9130521000006411,
+        "final_holdout_scoring": 0.20778530000097817,
+        "total": 1.1208374000016192
+      },
+      "convergence_warning_count": 7,
+      "workflow_convergence_warning_count": 5,
+      "scoring_convergence_warning_count": 2,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "gpc_uncertainty",
+      "strategy_version": "gpc-active-v2-low-sample-gate",
+      "seed": 67,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": null,
+      "warmup_configuration": {
+        "policy": "stratified_latin_hypercube_then_maximin",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2
+      },
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.24256319584395114,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.3323347947705676,
+        "balanced_accuracy": 0.38082742639040346,
+        "per_class_recall": {
+          "SAFE": 0.24553571428571427,
+          "WARNING": 0.0,
+          "FAILURE": 0.8969465648854962
+        },
+        "log_loss": 0.9772780850395696,
+        "multiclass_brier_score": 0.5854671628287539
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 67,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 1,
+          "WARNING": 2,
+          "FAILURE": 17
+        },
+        "prediction_reliability": "LOW_SAMPLE"
+      },
+      "acquisition_configuration": "predictive_entropy",
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.5636326000021654,
+        "final_holdout_scoring": 0.23336419999759528,
+        "total": 0.7969967999997607
+      },
+      "convergence_warning_count": 8,
+      "workflow_convergence_warning_count": 4,
+      "scoring_convergence_warning_count": 4,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "gpc_boundary",
+      "strategy_version": "gpc-active-v2-low-sample-gate",
+      "seed": 17,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": null,
+      "warmup_configuration": {
+        "policy": "stratified_latin_hypercube_then_maximin",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2
+      },
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.1315440768071989,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.38818410246981677,
+        "balanced_accuracy": 0.44901384558410684,
+        "per_class_recall": {
+          "SAFE": 0.0,
+          "WARNING": 0.48826291079812206,
+          "FAILURE": 0.8587786259541985
+        },
+        "log_loss": 1.087978473197561,
+        "multiclass_brier_score": 0.5919402505866329
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 17,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 1,
+          "WARNING": 6,
+          "FAILURE": 13
+        },
+        "prediction_reliability": "LOW_SAMPLE"
+      },
+      "acquisition_configuration": "adjacent_class_probability_mass",
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.5163266999988991,
+        "final_holdout_scoring": 0.16968439999982365,
+        "total": 0.6860110999987228
+      },
+      "convergence_warning_count": 6,
+      "workflow_convergence_warning_count": 3,
+      "scoring_convergence_warning_count": 3,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "gpc_boundary",
+      "strategy_version": "gpc-active-v2-low-sample-gate",
+      "seed": 23,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 14,
+      "warmup_configuration": {
+        "policy": "stratified_latin_hypercube_then_maximin",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2
+      },
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.15529895653213896,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.5504751255145015,
+        "balanced_accuracy": 0.5837740074885275,
+        "per_class_recall": {
+          "SAFE": 0.8258928571428571,
+          "WARNING": 0.24413145539906103,
+          "FAILURE": 0.6812977099236641
+        },
+        "log_loss": 0.9143992181442657,
+        "multiclass_brier_score": 0.5462093025943916
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 23,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 4,
+          "WARNING": 10,
+          "FAILURE": 6
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": "adjacent_class_probability_mass",
+      "acquisition_records": [
+        {
+          "candidate_sequence": 15,
+          "score": 0.24907781625903408,
+          "rationale": "Adjacent SAFE/WARNING probability mass",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "class_counts": {
+            "SAFE": 4,
+            "WARNING": 8,
+            "FAILURE": 2
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 16,
+          "score": 0.24997278052153615,
+          "rationale": "Adjacent WARNING/FAILURE probability mass",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "class_counts": {
+            "SAFE": 4,
+            "WARNING": 8,
+            "FAILURE": 3
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 17,
+          "score": 0.2290119994062786,
+          "rationale": "Adjacent WARNING/FAILURE probability mass",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "class_counts": {
+            "SAFE": 4,
+            "WARNING": 8,
+            "FAILURE": 4
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 18,
+          "score": 0.24999237180989456,
+          "rationale": "Adjacent WARNING/FAILURE probability mass",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "class_counts": {
+            "SAFE": 4,
+            "WARNING": 8,
+            "FAILURE": 5
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 19,
+          "score": 0.24998071150626935,
+          "rationale": "Adjacent WARNING/FAILURE probability mass",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "class_counts": {
+            "SAFE": 4,
+            "WARNING": 8,
+            "FAILURE": 6
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 20,
+          "score": 0.24992887045706683,
+          "rationale": "Adjacent WARNING/FAILURE probability mass",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "class_counts": {
+            "SAFE": 4,
+            "WARNING": 9,
+            "FAILURE": 6
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        }
+      ],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 1.073734900001,
+        "final_holdout_scoring": 0.13609749999886844,
+        "total": 1.2098323999998684
+      },
+      "convergence_warning_count": 14,
+      "workflow_convergence_warning_count": 13,
+      "scoring_convergence_warning_count": 1,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "gpc_boundary",
+      "strategy_version": "gpc-active-v2-low-sample-gate",
+      "seed": 41,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 14,
+      "warmup_configuration": {
+        "policy": "stratified_latin_hypercube_then_maximin",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2
+      },
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.2196155548017075,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.5695447775847318,
+        "balanced_accuracy": 0.5976693494299128,
+        "per_class_recall": {
+          "SAFE": 0.8035714285714286,
+          "WARNING": 0.23943661971830985,
+          "FAILURE": 0.75
+        },
+        "log_loss": 0.9126155927963194,
+        "multiclass_brier_score": 0.5439230107865862
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 41,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 5,
+          "WARNING": 8,
+          "FAILURE": 7
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": "adjacent_class_probability_mass",
+      "acquisition_records": [
+        {
+          "candidate_sequence": 15,
+          "score": 0.2499997077773557,
+          "rationale": "Adjacent SAFE/WARNING probability mass",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 7,
+            "FAILURE": 2
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 16,
+          "score": 0.24869635436690601,
+          "rationale": "Adjacent SAFE/WARNING probability mass",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 8,
+            "FAILURE": 2
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 17,
+          "score": 0.24990627154677797,
+          "rationale": "Adjacent WARNING/FAILURE probability mass",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 8,
+            "FAILURE": 3
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 18,
+          "score": 0.2291298515500489,
+          "rationale": "Adjacent SAFE/WARNING probability mass",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 8,
+            "FAILURE": 4
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 19,
+          "score": 0.24990951497089237,
+          "rationale": "Adjacent WARNING/FAILURE probability mass",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 8,
+            "FAILURE": 5
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        },
+        {
+          "candidate_sequence": 20,
+          "score": 0.24999350108687796,
+          "rationale": "Adjacent WARNING/FAILURE probability mass",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "class_counts": {
+            "SAFE": 5,
+            "WARNING": 8,
+            "FAILURE": 6
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        }
+      ],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 1.1611513999996532,
+        "final_holdout_scoring": 0.13826550000158022,
+        "total": 1.2994169000012334
+      },
+      "convergence_warning_count": 15,
+      "workflow_convergence_warning_count": 14,
+      "scoring_convergence_warning_count": 1,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "gpc_boundary",
+      "strategy_version": "gpc-active-v2-low-sample-gate",
+      "seed": 53,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": 19,
+      "warmup_configuration": {
+        "policy": "stratified_latin_hypercube_then_maximin",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2
+      },
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.1847913817686265,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.5443448344761618,
+        "balanced_accuracy": 0.5526850138148655,
+        "per_class_recall": {
+          "SAFE": 0.6473214285714286,
+          "WARNING": 0.22065727699530516,
+          "FAILURE": 0.7900763358778626
+        },
+        "log_loss": 0.8724987484616215,
+        "multiclass_brier_score": 0.5135028724794983
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 53,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 2,
+          "WARNING": 4,
+          "FAILURE": 14
+        },
+        "prediction_reliability": "TRAINED_NOT_VALIDATED"
+      },
+      "acquisition_configuration": "adjacent_class_probability_mass",
+      "acquisition_records": [
+        {
+          "candidate_sequence": 20,
+          "score": 0.24999980406106026,
+          "rationale": "Adjacent WARNING/FAILURE probability mass",
+          "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+          "training_observation_sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "class_counts": {
+            "SAFE": 2,
+            "WARNING": 4,
+            "FAILURE": 13
+          },
+          "prediction_reliability": "TRAINED_NOT_VALIDATED"
+        }
+      ],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.3827707000018563,
+        "final_holdout_scoring": 0.10515080000186572,
+        "total": 0.48792150000372203
+      },
+      "convergence_warning_count": 7,
+      "workflow_convergence_warning_count": 5,
+      "scoring_convergence_warning_count": 2,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    },
+    {
+      "provenance": "SYNTHETIC",
+      "benchmark": "nonlinear",
+      "benchmark_version": "synthetic-nonlinear-2d-v1",
+      "strategy": "gpc_boundary",
+      "strategy_version": "gpc-active-v2-low-sample-gate",
+      "seed": 67,
+      "parameter_space": {
+        "x1_bounds": [
+          0.0,
+          1.0
+        ],
+        "x2_bounds": [
+          0.0,
+          1.0
+        ],
+        "version": "normalized-2d-v1"
+      },
+      "budget": 20,
+      "initial_training_budget": null,
+      "warmup_configuration": {
+        "policy": "stratified_latin_hypercube_then_maximin",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2
+      },
+      "budget_consumed": 20,
+      "observation_count": 20,
+      "termination_reason": "BUDGET_EXHAUSTED",
+      "boundary_diagnostic_error": 0.24256319584395114,
+      "holdout_metrics": {
+        "provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+        "benchmark_version": "synthetic-nonlinear-2d-v1",
+        "holdout_resolution": [
+          31,
+          31
+        ],
+        "sample_count": 961,
+        "macro_f1": 0.3323347947705676,
+        "balanced_accuracy": 0.38082742639040346,
+        "per_class_recall": {
+          "SAFE": 0.24553571428571427,
+          "WARNING": 0.0,
+          "FAILURE": 0.8969465648854962
+        },
+        "log_loss": 0.9772780850395696,
+        "multiclass_brier_score": 0.5854671628287539
+      },
+      "holdout_provenance": "SYNTHETIC_REFERENCE_HOLDOUT",
+      "model_configuration": {
+        "library": "scikit-learn",
+        "library_version": "1.10.0",
+        "model_version": "sklearn-gpc-ovr-rbf-v1+sklearn-1.10.0",
+        "classifier": "GaussianProcessClassifier",
+        "multi_class": "one_vs_rest",
+        "kernel": "ConstantKernel(1.0,(1e-3,1e3))*RBF([0.25,0.25],(0.03,2.0))",
+        "optimizer": "fmin_l_bfgs_b",
+        "n_restarts_optimizer": 0,
+        "max_iter_predict": 100,
+        "n_jobs": 1,
+        "class_order": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "random_state": 67,
+        "feature_normalization": "min-max from configured parameter bounds",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "training_class_counts": {
+          "SAFE": 1,
+          "WARNING": 2,
+          "FAILURE": 17
+        },
+        "prediction_reliability": "LOW_SAMPLE"
+      },
+      "acquisition_configuration": "adjacent_class_probability_mass",
+      "acquisition_records": [],
+      "runtime_seconds": {
+        "workflow_including_adaptive_fits": 0.25981289999981527,
+        "final_holdout_scoring": 0.08992189999844413,
+        "total": 0.3497347999982594
+      },
+      "convergence_warning_count": 8,
+      "workflow_convergence_warning_count": 4,
+      "scoring_convergence_warning_count": 4,
+      "reproducibility_note": "Fixed benchmark, candidate pool, strategy configuration and seed."
+    }
+  ]
+}
