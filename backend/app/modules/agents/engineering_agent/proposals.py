@@ -6,10 +6,10 @@ from pydantic import ValidationError
 
 from app.api.v1.experiments import ExperimentDraft, WireModel
 from app.modules.agents.engineering_agent import graph
+from app.modules.agents.engineering_agent.parameter_mapping import MappingError, map_parameters
 from app.modules.agents.engineering_agent.schemas import ExperimentDraft as AgentDraft
 from app.modules.agents.engineering_agent.schemas import ValidationResult
 
-PARAMETERS = {"speed_kmh": "speedKmh", "friction_coefficient": "friction"}
 # Only these static messages from tools.validate_experiment are safe to expose.
 PUBLIC_ERRORS = {
     "The engineering objective is required.",
@@ -42,8 +42,10 @@ def map_plans(plans: Sequence[AgentDraft]) -> ExperimentDraft:
             or plan.evaluation_metrics != first.evaluation_metrics
         ):
             raise ProposalError("incompatible_plans", ["Scenarios disagree on the shared plan."])
-        if plan.parameter_ranges.keys() - PARAMETERS.keys():
-            raise ProposalError("unsupported_parameter", ["Unrecognized parameter name or unit."])
+        try:
+            parameters = map_parameters(plan.parameter_ranges)
+        except MappingError as exc:
+            raise ProposalError(exc.code, [str(exc)]) from exc
         scenario = plan.scenario
         scenarios.append(
             {
@@ -52,9 +54,7 @@ def map_plans(plans: Sequence[AgentDraft]) -> ExperimentDraft:
                 "weather": scenario.weather,
                 "roadSurface": scenario.road_surface,
                 "trafficLevel": scenario.traffic_level,
-                "parameterDefinition": {
-                    PARAMETERS[key]: values for key, values in plan.parameter_ranges.items()
-                },
+                "parameterDefinition": parameters,
             }
         )
     return ExperimentDraft.model_validate(
@@ -86,7 +86,24 @@ def generate(objective: str) -> Proposal:
                     for error in validation.errors
                 ],
             )
-        plan = AgentDraft.model_validate(result["draft"], strict=True)
+        raw = result["draft"]
+        try:
+            plan = AgentDraft.model_validate(raw, strict=True)
+        except ValidationError as exc:
+            # The agent checks empty maps and lists in a model-level validator.
+            if isinstance(raw, dict) and any(
+                not error["loc"] or error["loc"][0] == "parameter_ranges" for error in exc.errors()
+            ):
+                raise ProposalError(
+                    "invalid_parameter_range", ["Provide nonempty lists of finite numeric samples."]
+                ) from exc
+            raise
+        # Pydantic trims keys and parses floats. Never allow this to merge two
+        # source names or round a supplied integer before the registry sees it.
+        if plan.parameter_ranges != raw["parameter_ranges"]:
+            raise ProposalError(
+                "invalid_parameter_range", ["Parameter names and samples must round-trip exactly."]
+            )
         if result["objective"] != objective or plan.objective != objective:
             raise ProposalError("objective_mismatch", ["The plan changed the requested objective."])
         # result["scenario"] is a mock tool receipt. Only the structured draft is authoritative.
