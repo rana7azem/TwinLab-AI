@@ -1,6 +1,6 @@
 # F9 Engineering Agent parameter mapping
 
-The deterministic F9 preview maps each scenario's agent `parameter_ranges` into
+The F9 preview for either planner maps each scenario's agent `parameter_ranges` into
 Experiment v1 `specification.scenarios[].parameterDefinition`. The registry in
 `backend/app/modules/agents/engineering_agent/parameter_mapping.py` defines local naming
 conventions for agent proposals. Experiment v1 itself allows other parameter names.
@@ -8,6 +8,8 @@ Manual drafts and existing proposal snapshots do not pass through this registry.
 Acceptance uses the reviewed snapshot without planning or mapping again.
 
 ## Supported discrete samples
+
+The F9 Gemini tool requests the first alias for each quantity or the explicit rejection marker `unsupported_constraint`. The F9 adapter also resolves exact canonical identifiers before duplicate detection. The historical research planner retains its original schema.
 
 Use an exact, case-sensitive input alias in the stated unit. The table includes
 spellings observed in saved research drafts under `backend/benchmarks/results/`.

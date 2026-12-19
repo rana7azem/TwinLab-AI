@@ -11,8 +11,9 @@ base URL from `VITE_API_BASE_URL` in its centralized API service.
 | `GET` | `/api/v1/health` | `200` | Confirms the API process responds. |
 | `GET` | `/api/v1/health/ready` | `200` or `503` | Confirms database connectivity. |
 | `POST` | `/api/v1/experiments` | `201` | Save a manual Draft and return its Location. |
-| `POST` | `/api/v1/engineering-agent/draft` | `200` | Generate a [reviewable proposal](engineering-agent.md) without writing. |
-| `POST` | `/api/v1/engineering-agent/draft/accept` | `201` | Recheck and save the accepted proposal as an AI Draft. |
+| `GET` | `/api/v1/engineering-agent/capabilities` | `200` | Gemini configuration availability and model. |
+| `POST` | `/api/v1/engineering-agent/draft` | `200` | Generate a [reviewable proposal](engineering-agent.md) and store immutable evidence without creating an Experiment. |
+| `POST` | `/api/v1/engineering-agent/draft/accept` | `201` or `200` | Save the exact snapshot or replay its current resource. |
 | `GET` | `/api/v1/experiments?limit=25&offset=0` | `200` | List current resources newest first. |
 | `GET` | `/api/v1/experiments/{id}` | `200` | Read the current specification. |
 | `PUT` | `/api/v1/experiments/{id}` | `200` | Replace editable content at an expected revision. |
@@ -22,7 +23,7 @@ Response shapes are captured in `contracts/api/v1/health.schema.json` and
 `/openapi.json` and interactive docs at `/docs`.
 
 See [Experiment v1](experiment-v1.md) for examples and development identity requirements.
-Scenario, Run and Telemetry endpoints remain unavailable. Live Registry and Studio use the Draft API. Other workspace tools stay in demo mode.
+Scenario, Run and Telemetry endpoints remain unavailable. The original `/assistant`, live Registry and Studio use the Draft API. The live assistant does not call legacy `/assistant/messages` or `/assistant/draft` services. Other workspace tools stay in demo mode.
 
 ## Request and response conventions
 

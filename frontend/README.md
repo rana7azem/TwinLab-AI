@@ -1,6 +1,7 @@
-# TwinLab AI — Standalone Frontend Application
+# TwinLab AI — F9 frontend
 
-Standalone React + TypeScript frontend for **TwinLab AI**, an Agentic Digital Twin Experimentation Platform for Autonomous Vehicle Testing.
+The React application includes the live Engineering AI Assistant, Registry and Studio.
+The [research Explorer](../engineering-explorer/README.md) runs separately.
 
 ## Stack
 
@@ -14,10 +15,10 @@ Standalone React + TypeScript frontend for **TwinLab AI**, an Agentic Digital Tw
 
 1. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 
-2. Configure environment variables (optional — defaults to isolated demo mock data):
+2. Optionally configure public frontend settings:
    ```bash
    cp .env.example .env
    ```
@@ -33,7 +34,9 @@ Standalone React + TypeScript frontend for **TwinLab AI**, an Agentic Digital Tw
    ```bash
    npm run lint
    npm test
+   node tests/run-tests.mjs
    npm run build
+   npm run test:assistant
    ```
 
 ## Live Registry and Studio
@@ -51,12 +54,25 @@ provides editable example values.
 
 On a 409, select **Refresh and compare**, choose which local fields to keep and apply the
 selections. Review the result before saving again. Scenarios are compared as one collection.
-The remaining workspace, including Assistant handoffs, stays in demo mode. No demo records
-are imported. A live connection error never falls back to demo data.
+## Engineering AI Assistant
 
-Choose **Draft with Engineering Agent** in the live Registry to generate an offline proposal.
-Review its parameters, metrics and run count before saving. See the
-[review and acceptance API](../docs/api/engineering-agent.md) for details.
+`/assistant` always uses F9. The Registry shortcut `/experiments?mode=live&draft=agent`
+shares its review hook, planner selector, proposal panel and service. The legacy drawer
+is labeled Demo and remains separate. A live connection failure never imports demo data.
+Only the current objective is sent. The transcript and pending review are page-local.
+
+Choose deterministic templates or explicitly select Gemini when the server reports
+availability. Model selection stays on the server. Generation allows 45 seconds, other
+requests default to 15. Cancelling or editing aborts the browser request and suppresses
+late responses. Server work may continue. Review provenance, conditions, samples, units,
+metrics and budget. Reject locally or explicitly save the reviewed snapshot. After an
+uncertain save retry the same receipt. Success opens `/experiments?mode=live&draft=<uuid>`.
+See the [review API](../docs/api/engineering-agent.md).
+
+The browser test builds the app, runs local Edge via Playwright Core on a loopback
+preview at port 15734, intercepts API calls and saves temporary screenshots. Set
+`BROWSER_CHANNEL` for another installed Chromium channel. Lint runs TypeScript.
+The legacy test harness exercises dormant HTTP branches only in an isolated test bundle.
 
 ## Application Routes
 
@@ -68,4 +84,4 @@ Review its parameters, metrics and run count before saving. See the
 - `/failure-analysis` — Deterministic Evaluation & Failure Trace Investigation
 - `/safety-boundaries` — AI Red-Team Safety Boundary Discovery
 - `/engineering-memory` — Institutional Engineering Memory & Reproducibility Hashes
-- `/assistant` — Bounded Engineering AI Assistant Workbench
+- `/assistant` — Live F9 Engineering AI Assistant

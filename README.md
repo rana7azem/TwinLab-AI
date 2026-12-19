@@ -10,16 +10,19 @@ future Simulation Hub and is not required to run the foundation.
 
 ## Development status
 
-F9 — Engineering Foundation establishes the application structure, local services, provisional
-contracts, documentation, tests, and CI. The backend implements health, readiness and
-the [persistent Experiment Draft API](docs/api/experiment-v1.md). The API requires a
-configured development engineer. The frontend remains in demo mode by default.
-Approval, evaluation and simulator execution are outside this slice.
+Start with the [Engineering Agent handover](docs/engineering-agent-handover.md) for setup,
+evidence, security findings and limitations. The [live assistant](http://localhost:5173/assistant)
+and [live Registry](http://localhost:5173/experiments?mode=live) share the
+[review API](docs/api/engineering-agent.md). Deterministic planning is the default.
+Gemini requires explicit server and user opt-in. Human acceptance saves the exact reviewed
+snapshot to the [versioned Draft API](docs/api/experiment-v1.md). Studio edits create revisions.
+Other tools use demo data. Simulation execution and production authentication remain out of scope.
 
 ## Repository structure
 
 ```text
 backend/                 FastAPI application, configuration, migrations, and tests
+engineering-explorer/    Independent research UI and API, separate from F9
 contracts/
   api/v1/                Versioned HTTP and provisional resource JSON Schemas
   simulation/v1/         Simulator-independent message JSON Schemas
@@ -53,6 +56,12 @@ docker compose up --build -d
 docker compose ps
 ```
 
+For live drafts, migrate the intended development database to `f900063`, provision a
+[local engineer](docs/architecture/f9-task-03-persistence.md#local-development-identity)
+and restart the backend with the resulting ID. The shared development identity requires
+a trusted local environment. The [native setup](docs/engineering-agent-handover.md)
+also supports Windows with PostgreSQL 17 in WSL2 on port 15432.
+
 Open:
 
 - Frontend: <http://localhost:5173>
@@ -81,6 +90,8 @@ Frontend, from `frontend/`:
 
 ```powershell
 npm ci
+npm test
+node tests/run-tests.mjs
 npm run lint
 npm run build
 ```

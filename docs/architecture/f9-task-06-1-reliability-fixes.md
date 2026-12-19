@@ -23,14 +23,14 @@ $py = '.\.venv\Scripts\python.exe'
 
 ## Persistence and scope
 
-Migration `f900061` adds one table. The existing schema has no pre-Experiment review identity that workers can lock across restarts. Each successful preview stores a random database UUID, engineer FK, creation time and SHA-256 digest of the entire typed v1 draft including the objective. The digest uses sorted compact JSON with wire aliases, ASCII escapes and finite numbers. Equivalent typed JSON normalizes before comparison. The canonical Experiment schema is unchanged.
+`f900061` introduced the receipt table. `f900062` added immutable snapshots and `f900063` supports server-assigned Gemini provenance. Apply through `f900063`. Each successful preview stores a random database UUID, engineer FK, creation time and SHA-256 digest of the entire typed v1 draft including the objective. The digest uses sorted compact JSON with wire aliases, ASCII escapes and finite numbers. Equivalent typed JSON normalizes before comparison. The canonical Experiment schema is unchanged.
 
-The acceptance transaction locks that row, checks the engineer and digest, and returns the linked Experiment on replay. First acceptance checks expiry and regenerates the plan before creating the Experiment. The unique Experiment FK, initial snapshot, scenarios and both audit events commit atomically. Rollback leaves a pending review retryable. The local graph runs under the row lock on first acceptance. Reassess this before adding network calls.
+The acceptance transaction locks that row, checks the engineer and digest, and returns the linked Experiment on replay. First acceptance checks expiry and creates the Experiment from the digest-verified canonical snapshot. The unique Experiment FK, initial snapshot, scenarios and both audit events commit atomically. Rollback leaves a pending review retryable. Neither acceptance nor replay invokes a planner.
 
 Each distinct preview is independently acceptable, even for the same objective. UI rejection discards the local preview. A retained pending ID remains usable by the same actor until expiry. Thirty minutes is a pilot default. There is no cleanup policy or automatic downgrade. Retain accepted links for retry safety. This mechanism cannot establish human intent or authenticate individuals sharing a development identity. Classification still uses templates and cannot infer negation or validate physics. No simulation authorization is granted.
 
-See the [API examples](../api/engineering-agent.md). The original Task 06 guide describes pre-fix behavior. Include proposalId from the preview in all acceptance requests and use the new head.
+See the [API examples](../api/engineering-agent.md). Include the proposalId from preview in all acceptance requests.
 
-## Verification
+## Historical verification at Task 06.1
 
 Frontend tests passed 12/12. TypeScript, npm lint (tsc), production build, Ruff and Pyright passed. Migration applied to twinlab_test and Alembic reported no new upgrade operations.
