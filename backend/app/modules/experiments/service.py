@@ -2,12 +2,13 @@
 
 import hashlib
 import json
-from collections.abc import Callable, Iterator
+from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from typing import Literal
 from uuid import UUID
 
+from pydantic import ValidationError
 from sqlalchemy import and_, func, select
 from sqlalchemy.orm import Session
 
@@ -26,6 +27,21 @@ def _digest(draft: ExperimentDraft) -> bytes:
     data = draft.model_dump(mode="json", by_alias=True)
     canonical = json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False)
     return hashlib.sha256(canonical.encode()).digest()
+
+
+def _reviewed_draft(receipt: AgentProposal) -> ExperimentDraft | None:
+    """Legacy receipts can authorize replay only. Never infer their original content."""
+    if receipt.draft_snapshot is None and receipt.planner is None and receipt.model_name is None:
+        return None
+    if receipt.planner != "deterministic" or receipt.model_name is not None:
+        raise ProposalChanged
+    try:
+        reviewed = ExperimentDraft.model_validate(receipt.draft_snapshot)
+    except ValidationError as exc:
+        raise ProposalChanged from exc
+    if _digest(reviewed) != receipt.draft_digest:
+        raise ProposalChanged
+    return reviewed
 
 
 class IdentityUnavailable(Exception):
@@ -111,7 +127,15 @@ class ExperimentService:
 
     def register_proposal(self, draft: ExperimentDraft) -> UUID:
         with self._transaction() as actor:
-            receipt = AgentProposal(actor_id=actor.user_id, draft_digest=_digest(draft))
+            snapshot = draft.model_dump(mode="json", by_alias=True)
+            reviewed = ExperimentDraft.model_validate(snapshot)
+            receipt = AgentProposal(
+                actor_id=actor.user_id,
+                draft_snapshot=snapshot,
+                draft_digest=_digest(reviewed),
+                planner="deterministic",
+                model_name=None,
+            )
             self.session.add(receipt)
             self.session.flush()
             return receipt.proposal_id
@@ -120,28 +144,30 @@ class ExperimentService:
         self,
         proposal_id: UUID,
         draft: ExperimentDraft,
-        regenerate: Callable[[str], ExperimentDraft],
     ) -> tuple[ExperimentResponse, bool]:
         with self._transaction() as actor:
-            receipt = self.session.get(AgentProposal, proposal_id, with_for_update=True)
+            receipt = self.session.get(
+                AgentProposal, proposal_id, with_for_update=True, populate_existing=True
+            )
             if (
                 receipt is None
                 or receipt.actor_id != actor.user_id
                 or receipt.draft_digest != _digest(draft)
             ):
                 raise ProposalChanged
-            # Replays do not rerun generation or overwrite subsequent Studio edits.
+            reviewed = _reviewed_draft(receipt)
+            # Authorized replays survive expiry and never overwrite subsequent Studio edits.
             if receipt.experiment_id is not None:
                 row = self.session.execute(
                     _CURRENT.where(Experiment.experiment_id == receipt.experiment_id)
                 ).one()
                 return _response(*row), False
+            if reviewed is None or reviewed != draft:
+                raise ProposalChanged
             now = self.session.execute(select(func.clock_timestamp())).scalar_one()
             if now >= receipt.created_at + timedelta(minutes=30):
                 raise ProposalChanged
-            if regenerate(draft.specification.objective) != draft:
-                raise ProposalChanged
-            created = self._create(actor, draft, "ai_drafted")
+            created = self._create(actor, reviewed, "ai_drafted")
             receipt.experiment_id = UUID(created.id)
             return created, True
 

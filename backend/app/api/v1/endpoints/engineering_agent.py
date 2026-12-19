@@ -46,13 +46,11 @@ def preview(payload: Objective, service: Service) -> Preview:
 def accept(
     payload: Acceptance, service: Service, request: Request, response: Response
 ) -> ExperimentResponse:
-    """Reproduce the reviewed deterministic plan before assigning server-side provenance."""
+    """Accept the server's reviewed snapshot without calling the planner again."""
     if not payload.accepted:
         raise HTTPException(422, {"code": "acceptance_required"})
     try:
-        created, first = service.accept_proposal(
-            UUID(payload.proposal_id), payload.draft, lambda objective: _preview(objective).draft
-        )
+        created, first = service.accept_proposal(UUID(payload.proposal_id), payload.draft)
     except ProposalChanged as exc:
         raise HTTPException(409, {"code": "proposal_changed"}) from exc
     if not first:

@@ -1,12 +1,15 @@
 import json
 from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from threading import Barrier
 from uuid import UUID, uuid4
 
 import pytest
 from jsonschema import Draft202012Validator, FormatChecker
-from sqlalchemy import select
+from sqlalchemy import event, select
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.core.database import get_session
@@ -14,7 +17,7 @@ from app.main import app
 from app.modules.agents.engineering_agent import graph
 from app.modules.agents.engineering_agent.proposals import ProposalError, generate, map_plans
 from app.modules.agents.engineering_agent.schemas import ExperimentDraft
-from app.modules.experiments.models import AuditEvent, Experiment, Scenario
+from app.modules.experiments.models import AgentProposal, AuditEvent, Experiment, Scenario
 from app.modules.experiments.models import ExperimentSpecificationVersion as Revision
 
 URL = "/api/v1/engineering-agent/draft"
@@ -150,8 +153,6 @@ def test_review_accept_and_edit(client, settings, engine):
     ],
 )
 def test_safe_failures_never_write(client, settings, engine, monkeypatch, failure, code):
-    preview = client.post(URL, json={"objective": OBJECTIVE})
-    draft = preview.json()["draft"]
     result = graph.create_experiment_draft(OBJECTIVE)
 
     def fail(objective):
@@ -166,16 +167,15 @@ def test_safe_failures_never_write(client, settings, engine, monkeypatch, failur
         return result
 
     monkeypatch.setattr(graph, "create_experiment_draft", fail)
-    for response in [
-        client.post(URL, json={"objective": OBJECTIVE}),
-        client.post(
-            URL + "/accept",
-            json={"proposalId": preview.json()["proposalId"], "draft": draft, "accepted": True},
-        ),
-    ]:
-        assert response.status_code == (502 if failure == "exception" else 422)
-        assert response.json()["detail"]["code"] == code
-        assert "private" not in response.text and OBJECTIVE not in response.text
+    response = client.post(URL, json={"objective": OBJECTIVE})
+    assert response.status_code == (502 if failure == "exception" else 422)
+    assert response.json()["detail"]["code"] == code
+    assert "private" not in response.text and OBJECTIVE not in response.text
+    with Session(engine) as db:
+        assert (
+            db.scalar(select(AgentProposal).filter_by(actor_id=settings.development_engineer_id))
+            is None
+        )
     assert_empty(engine, settings)
 
 
@@ -306,13 +306,71 @@ def test_accept_exactly_once(client, settings, engine, parallel):
 
 
 def test_expired_review(client, settings, engine):
-    from datetime import timedelta
+    def backdate(_mapper, _connection, proposal):
+        proposal.created_at = datetime.now(UTC) - timedelta(minutes=31)
 
-    from app.modules.experiments.models import AgentProposal
-
-    payload = review(client)
-    with Session(engine) as db, db.begin():
-        proposal = db.get_one(AgentProposal, UUID(payload["proposalId"]))
-        proposal.created_at -= timedelta(minutes=31)
+    event.listen(AgentProposal, "before_insert", backdate)
+    try:
+        payload = review(client)
+    finally:
+        event.remove(AgentProposal, "before_insert", backdate)
     assert client.post(URL + "/accept", json=payload).status_code == 409
     assert_empty(engine, settings)
+
+
+def test_accept_only_reviewed_snapshot(client, settings, engine, monkeypatch):
+    payload = review(client)
+    key = UUID(payload["proposalId"])
+    with Session(engine) as db:
+        receipt = db.get_one(AgentProposal, key)
+        assert receipt.draft_snapshot == payload["draft"]
+        assert receipt.planner == "deterministic"
+        assert receipt.model_name is None
+        assert receipt.experiment_id is None
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Acceptance must not generate a proposal")
+
+    monkeypatch.setattr(graph, "create_experiment_draft", forbidden)
+    monkeypatch.setattr("app.api.v1.endpoints.engineering_agent.generate", forbidden)
+    for field in ("objective", "parameters", "metrics", "runs"):
+        changed = deepcopy(payload)
+        spec = changed["draft"]["specification"]
+        if field == "objective":
+            spec["objective"] += " again"
+        elif field == "parameters":
+            spec["scenarios"][0]["parameterDefinition"]["speedKmh"][0] += 1
+        elif field == "metrics":
+            spec["evaluationMetrics"].append("extra")
+        else:
+            spec["executionPlan"]["runCount"] += 1
+        assert client.post(URL + "/accept", json=changed).status_code == 409
+    assert_empty(engine, settings)
+    saved = client.post(URL + "/accept", json=payload)
+    assert saved.status_code == 201
+    assert client.post(URL + "/accept", json=payload).status_code == 200
+    with Session(engine) as db:
+        receipt = db.get_one(AgentProposal, key)
+        assert receipt.experiment_id == UUID(saved.json()["id"])
+        revision = db.get_one(Revision, (receipt.experiment_id, 1))
+        assert (
+            receipt.draft_snapshot == payload["draft"] == {"specification": revision.specification}
+        )
+
+
+def test_late_audit_failure_rolls_back_acceptance(client, settings, engine):
+    payload = review(client)
+
+    def fail_audit(_mapper, _connection, audit):
+        if audit.event_type == "AI_DRAFT_ACCEPTED":
+            raise SQLAlchemyError("injected failure after revision publication")
+
+    event.listen(AuditEvent, "before_insert", fail_audit)
+    try:
+        assert client.post(URL + "/accept", json=payload).status_code == 503
+    finally:
+        event.remove(AuditEvent, "before_insert", fail_audit)
+    assert_empty(engine, settings)
+    with Session(engine) as db:
+        assert db.get_one(AgentProposal, UUID(payload["proposalId"])).experiment_id is None
+    assert client.post(URL + "/accept", json=payload).status_code == 201

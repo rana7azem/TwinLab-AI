@@ -71,6 +71,10 @@ class AgentProposal(Base):
     proposal_id: Mapped[Identifier]
     actor_id: Mapped[UUID] = mapped_column(sa.ForeignKey("app_user.user_id"))
     draft_digest: Mapped[bytes]
+    # Only receipts issued before f900062 lack review evidence.
+    draft_snapshot: Mapped[dict[str, object] | None] = mapped_column(JSONB(none_as_null=True))
+    planner: Mapped[str | None]
+    model_name: Mapped[str | None]
     created_at: Mapped[Timestamp]
     experiment_id: Mapped[UUID | None] = mapped_column(
         sa.ForeignKey("experiment.experiment_id"), unique=True
