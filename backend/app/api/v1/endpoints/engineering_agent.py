@@ -1,11 +1,12 @@
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import StrictBool
 
 from app.api.v1.endpoints.experiments import Service
 from app.api.v1.experiments import ExperimentDraft, ExperimentResponse, Text, UUIDString, WireModel
+from app.core.config import Settings, get_settings
 from app.modules.agents.engineering_agent.llm_planner import F9Gemini
 from app.modules.agents.engineering_agent.proposals import Proposal, ProposalError, generate
 from app.modules.experiments.service import ProposalChanged
@@ -16,6 +17,22 @@ router = APIRouter(prefix="/engineering-agent", tags=["Engineering Agent"])
 class Objective(WireModel):
     objective: Text
     planner: Literal["deterministic", "gemini"] = "deterministic"
+
+
+class Capabilities(WireModel):
+    gemini: Literal["available", "disabled", "credentials_missing"]
+    model: str
+
+
+@router.get("/capabilities")
+def capabilities(settings: Annotated[Settings, Depends(get_settings)]) -> Capabilities:
+    """Report server configuration only, without probing Google or opening a DB session."""
+    status = "available"
+    if not settings.f9_gemini_enabled:
+        status = "disabled"
+    elif not settings.google_api_key or not settings.google_api_key.get_secret_value().strip():
+        status = "credentials_missing"
+    return Capabilities(gemini=status, model=settings.f9_gemini_model)
 
 
 class Preview(Proposal):
@@ -45,12 +62,10 @@ def preview(payload: Objective, service: Service) -> Preview:
     gemini = None
     if payload.planner == "gemini":
         settings = service.settings
-        if not settings.f9_gemini_enabled:
-            raise HTTPException(503, {"code": "gemini_disabled"})
-        credential = settings.google_api_key
-        if not credential or not credential.get_secret_value().strip():
-            raise HTTPException(503, {"code": "gemini_credentials_missing"})
-        gemini = F9Gemini(settings.f9_gemini_model, credential)
+        config = capabilities(settings)
+        if config.gemini != "available" or settings.google_api_key is None:
+            raise HTTPException(503, {"code": f"gemini_{config.gemini}"})
+        gemini = F9Gemini(config.model, settings.google_api_key)
     proposal = _preview(payload.objective, gemini)
     model = gemini.model if gemini else None
     key = service.register_proposal(proposal.draft, model_name=model)

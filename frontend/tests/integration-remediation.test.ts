@@ -10,6 +10,7 @@ import { evaluateValidationChecks } from '../src/lib/validation';
 import {
   ApiError,
   USE_MOCK_DATA,
+  isLiveRegistry,
   apiClient,
   setAuthTokenProvider,
 } from '../src/services/api';
@@ -24,6 +25,10 @@ const EXPECTED_MOCK_MODE = (globalThis as { __EXPECTED_MOCK_MODE__?: boolean }).
 
 test('build mode flag matches test target', () => {
   assert.equal(USE_MOCK_DATA, EXPECTED_MOCK_MODE);
+  // F9 uses the build default and explicit route overrides independently of legacy transports.
+  assert.equal(isLiveRegistry(new URLSearchParams()), !EXPECTED_MOCK_MODE);
+  assert.equal(isLiveRegistry(new URLSearchParams('mode=live')), true);
+  assert.equal(isLiveRegistry(new URLSearchParams('mode=demo')), false);
 });
 
 test('experimentLogic handles empty database safely without fabrication', () => {

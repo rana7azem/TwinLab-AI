@@ -22,6 +22,22 @@ async function buildAndRun(mockMode) {
     target: 'node22',
     outfile: outFile,
     external: ['node:*'],
+    // The legacy workspace is deliberately pinned to demo data. Exercise its dormant
+    // HTTP branches only in this isolated bundle, using the real client and mocked fetch.
+    plugins: mockMode ? [] : [{
+      name: 'legacy-http-test',
+      setup(build) {
+        const api = path.resolve(import.meta.dirname, '../src/services/api');
+        build.onResolve({ filter: /\/api$/ }, ({ resolveDir, path: specifier }) => {
+          if (path.resolve(resolveDir, specifier) === api)
+            return { path: 'legacy-api', namespace: 'legacy-http-test' };
+        });
+        build.onLoad({ filter: /.*/, namespace: 'legacy-http-test' }, () => ({
+          resolveDir: import.meta.dirname,
+          contents: "export * from '../src/services/api.ts'; export const USE_MOCK_DATA = false;",
+        }));
+      },
+    }],
     banner: {
       js: `globalThis.__EXPECTED_MOCK_MODE__ = ${JSON.stringify(mockMode)};`,
     },

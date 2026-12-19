@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.api.v1.endpoints.experiments import experiment_service
 from app.api.v1.experiments import ExperimentDraft
-from app.core.config import Settings
+from app.core.config import Settings, get_settings
 from app.main import app
 from app.modules.agents.engineering_agent import llm_planner
 from app.modules.experiments.models import AgentProposal
@@ -81,6 +81,21 @@ def test_reject_selection(client, offline, provider, extra):
     assert client.post(URL, json={**REQUEST, **extra}).status_code == 422
     provider[0].assert_not_called()
     offline.session.add.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "enabled,key,status",
+    [(False, KEY, "disabled"), (True, None, "credentials_missing"), (True, KEY, "available")],
+)
+def test_capabilities(client, monkeypatch, provider, enabled, key, status):
+    settings = Settings(
+        _env_file=None, f9_gemini_enabled=enabled, google_api_key=key, f9_gemini_model=MODEL
+    )
+    monkeypatch.setitem(app.dependency_overrides, get_settings, lambda: settings)
+    response = client.get("/api/v1/engineering-agent/capabilities")
+    assert response.status_code == 200
+    assert response.json() == {"gemini": status, "model": MODEL}
+    provider[0].assert_not_called()
 
 
 def test_server_config():
