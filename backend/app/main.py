@@ -6,6 +6,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.v1.router import api_router
 from app.core.config import get_settings
+from app.core.exceptions import DatabaseUnavailableError
 from app.core.logging import configure_logging
 
 settings = get_settings()
@@ -27,13 +28,27 @@ app.add_middleware(
 )
 
 
+@app.exception_handler(DatabaseUnavailableError)
+async def database_unavailable(_request: Request, _exc: DatabaseUnavailableError) -> JSONResponse:
+    return JSONResponse(
+        status_code=503,
+        content={"status": "http_error", "detail": {"code": "database_unavailable"}},
+    )
+
+
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(
     _request: Request, exc: RequestValidationError
 ) -> JSONResponse:
     return JSONResponse(
         status_code=422,
-        content={"detail": exc.errors(), "status": "validation_error"},
+        content={
+            "detail": [
+                {key: error[key] for key in ("loc", "type", "msg")}
+                for error in exc.errors()
+            ],
+            "status": "validation_error",
+        },
     )
 
 

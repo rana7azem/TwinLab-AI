@@ -19,6 +19,6 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Copy `../.env.example` to `.env` before starting locally, or set environment variables in the
-process or container. Set `DATABASE_URL` to a PostgreSQL or other supported SQLAlchemy URL
-before running the readiness endpoint. No database password is stored in source configuration.
+Use the repository root `.env` for local PostgreSQL settings. An explicit `DATABASE_URL`
+overrides individual connection fields. See the [local PostgreSQL guide](../docs/architecture/postgres-local-development.md)
+for connection checks, migration safety and opt-in tests.

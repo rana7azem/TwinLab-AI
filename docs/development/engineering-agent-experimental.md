@@ -1,14 +1,14 @@
 # Engineering Agent — Experimental Technical Reference
 
-**Status:** Phase 1 core integrated into TwinLab F9; Assistant API and later stages remain unimplemented  
+**Status:** Historical Phase 1 reference. See [Task 06](../api/engineering-agent.md) for the live review and persistence integration.
 **Last source review:** 2026-12-07  
 **Audience:** engineers continuing the experimental Engineering Agent work
 
 This document distinguishes working F9 code from mock behavior and planned functionality.
 The isolated source prototype remains at `C:\Users\EG\Desktop\twinlab-agent-test`; its core
 has been adapted into the F9 backend. F9 now contains the agent graph, schemas, offline
-tools, and focused tests. The Assistant API adapter, frontend connection, persistence,
-server-side approval, and simulator execution are not implemented.
+tools, and focused tests. Task 06 adds a separate live Draft workflow. Statements below about
+missing integration describe the earlier baseline. Execution approval and simulation remain outside this task.
 
 ## 1. Purpose and intended role
 

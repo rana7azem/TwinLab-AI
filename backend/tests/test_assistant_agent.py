@@ -2,7 +2,7 @@ import pytest
 
 from app.modules.agents.engineering_agent import graph
 from app.modules.agents.engineering_agent.graph import create_experiment_draft, engineering_agent
-from app.modules.agents.engineering_agent.schemas import ExperimentDraft
+from app.modules.agents.engineering_agent.schemas import ExperimentDraft, ScenarioDraft
 from app.modules.agents.engineering_agent.tools import run_simulation
 
 
@@ -17,6 +17,7 @@ def test_wet_braking_objective_creates_valid_draft():
     assert result["draft"]["parameter_ranges"]["speed_kmh"] == [30.0, 50.0, 70.0]
     assert result["draft"]["parameter_ranges"]["friction_coefficient"] == [0.3, 0.5, 0.7]
     assert result["draft"]["number_of_runs"] == 9
+    assert result["scenario"] is not None
     assert result["scenario"]["status"] == "draft"
 
 
@@ -76,13 +77,13 @@ def test_repeated_workflow_calls_do_not_reuse_prior_state():
 def test_run_budget_is_independent_of_parameter_grid_size():
     draft = ExperimentDraft(
         objective="Test vehicle braking",
-        scenario={
-            "name": "Dry-road braking",
-            "environment": "road",
-            "weather": "clear",
-            "road_surface": "dry",
-            "traffic_level": "low",
-        },
+        scenario=ScenarioDraft(
+            name="Dry-road braking",
+            environment="road",
+            weather="clear",
+            road_surface="dry",
+            traffic_level="low",
+        ),
         parameter_ranges={
             "speed_kmh": [30.0, 50.0, 70.0],
             "friction_coefficient": [0.3, 0.5, 0.7],

@@ -1,5 +1,5 @@
-
-from typing import Any, NotRequired, TypedDict
+import re
+from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
@@ -10,12 +10,22 @@ from app.modules.agents.engineering_agent.schemas import ExperimentDraft, Scenar
 from app.modules.agents.engineering_agent.tools import create_scenario, validate_experiment
 
 
-class EngineeringAgentState(TypedDict):
+class EngineeringAgentState(TypedDict, total=False):
+    """Partial state accepted before the graph validates the request."""
+
     objective: str
-    use_llm: NotRequired[bool]
-    draft: NotRequired[dict[str, Any]]
-    validation: NotRequired[dict[str, Any]]
-    scenario: NotRequired[dict[str, Any] | None]
+    use_llm: bool
+    draft: dict[str, Any]
+    validation: dict[str, Any]
+    scenario: dict[str, Any] | None
+
+
+class EngineeringAgentResult(TypedDict):
+    objective: str
+    use_llm: bool
+    draft: dict[str, Any]
+    validation: dict[str, Any]
+    scenario: dict[str, Any] | None
 
 
 def understand_request(state: EngineeringAgentState) -> dict[str, Any]:
@@ -30,14 +40,16 @@ def understand_request(state: EngineeringAgentState) -> dict[str, Any]:
 
 def plan_experiment(state: EngineeringAgentState) -> dict[str, Any]:
     """Prepare an experiment draft using the selected planner."""
+    if "objective" not in state:
+        raise KeyError("objective")
     objective = state["objective"]
 
     if state.get("use_llm", False):
         draft = generate_llm_experiment(objective)
         return {"draft": draft.model_dump(mode="json")}
 
-    is_wet_braking = "brak" in objective.lower() and (
-        "wet" in objective.lower() or "rain" in objective.lower()
+    is_wet_braking = re.search(r"\bbrak(?:e|es|ed|ing)\b", objective, re.I) and re.search(
+        r"\b(?:wet|rain|rainy|raining|rainfall)\b", objective, re.I
     )
 
     if is_wet_braking:
@@ -77,14 +89,20 @@ def plan_experiment(state: EngineeringAgentState) -> dict[str, Any]:
 
 
 def validate_plan(state: EngineeringAgentState) -> dict[str, Any]:
+    if "draft" not in state:
+        raise KeyError("draft")
     draft = ExperimentDraft.model_validate(state["draft"])
     result = validate_experiment(draft)
     return {"validation": result.model_dump()}
 
 
 def prepare_mock_scenario(state: EngineeringAgentState) -> dict[str, Any]:
+    if "validation" not in state:
+        raise KeyError("validation")
     if not state["validation"]["valid"]:
         return {"scenario": None}
+    if "draft" not in state:
+        raise KeyError("draft")
     draft = ExperimentDraft.model_validate(state["draft"])
     result = create_scenario(draft)
     return {"scenario": result.model_dump()}
@@ -112,9 +130,13 @@ engineering_agent = build_engineering_agent()
 def create_experiment_draft(
     objective: str,
     use_llm: bool = False,
-) -> EngineeringAgentState:
-    """Run the Engineering Agent using the selected planner."""
-    return engineering_agent.invoke({
-        "objective": objective,
-        "use_llm": use_llm,
-    })
+) -> EngineeringAgentResult:
+    """Default to deterministic planning so F9 can reproduce a reviewed draft."""
+    result = engineering_agent.invoke({"objective": objective, "use_llm": use_llm})
+    return EngineeringAgentResult(
+        objective=result["objective"],
+        use_llm=result["use_llm"],
+        draft=result["draft"],
+        validation=result["validation"],
+        scenario=result["scenario"],
+    )

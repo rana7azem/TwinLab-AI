@@ -53,4 +53,4 @@ jobs:
         run: npm run build
 
       - name: Validate Docker Compose configuration
-        run: docker compose config --quiet
+        run: POSTGRES_PASSWORD="$(openssl rand -hex 24)" docker compose config --quiet

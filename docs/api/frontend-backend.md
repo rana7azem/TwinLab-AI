@@ -10,14 +10,19 @@ base URL from `VITE_API_BASE_URL` in its centralized API service.
 | --- | --- | --- | --- |
 | `GET` | `/api/v1/health` | `200` | Confirms the API process responds. |
 | `GET` | `/api/v1/health/ready` | `200` or `503` | Confirms database connectivity. |
+| `POST` | `/api/v1/experiments` | `201` | Save a manual Draft and return its Location. |
+| `POST` | `/api/v1/engineering-agent/draft` | `200` | Generate a [reviewable proposal](engineering-agent.md) without writing. |
+| `POST` | `/api/v1/engineering-agent/draft/accept` | `201` | Recheck and save the accepted proposal as an AI Draft. |
+| `GET` | `/api/v1/experiments?limit=25&offset=0` | `200` | List current resources newest first. |
+| `GET` | `/api/v1/experiments/{id}` | `200` | Read the current specification. |
+| `PUT` | `/api/v1/experiments/{id}` | `200` | Replace editable content at an expected revision. |
 
 Response shapes are captured in `contracts/api/v1/health.schema.json` and
 `contracts/api/v1/readiness.schema.json`. FastAPI publishes the current OpenAPI document at
 `/openapi.json` and interactive docs at `/docs`.
 
-The backend currently implements no Experiment, Scenario, Run, or Telemetry endpoints. Their
-schemas in this directory are provisional payload proposals, not a promise of HTTP routes or
-CRUD behavior.
+See [Experiment v1](experiment-v1.md) for examples and development identity requirements.
+Scenario, Run and Telemetry endpoints remain unavailable. Live Registry and Studio use the Draft API. Other workspace tools stay in demo mode.
 
 ## Request and response conventions
 
@@ -32,12 +37,11 @@ CRUD behavior.
 
 Current handled error responses use `{ "status": "http_error", "detail": ... }` for HTTP
 errors and `{ "status": "validation_error", "detail": [...] }` for request validation errors.
-Authentication, authorization, pagination, resource CRUD, and a general error taxonomy have
-not been designed.
+Authentication and authorization remain outside the development Draft API.
 
 ## Provisional resource contracts
 
-`experiment.schema.json`, `scenario.schema.json`, `run.schema.json`, and
+`scenario.schema.json`, `run.schema.json`, and
 `telemetry-batch.schema.json` describe an initial shared vocabulary. They intentionally do not
 create database models or constrain API route shape. Lifecycle values, required fields,
 relationships, naming, units, and metadata rules require product and engineering review

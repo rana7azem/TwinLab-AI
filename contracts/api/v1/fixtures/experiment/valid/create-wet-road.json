@@ -1,0 +1,35 @@
+{
+  "specification": {
+    "objective": "Compare braking on wet roads",
+    "scenarioFamily": "emergency_braking",
+    "scenarios": [
+      {
+        "name": "Wet braking",
+        "environment": "road",
+        "weather": "rain",
+        "roadSurface": "wet",
+        "trafficLevel": "low",
+        "parameterDefinition": {
+          "speedKmh": [
+            30,
+            50,
+            70
+          ],
+          "friction": {
+            "min": 0.3,
+            "max": 0.7
+          }
+        }
+      }
+    ],
+    "evaluationMetrics": [
+      "collision",
+      "stopping_distance",
+      "time_to_collision"
+    ],
+    "executionPlan": {
+      "runCount": 9,
+      "variationMethod": "grid"
+    }
+  }
+}
