@@ -1,3 +1,4 @@
+import re
 from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -37,8 +38,8 @@ def plan_experiment(state: EngineeringAgentState) -> dict[str, Any]:
     if "objective" not in state:
         raise KeyError("objective")
     objective = state["objective"]
-    is_wet_braking = "brak" in objective.lower() and (
-        "wet" in objective.lower() or "rain" in objective.lower()
+    is_wet_braking = re.search(r"\bbrak(?:e|es|ed|ing)\b", objective, re.I) and re.search(
+        r"\b(?:wet|rain|rainy|raining|rainfall)\b", objective, re.I
     )
 
     if is_wet_braking:

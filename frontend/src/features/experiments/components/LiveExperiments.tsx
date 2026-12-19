@@ -5,6 +5,7 @@ import { Button, SectionHeader, StatusLabel, SurfacePanel } from '../../../compo
 import type { ExperimentResponse } from '../../../lib/experimentApi';
 import { errorText, liveDrafts, pageSize } from '../services/liveDrafts';
 import { LiveStudio } from './LiveStudio';
+import { AgentReview } from './AgentReview';
 
 type Page = Awaited<ReturnType<typeof liveDrafts.list>>;
 
@@ -36,7 +37,11 @@ export default function LiveExperiments() {
           </Button>
         )}
       </div>
-      <LiveContent key={JSON.stringify([offset, draft])} offset={offset} draft={draft} show={show} />
+      {draft === 'agent' ? (
+        <AgentReview onReject={() => show(offset, undefined, true)} onSaved={(id) => show(0, id, true)} />
+      ) : (
+        <LiveContent key={JSON.stringify([offset, draft])} offset={offset} draft={draft} show={show} />
+      )}
     </div>
   );
 }
@@ -101,10 +106,13 @@ function LiveContent({
         title="Experiments Registry"
         description="Saved experiments, newest first."
         action={
-          <Button variant="primary" onClick={() => show(0, 'new')}>
-            <Plus size={16} />
-            New draft
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => show(offset, 'agent')}>Draft with Engineering Agent</Button>
+            <Button variant="primary" onClick={() => show(0, 'new')}>
+              <Plus size={16} />
+              New draft
+            </Button>
+          </div>
         }
       />
       <SurfacePanel className="divide-y divide-slate-800">
@@ -128,6 +136,7 @@ function LiveContent({
               </div>
               <div className="font-mono text-xs text-slate-500 mt-1">
                 {row.id.slice(0, 8)} · v{row.specificationVersion}
+                {row.sourceType === 'ai_drafted' && <span className="text-cyan-300"> · AI drafted</span>}
               </div>
             </div>
             <span className="text-xs text-slate-400">Updated {new Date(row.updatedAt).toLocaleString()}</span>

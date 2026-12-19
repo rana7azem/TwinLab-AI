@@ -12,7 +12,6 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.core.config import Settings, get_settings
 from app.core.database import get_session
 from app.main import app
 from app.modules.experiments import service
@@ -20,7 +19,6 @@ from app.modules.experiments.models import (
     AuditEvent,
     Experiment,
     Scenario,
-    User,
 )
 from app.modules.experiments.models import ExperimentSpecificationVersion as Revision
 
@@ -31,17 +29,6 @@ SCHEMA = Draft202012Validator(
 )
 BASIC = json.loads((CONTRACT / "fixtures/experiment/valid/create-basic.json").read_bytes())
 WET = json.loads((CONTRACT / "fixtures/experiment/valid/create-wet-road.json").read_bytes())
-
-
-@pytest.fixture
-def settings(engine, monkeypatch):
-    with Session(engine) as db, db.begin():
-        actor = User(identity_key=f"api-test:{uuid4()}")
-        db.add(actor)
-        db.flush()
-        config = Settings(app_env="development", development_engineer_id=actor.user_id)
-    monkeypatch.setitem(app.dependency_overrides, get_settings, lambda: config)
-    return config
 
 
 def create(client):

@@ -54,6 +54,10 @@ selections. Review the result before saving again. Scenarios are compared as one
 The remaining workspace, including Assistant handoffs, stays in demo mode. No demo records
 are imported. A live connection error never falls back to demo data.
 
+Choose **Draft with Engineering Agent** in the live Registry to generate an offline proposal.
+Review its parameters, metrics and run count before saving. See the
+[review and acceptance API](../docs/api/engineering-agent.md) for details.
+
 ## Application Routes
 
 - `/` — Engineering Command Center

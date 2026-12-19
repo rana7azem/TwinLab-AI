@@ -33,7 +33,7 @@ export function isConflict(error: unknown) {
   return error instanceof ApiError && error.status === 409;
 }
 
-function read(row: ExperimentResponse, expectedId?: string) {
+export function readExperiment(row: ExperimentResponse, expectedId?: string) {
   if (
     !row ||
     !uuid.test(row.id) ||
@@ -59,22 +59,22 @@ export const liveDrafts = {
       { signal },
     );
     if (!Array.isArray(rows)) throw new Error('Expected an experiment list.');
-    return { rows: rows.slice(0, pageSize).map((row) => read(row)), more: rows.length > pageSize };
+    return { rows: rows.slice(0, pageSize).map((row) => readExperiment(row)), more: rows.length > pageSize };
   },
   async get(id: string, signal?: AbortSignal) {
-    return read(await apiClient.get<ExperimentResponse>(resource(id), { signal }), id);
+    return readExperiment(await apiClient.get<ExperimentResponse>(resource(id), { signal }), id);
   },
   async save(form: DraftForm, base: ExperimentResponse | null) {
     const specification = toSpecification(form);
     if (!base) {
       const create: ExperimentDraft = { specification };
-      return read(await apiClient.post<ExperimentResponse>('/experiments', create));
+      return readExperiment(await apiClient.post<ExperimentResponse>('/experiments', create));
     }
     const replace: ReplaceExperimentDraft = {
       expectedSpecificationVersion: base.specificationVersion,
       specification,
     };
-    return read(await apiClient.put<ExperimentResponse>(resource(base.id), replace), base.id);
+    return readExperiment(await apiClient.put<ExperimentResponse>(resource(base.id), replace), base.id);
   },
 };
 

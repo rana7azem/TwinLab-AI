@@ -182,7 +182,10 @@ export function LiveStudio({
         title="Experiment Studio"
         description={
           base
-            ? base.id + ' · Revision ' + base.specificationVersion
+            ? (base.sourceType === 'ai_drafted' ? 'AI drafted · ' : '') +
+              base.id +
+              ' · Revision ' +
+              base.specificationVersion
             : 'New draft · Save to create a persistent experiment.'
         }
       />

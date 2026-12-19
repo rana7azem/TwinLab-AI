@@ -65,6 +65,18 @@ class Experiment(Base):
     updated_at: Mapped[Timestamp]
 
 
+class AgentProposal(Base):
+    __tablename__ = "agent_proposal"
+
+    proposal_id: Mapped[Identifier]
+    actor_id: Mapped[UUID] = mapped_column(sa.ForeignKey("app_user.user_id"))
+    draft_digest: Mapped[bytes]
+    created_at: Mapped[Timestamp]
+    experiment_id: Mapped[UUID | None] = mapped_column(
+        sa.ForeignKey("experiment.experiment_id"), unique=True
+    )
+
+
 class ExperimentSpecificationVersion(Base):
     __tablename__ = "experiment_specification_version"
     __table_args__ = (
