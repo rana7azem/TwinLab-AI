@@ -65,7 +65,9 @@ def preview(payload: Objective, service: Service) -> Preview:
         config = capabilities(settings)
         if config.gemini != "available" or settings.google_api_key is None:
             raise HTTPException(503, {"code": f"gemini_{config.gemini}"})
-        gemini = F9Gemini(config.model, settings.google_api_key)
+        gemini = F9Gemini(
+            config.model, settings.google_api_key, diagnostics=settings.app_env == "development"
+        )
     proposal = _preview(payload.objective, gemini)
     model = gemini.model if gemini else None
     key = service.register_proposal(proposal.draft, model_name=model)

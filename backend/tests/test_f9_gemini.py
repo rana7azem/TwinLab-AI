@@ -4,6 +4,7 @@ from unittest.mock import Mock
 from uuid import UUID, uuid4
 
 import pytest
+from langchain_google_genai._function_utils import convert_to_genai_function_declarations
 from pydantic import SecretStr, ValidationError
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -13,6 +14,7 @@ from app.api.v1.experiments import ExperimentDraft
 from app.core.config import Settings, get_settings
 from app.main import app
 from app.modules.agents.engineering_agent import llm_planner
+from app.modules.agents.engineering_agent.parameter_mapping import PARAMETERS
 from app.modules.experiments.models import AgentProposal
 from app.modules.experiments.service import ExperimentService
 
@@ -117,6 +119,93 @@ def test_unavailable(client, offline, provider, enabled, code):
     offline.session.add.assert_not_called()
 
 
+@pytest.mark.parametrize("names", [("speed_kmh", "friction_coefficient"), ("speedKmh", "friction")])
+def test_wet_braking_parameter_vocabulary(client, offline, provider, names):
+    invoke = provider[1]
+    speeds, friction = [30, 50, 70], [0.3, 0.5, 0.7]
+    metrics = ["collision", "stopping_distance", "time_to_collision"]
+    objective = (
+        "Wet braking: speed_kmh [30, 50, 70], friction_coefficient [0.3, 0.5, 0.7]. "
+        "Weather rain, road surface wet, traffic low. 9 runs. Metrics: " + ", ".join(metrics)
+    )
+    data = invoke.return_value
+    data["scenario"].update(name="Wet braking", weather="rain")
+    data.update(
+        parameter_ranges=[
+            {"name": names[0], "values": speeds},
+            {"name": names[1], "values": friction},
+        ],
+        evaluation_metrics=metrics,
+        number_of_runs=9,
+    )
+    response = client.post(URL, json={"planner": "gemini", "objective": objective})
+    invoke.assert_called_once()
+    assert response.status_code == 200, response.json().get("detail")
+    draft = response.json()["draft"]
+    spec = draft["specification"]
+    assert spec["objective"] == objective
+    assert spec["executionPlan"] == {"runCount": 9}
+    assert spec["evaluationMetrics"] == metrics
+    assert spec["scenarios"][0]["parameterDefinition"] == {
+        "speedKmh": speeds,
+        "friction": friction,
+    }
+    assert offline.session.get.return_value.draft_snapshot == draft
+
+
+def test_f9_all_canonical_names(client, offline, provider):
+    provider[1].return_value["parameter_ranges"] = [
+        {"name": p.canonical, "values": [i, 0, i]} for i, p in enumerate(PARAMETERS)
+    ]
+    response = client.post(URL, json=REQUEST)
+    assert response.status_code == 200
+    scenario = response.json()["draft"]["specification"]["scenarios"][0]
+    assert scenario["parameterDefinition"] == {
+        p.canonical: [i, 0, i] for i, p in enumerate(PARAMETERS)
+    }
+
+
+def test_converted_f9_tool_constrains_names_only_for_production():
+    def item(schema):
+        tool = convert_to_genai_function_declarations([schema])[0].function_declarations[0]
+        return tool.parameters.properties["parameter_ranges"].items
+
+    declaration = item(llm_planner.F9Draft)
+    assert set(declaration.required) == {"name", "values"}
+    assert declaration.properties["values"].items.type.value == "NUMBER"
+    assert declaration.properties["name"].enum == [
+        *(p.aliases[0] for p in PARAMETERS),
+        "unsupported_constraint",
+    ]
+    assert not item(llm_planner.LLMExperimentDraft).properties["name"].enum
+
+
+@pytest.mark.parametrize(
+    "name,label",
+    [
+        ("unsupported_constraint", "unsupported_constraint"),
+        ("speed_kmh (km/h)", "speed_kmh (km/h)"),
+        ("weather", "weather"),
+        ("private_user_text", "<redacted>"),
+    ],
+)
+def test_development_diagnostics(client, offline, provider, caplog, name, label):
+    provider[1].return_value["parameter_ranges"].append({"name": name, "values": [1]})
+    for environment in ("development", "production"):
+        caplog.clear()
+        offline.settings.app_env = environment
+        response = client.post(URL, json=REQUEST)
+        assert response.status_code == 422
+        assert response.json()["detail"]["code"] == "unsupported_parameter"
+        offline.session.add.assert_not_called()
+        assert "private_user_text" not in caplog.text + response.text
+        assert OBJECTIVE not in caplog.text and KEY.get_secret_value() not in caplog.text
+        if environment == "development":
+            assert f"index=1 name={label} reason=unsupported_parameter" in caplog.text
+        else:
+            assert "F9 parameter" not in caplog.text
+
+
 @pytest.mark.parametrize("model", [MODEL, "gemini-3.5-flash-lite"])
 def test_generation_and_offline_acceptance(client, offline, provider, monkeypatch, model):
     factory, invoke = provider
@@ -134,7 +223,8 @@ def test_generation_and_offline_acceptance(client, offline, provider, monkeypatc
         model=model, api_key=KEY, vertexai=False, timeout=30, max_retries=0
     )
     messages = invoke.call_args.args[0]
-    assert "visibilityMeters (m)" in messages[0][1] and messages[1] == ("human", OBJECTIVE)
+    assert "visibility_m (m)" in messages[0][1] and messages[1] == ("human", OBJECTIVE)
+    assert "visibilityMeters" not in messages[0][1]
     receipt = offline.session.get.return_value
     assert receipt.planner == "gemini" and receipt.model_name == model
     assert receipt.draft_snapshot == body["draft"]
@@ -164,6 +254,7 @@ def test_generation_and_offline_acceptance(client, offline, provider, monkeypatc
         ("unknown", 422, "unsupported_parameter"),
         ("sensor_noise_level", 422, "unsupported_parameter"),
         ("visibility_m", 422, "duplicate_parameter"),
+        ("visibilityMeters", 422, "duplicate_parameter"),
         ("visibility_distance_m", 422, "duplicate_parameter"),
     ],
 )
