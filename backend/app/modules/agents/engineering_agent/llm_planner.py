@@ -1,9 +1,10 @@
-
 import os
+from dataclasses import dataclass, field
 
 from langchain_google_genai import ChatGoogleGenerativeAI
-from pydantic import BaseModel, Field, FiniteFloat
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, SecretStr
 
+from app.modules.agents.engineering_agent.parameter_mapping import PARAMETERS, MappingError
 from app.modules.agents.engineering_agent.schemas import (
     ExperimentDraft,
     ScenarioDraft,
@@ -46,37 +47,71 @@ Generate an experiment proposal for human review.
 """
 
 
-def generate_llm_experiment(objective: str) -> ExperimentDraft:
-    model_name = os.getenv(
-        "ENGINEERING_LLM_MODEL",
-        "gemini-3.5-flash-lite",
-    )
+@dataclass(frozen=True)
+class F9Gemini:
+    model: str
+    key: SecretStr = field(repr=False)
+
+
+class F9Range(ParameterRange):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    name: str = Field(pattern=r"^\S(?:.*\S)?$")
+
+
+class F9Draft(LLMExperimentDraft):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    parameter_ranges: list[F9Range] = Field(min_length=1)
+
+
+def generate_llm_experiment(objective: str, *, gemini: F9Gemini | None = None) -> ExperimentDraft:
+    prompt = SYSTEM_PROMPT
+    schema = LLMExperimentDraft
+    options = {}
+    if gemini:
+        model_name = gemini.model
+        options = {"api_key": gemini.key, "vertexai": False}
+        schema = F9Draft
+        prompt += """
+F9: Use exactly the source name on the left for each applicable quantity.
+The right side gives its canonical identifier and required unit.
+Keep discrete samples, repeats, roles, conditions, metrics and the requested run budget.
+Use finite nonnegative samples. Do not infer missing units or approximate a constraint.
+If a constraint cannot be represented, use the parameter name unsupported_constraint
+so the proposal is rejected for review. Never omit it or substitute a different quantity.
+""" + "\n".join(f"{p.aliases[0]} -> {p.canonical} ({p.unit})" for p in PARAMETERS)
+    else:
+        model_name = os.getenv("ENGINEERING_LLM_MODEL", "gemini-3.5-flash-lite")
 
     llm = ChatGoogleGenerativeAI(
         model=model_name,
         timeout=30,
         max_retries=0,
+        **options,
     )
 
     planner = llm.with_structured_output(
-        LLMExperimentDraft,
+        schema,
         method="function_calling",
     )
 
-    result = planner.invoke([
-        ("system", SYSTEM_PROMPT),
-        ("human", objective),
-    ])
+    result = planner.invoke(
+        [
+            ("system", prompt),
+            ("human", objective),
+        ]
+    )
 
-    result = LLMExperimentDraft.model_validate(result)
+    result = schema.model_validate(result)
+    if gemini and gemini.key.get_secret_value() in result.model_dump_json():
+        raise ValueError("Unsafe provider output")
 
     parameters = {}
 
     for parameter in result.parameter_ranges:
         if parameter.name in parameters:
-            raise ValueError(
-                f"Duplicate parameter: {parameter.name}"
-            )
+            if gemini:
+                raise MappingError("duplicate_parameter", "Repeated Gemini parameter name.")
+            raise ValueError(f"Duplicate parameter: {parameter.name}")
 
         parameters[parameter.name] = parameter.values
 

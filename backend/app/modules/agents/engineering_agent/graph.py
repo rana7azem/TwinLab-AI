@@ -1,9 +1,11 @@
 import re
+from functools import partial
 from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
 from app.modules.agents.engineering_agent.llm_planner import (
+    F9Gemini,
     generate_llm_experiment,
 )
 from app.modules.agents.engineering_agent.schemas import ExperimentDraft, ScenarioDraft
@@ -38,14 +40,20 @@ def understand_request(state: EngineeringAgentState) -> dict[str, Any]:
     return {"objective": objective}
 
 
-def plan_experiment(state: EngineeringAgentState) -> dict[str, Any]:
+def plan_experiment(
+    state: EngineeringAgentState, *, gemini: F9Gemini | None = None
+) -> dict[str, Any]:
     """Prepare an experiment draft using the selected planner."""
     if "objective" not in state:
         raise KeyError("objective")
     objective = state["objective"]
 
     if state.get("use_llm", False):
-        draft = generate_llm_experiment(objective)
+        draft = (
+            generate_llm_experiment(objective, gemini=gemini)
+            if gemini
+            else generate_llm_experiment(objective)
+        )
         return {"draft": draft.model_dump(mode="json")}
 
     is_wet_braking = re.search(r"\bbrak(?:e|es|ed|ing)\b", objective, re.I) and re.search(
@@ -108,10 +116,12 @@ def prepare_mock_scenario(state: EngineeringAgentState) -> dict[str, Any]:
     return {"scenario": result.model_dump()}
 
 
-def build_engineering_agent():
+def build_engineering_agent(*, gemini: F9Gemini | None = None):
     workflow = StateGraph(EngineeringAgentState)
     workflow.add_node("understand_request", understand_request)
-    workflow.add_node("plan_experiment", plan_experiment)
+    # Bind F9 credentials outside the streamed graph state and shared research graph.
+    planner = partial(plan_experiment, gemini=gemini) if gemini else plan_experiment
+    workflow.add_node("plan_experiment", planner)
     workflow.add_node("validate_plan", validate_plan)
     workflow.add_node("prepare_mock_scenario", prepare_mock_scenario)
 
@@ -130,9 +140,12 @@ engineering_agent = build_engineering_agent()
 def create_experiment_draft(
     objective: str,
     use_llm: bool = False,
+    *,
+    gemini: F9Gemini | None = None,
 ) -> EngineeringAgentResult:
-    """Default to deterministic planning so F9 can reproduce a reviewed draft."""
-    result = engineering_agent.invoke({"objective": objective, "use_llm": use_llm})
+    """Keep the original compiled graph for baseline and research callers."""
+    workflow = build_engineering_agent(gemini=gemini) if gemini else engineering_agent
+    result = workflow.invoke({"objective": objective, "use_llm": use_llm or gemini is not None})
     return EngineeringAgentResult(
         objective=result["objective"],
         use_llm=result["use_llm"],

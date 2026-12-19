@@ -2,10 +2,13 @@
 
 from collections.abc import Sequence
 
+from langchain_core.exceptions import OutputParserException
+from langchain_google_genai.chat_models import GoogleTimeoutError
 from pydantic import ValidationError
 
 from app.api.v1.experiments import ExperimentDraft, WireModel
 from app.modules.agents.engineering_agent import graph
+from app.modules.agents.engineering_agent.llm_planner import F9Gemini
 from app.modules.agents.engineering_agent.parameter_mapping import MappingError, map_parameters
 from app.modules.agents.engineering_agent.schemas import ExperimentDraft as AgentDraft
 from app.modules.agents.engineering_agent.schemas import ValidationResult
@@ -69,12 +72,22 @@ def map_plans(plans: Sequence[AgentDraft]) -> ExperimentDraft:
     )
 
 
-def generate(objective: str) -> Proposal:
+def generate(objective: str, *, gemini: F9Gemini | None = None) -> Proposal:
     try:
-        result = graph.create_experiment_draft(objective)
-    except Exception as exc:
+        result = (
+            graph.create_experiment_draft(objective, gemini=gemini)
+            if gemini
+            else graph.create_experiment_draft(objective)
+        )
+    except MappingError as exc:
+        raise ProposalError(exc.code, [str(exc)]) from None
+    except (TimeoutError, GoogleTimeoutError):
+        raise ProposalError("generation_timeout", ["Proposal generation timed out."]) from None
+    except (ValidationError, OutputParserException):
+        raise ProposalError("invalid_agent_output", ["Invalid structured proposal."]) from None
+    except Exception:
         # The provider boundary must never pass raw exceptions to the browser.
-        raise ProposalError("generation_failed", ["Unable to generate a proposal."]) from exc
+        raise ProposalError("generation_failed", ["Unable to generate a proposal."]) from None
 
     try:
         validation = ValidationResult.model_validate(result["validation"], strict=True)

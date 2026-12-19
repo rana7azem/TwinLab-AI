@@ -5,7 +5,7 @@ import json
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
-from typing import Literal
+from typing import Literal, get_args
 from uuid import UUID
 
 from pydantic import ValidationError
@@ -13,7 +13,7 @@ from sqlalchemy import and_, func, select
 from sqlalchemy.orm import Session
 
 from app.api.v1.experiments import ExperimentDraft, ExperimentResponse, ReplaceExperimentDraft
-from app.core.config import Settings
+from app.core.config import GeminiModel, Settings
 from app.modules.experiments.identity import development_engineer
 from app.modules.experiments.models import AgentProposal, AuditEvent, Experiment, User
 from app.modules.experiments.models import ExperimentSpecificationVersion as Revision
@@ -33,7 +33,10 @@ def _reviewed_draft(receipt: AgentProposal) -> ExperimentDraft | None:
     """Legacy receipts can authorize replay only. Never infer their original content."""
     if receipt.draft_snapshot is None and receipt.planner is None and receipt.model_name is None:
         return None
-    if receipt.planner != "deterministic" or receipt.model_name is not None:
+    if not (
+        (receipt.planner == "deterministic" and receipt.model_name is None)
+        or (receipt.planner == "gemini" and receipt.model_name in get_args(GeminiModel))
+    ):
         raise ProposalChanged
     try:
         reviewed = ExperimentDraft.model_validate(receipt.draft_snapshot)
@@ -125,7 +128,9 @@ class ExperimentService:
         with self._transaction():
             pass
 
-    def register_proposal(self, draft: ExperimentDraft) -> UUID:
+    def register_proposal(self, draft: ExperimentDraft, *, model_name: str | None = None) -> UUID:
+        if model_name is not None and model_name not in get_args(GeminiModel):
+            raise ValueError("Unsupported Gemini model")
         with self._transaction() as actor:
             snapshot = draft.model_dump(mode="json", by_alias=True)
             reviewed = ExperimentDraft.model_validate(snapshot)
@@ -133,8 +138,8 @@ class ExperimentService:
                 actor_id=actor.user_id,
                 draft_snapshot=snapshot,
                 draft_digest=_digest(reviewed),
-                planner="deterministic",
-                model_name=None,
+                planner="gemini" if model_name is not None else "deterministic",
+                model_name=model_name,
             )
             self.session.add(receipt)
             self.session.flush()

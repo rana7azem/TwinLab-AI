@@ -109,6 +109,22 @@ def test_proposal_database_guards(engine, settings):
         key = ExperimentService(session, settings).register_proposal(draft)
         with pytest.raises(IntegrityError), session.begin():
             session.get_one(AgentProposal, key).draft_snapshot = {}
+        for planner, model in (
+            ("gemini", None),
+            ("gemini", "unknown-model"),
+            ("deterministic", "gemini-3.1-flash-lite"),
+            (None, "gemini-3.1-flash-lite"),
+        ):
+            with pytest.raises(IntegrityError), session.begin():
+                session.add(
+                    AgentProposal(
+                        actor_id=settings.development_engineer_id,
+                        draft_snapshot=draft.model_dump(mode="json", by_alias=True),
+                        draft_digest=_digest(draft),
+                        planner=planner,
+                        model_name=model,
+                    )
+                )
         with pytest.raises(IntegrityError), session.begin():
             session.add(
                 AgentProposal(
@@ -118,7 +134,7 @@ def test_proposal_database_guards(engine, settings):
 
 
 def test_upgrade_legacy_receipts(engine, settings):
-    """Run both real receipt migrations in a disposable schema, rolling all DDL back."""
+    """Run the receipt migrations in a disposable schema, rolling all DDL back."""
     scripts = ScriptDirectory(str(Path(__file__).resolve().parents[1] / "migrations"))
     draft = generate("Wet braking").draft
     accepted, pending = uuid4(), uuid4()
@@ -145,8 +161,14 @@ def test_upgrade_legacy_receipts(engine, settings):
                 ],
             )
             scripts.get_revision("f900062").module.upgrade()
+            with Session(connection, join_transaction_mode="create_savepoint") as db:
+                deterministic = ExperimentService(db, settings).register_proposal(draft)
+            scripts.get_revision("f900063").module.upgrade()
         with Session(connection, join_transaction_mode="create_savepoint") as db:
             service = ExperimentService(db, settings)
+            created, first = service.accept_proposal(deterministic, draft)
+            assert first and created.specification == draft.specification
+            assert service.accept_proposal(deterministic, draft) == (created, False)
             replay, first = service.accept_proposal(accepted, draft)
             assert not first and replay.id == experiment.id
             with pytest.raises(ProposalChanged):

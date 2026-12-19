@@ -1,12 +1,13 @@
 from functools import lru_cache
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 BACKEND = Path(__file__).resolve().parents[2]
+GeminiModel = Literal["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]
 
 
 class Settings(BaseSettings):
@@ -31,6 +32,9 @@ class Settings(BaseSettings):
     database_host: str = "127.0.0.1"
     database_port: int = 55432
     development_engineer_id: UUID | None = None
+    f9_gemini_enabled: bool = False
+    f9_gemini_model: GeminiModel = "gemini-3.1-flash-lite"
+    google_api_key: SecretStr | None = Field(default=None, repr=False)
     # No expiry in the pilot. A future retention worker needs separate approval.
     specification_retention_days: int | None = Field(default=None, gt=0)
 
