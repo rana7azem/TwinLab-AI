@@ -1,0 +1,28 @@
+nav button[aria-current=page]{border-bottom:2px solid var(--cyan)}
+nav button:enabled:not([aria-current]):not(:hover){color:#c4d1e2}
+.bench>h2{padding:0 0 12px;font-size:22px}
+.bench p{margin:10px 0;font-size:14px}
+.bench [role=alert]{color:#ffb092}
+.filters,.cards{display:grid;gap:14px;margin:18px 0}
+.filters{grid-template-columns:1fr 1fr .7fr 1.6fr auto;align-items:end}
+.filters label{text-transform:capitalize;min-width:0;margin:0}
+.filters select{margin-top:6px;font-weight:400}
+.filters button{padding:12px;color:var(--cyan)}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards section{padding:16px}
+.cards h3{font-size:17px}
+.cards p{font-size:13px}
+.cards small{margin-top:18px;color:var(--cyan)}
+.rate{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;font-size:13px;margin-top:11px}
+.rate i{font-style:normal;color:var(--muted)}
+.rate>div{width:100%;background:#253345;border-radius:6px;overflow:hidden}
+.rate>div>div{background:var(--cyan);height:5px}
+.bench code{display:block;overflow-wrap:anywhere;margin-top:6px}
+.sources,.records{margin-top:16px;padding:0 18px 14px}
+.bench section h2{padding:14px 0}
+.sources>div{margin-top:14px}
+.records details{padding:12px 0;border-bottom:1px solid var(--border)}
+.records summary{cursor:pointer;font-size:14px}
+.records summary span{float:right;color:var(--cyan)}
+@media(max-width:1150px){.cards,.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cards,.filters{grid-template-columns:minmax(0,1fr)}.records summary span{display:block;float:none}}

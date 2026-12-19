@@ -1,0 +1,17 @@
+.space{margin:20px 0;border-top:1px solid var(--border)}
+.counts,.selectors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.counts span{color:var(--cyan);font:600 20px/1.6 Consolas,monospace}
+.selectors{margin-top:12px}
+.selectors label{min-width:0;margin:0}
+.selectors select{margin-top:4px;font-size:13px;padding:8px}
+.plot{background:#090f19;border:1px solid var(--border);border-radius:12px;padding:14px 8px 8px;margin-top:12px}
+.axis{text-align:center;color:#caddf2;font:13px Consolas,monospace}
+.plane{position:relative;margin:22px 32px 34px 65px;height:180px;border:solid #53677e;border-width:0 0 1px 1px;background:linear-gradient(#1a293a 1px,transparent 1px),linear-gradient(90deg,#1a293a 1px,transparent 1px);background-size:25% 25%}
+.plane.line{height:0;margin:24px 32px 34px;border-left:0}
+.plane span{position:absolute;color:#a4b8d0;font:11px Consolas,monospace;white-space:nowrap}
+.xtick{top:calc(100% + 11px);transform:translateX(-50%)}
+.ytick{right:calc(100% + 10px);transform:translateY(50%)}
+.plane button{position:absolute;transform:translate(-50%,50%);border:0;border-radius:50%;width:16px;height:16px;padding:0;background:radial-gradient(circle,var(--cyan) 0 3px,#154458 4px 5px,transparent 6px)}
+.plane button:hover,.plane button:focus-visible{outline:2px solid var(--cyan);z-index:1}
+.readout{text-align:center;padding:8px;color:var(--cyan);background:#10202e;margin-top:10px;border-radius:6px;font:13px/1.5 Consolas,monospace}
+@media(max-width:480px){.counts small{letter-spacing:0}.plane button{width:12px;height:12px}}
