@@ -8,6 +8,11 @@ export function isLiveRegistry(params: URLSearchParams) {
   return (params.get('mode') ?? defaultMode) === 'live';
 }
 
+export function isLiveWorkspace({ pathname, search }: { pathname: string; search: string }) {
+  return /^\/assistant\/?$/.test(pathname) ||
+    (/^\/experiments\/?$/.test(pathname) && isLiveRegistry(new URLSearchParams(search)));
+}
+
 const DEFAULT_TIMEOUT_MS = 15000;
 
 export type AuthTokenProvider = () => Promise<string | null> | string | null;

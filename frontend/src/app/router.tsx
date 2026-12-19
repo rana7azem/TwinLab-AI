@@ -1,6 +1,5 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { AnalyticsPage } from '../features/analytics/AnalyticsPage';
-import { AssistantPage } from '../features/assistant/AssistantPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { EngineeringMemoryPage } from '../features/engineering-memory/EngineeringMemoryPage';
 import { ExperimentsPage } from '../features/experiments/ExperimentsPage';
@@ -23,7 +22,10 @@ export const router = createBrowserRouter([
       { path: 'failure-analysis', element: <FailureAnalysisPage /> },
       { path: 'safety-boundaries', element: <SafetyBoundariesPage /> },
       { path: 'engineering-memory', element: <EngineeringMemoryPage /> },
-      { path: 'assistant', element: <AssistantPage /> },
+      {
+        path: 'assistant',
+        lazy: async () => ({ Component: (await import('../features/assistant/AssistantPage')).AssistantPage }),
+      },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },

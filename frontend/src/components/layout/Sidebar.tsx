@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { isLiveRegistry } from '../../services/api';
+import { isLiveWorkspace } from '../../services/api';
 import {
   Activity,
   BarChart3,
@@ -58,7 +58,7 @@ interface SidebarProps {
 export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
-  const live = pathname === '/experiments' && isLiveRegistry(new URLSearchParams(search));
+  const live = isLiveWorkspace({ pathname, search });
   const { isMockMode, loadError, experiments, activeExperiment, setActiveExperimentId, setStudioFocusMode } =
     useTwinLab();
 

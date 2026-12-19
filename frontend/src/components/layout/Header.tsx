@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { isLiveRegistry } from '../../services/api';
+import { isLiveRegistry, isLiveWorkspace } from '../../services/api';
 import { Bot, Menu, Plus } from 'lucide-react';
 import { useTwinLab } from '../../hooks/useTwinLab';
 import { Button } from '../ui/Primitives';
@@ -13,7 +13,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ currentTitle, onOpenMobileMenu }) => {
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
-  const live = pathname === '/experiments' && isLiveRegistry(new URLSearchParams(search));
+  const live = isLiveWorkspace({ pathname, search });
   const { activeExperiment, agentDrawerOpen, toggleAgentDrawer, setStudioFocusMode } = useTwinLab();
 
   return (
@@ -47,21 +47,21 @@ export const Header: React.FC<HeaderProps> = ({ currentTitle, onOpenMobileMenu }
       </div>}
 
       <div className="flex items-center gap-2.5 shrink-0">
-        <Button
+        {!pathname.startsWith('/assistant') && <Button
           variant={agentDrawerOpen ? 'primary' : 'secondary'}
           size="sm"
-          onClick={toggleAgentDrawer}
-          aria-expanded={agentDrawerOpen}
-          aria-label="Toggle Engineering AI Agent side panel"
+          onClick={live ? () => navigate('/assistant') : toggleAgentDrawer}
+          aria-expanded={live ? undefined : agentDrawerOpen}
+          aria-label={live ? 'Open Engineering AI Assistant' : 'Toggle Engineering AI demo panel'}
         >
           <Bot className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Engineering AI</span>
-        </Button>
+        </Button>}
         <Button
           variant="primary"
           size="sm"
           onClick={() => {
-            if (isLiveRegistry(new URLSearchParams(search))) {
+            if (live || isLiveRegistry(new URLSearchParams(search))) {
               navigate('/experiments?mode=live&draft=new');
               return;
             }

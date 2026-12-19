@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { generateDraft, acceptDraft, getCapabilities, parameterUnit } from '../src/features/experiments/services/agentDraft.ts';
-import { isLiveRegistry, USE_MOCK_DATA } from '../src/services/api.ts';
+import { isLiveRegistry, isLiveWorkspace, USE_MOCK_DATA } from '../src/services/api.ts';
 import { liveDrafts } from '../src/features/experiments/services/liveDrafts.ts';
 
 const fixture = (name) =>
@@ -101,6 +101,16 @@ test('live F9 registry selection leaves the legacy workspace in demo mode', () =
   assert.equal(USE_MOCK_DATA, true);
   assert.equal(isLiveRegistry(new URLSearchParams('mode=live')), true);
   assert.equal(isLiveRegistry(new URLSearchParams('mode=demo')), false);
+});
+
+test('assistant always uses live F9 while demo modules keep their own context', () => {
+  for (const pathname of ['/assistant', '/assistant/']) {
+    assert.equal(isLiveWorkspace({ pathname, search: '' }), true);
+    assert.equal(isLiveWorkspace({ pathname, search: '?mode=demo' }), true);
+  }
+  assert.equal(isLiveWorkspace({ pathname: '/experiments', search: '?mode=live' }), true);
+  assert.equal(isLiveWorkspace({ pathname: '/experiments', search: '?mode=demo' }), false);
+  assert.equal(isLiveWorkspace({ pathname: '/simulation', search: '?mode=live' }), false);
 });
 
 test('capabilities use read-only server configuration and fail closed', async (t) => {

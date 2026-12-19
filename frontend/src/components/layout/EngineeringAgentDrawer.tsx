@@ -29,7 +29,7 @@ export const EngineeringAgentDrawer: React.FC<{ currentViewTitle: string }> = ({
       <div className="px-4 h-14 border-b border-slate-800/90 flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           <Bot className="w-4 h-4 text-cyan-400 shrink-0" />
-          <span className="text-sm font-semibold text-slate-100 truncate">Engineering AI Agent</span>
+          <span className="text-sm font-semibold text-slate-100 truncate">Engineering AI · Demo</span>
         </div>
         <div className="flex items-center gap-1 shrink-0">
           <button
@@ -38,8 +38,8 @@ export const EngineeringAgentDrawer: React.FC<{ currentViewTitle: string }> = ({
               navigate('/assistant');
               setAgentDrawerOpen(false);
             }}
-            title="Expand full Engineering AI workspace"
-            aria-label="Expand full Engineering AI workspace"
+            title="Open live Engineering AI Assistant"
+            aria-label="Open live Engineering AI Assistant"
             className="p-1.5 text-slate-400 hover:text-slate-100 rounded hover:bg-slate-800/60 cursor-pointer"
           >
             <Maximize2 className="w-3.5 h-3.5" />

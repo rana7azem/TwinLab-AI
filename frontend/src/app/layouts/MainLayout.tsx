@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AlertTriangle, CheckCircle2, Info, X, XCircle } from 'lucide-react';
 import { useTwinLab } from '../../hooks/useTwinLab';
+import { isLiveWorkspace } from '../../services/api';
 import { EngineeringAgentDrawer } from '../../components/layout/EngineeringAgentDrawer';
 import { Header } from '../../components/layout/Header';
 import { Sidebar } from '../../components/layout/Sidebar';
@@ -34,6 +35,11 @@ export const MainLayout: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const currentTitle = PATH_TITLES[location.pathname] ?? 'TwinLab Studio';
+  const live = isLiveWorkspace(location);
+
+  useEffect(() => {
+    if (live && agentDrawerOpen) setAgentDrawerOpen(false);
+  }, [live, agentDrawerOpen, setAgentDrawerOpen]);
 
   useEffect(() => {
     if (!mobileMenuOpen && !agentDrawerOpen) return;
@@ -69,7 +75,7 @@ export const MainLayout: React.FC = () => {
       <div className="flex-1 flex flex-col min-w-0">
         <Header currentTitle={currentTitle} onOpenMobileMenu={() => setMobileMenuOpen(true)} />
 
-        {feedback && (
+        {!live && feedback && (
           <div className="px-4 sm:px-6 pt-4">
             <div
               role="status"
@@ -107,11 +113,11 @@ export const MainLayout: React.FC = () => {
 
         <div className="flex-1 flex min-w-0">
           <main className="flex-1 min-w-0 px-4 sm:px-6 py-6 max-w-[1440px] w-full mx-auto">
-            {isLoading ? (
+            {!live && isLoading ? (
               <SurfacePanel className="p-8 bg-[#0B101A] text-center text-sm text-slate-400">
                 Loading TwinLab engineering workspace...
               </SurfacePanel>
-            ) : loadError ? (
+            ) : !live && loadError ? (
               <SurfacePanel className="p-8 bg-[#0B101A] border-rose-800/60 text-center space-y-3">
                 <p className="text-sm font-medium text-rose-300">Failed to load TwinLab workspace</p>
                 <p className="text-xs text-slate-400">{loadError}</p>
@@ -126,7 +132,7 @@ export const MainLayout: React.FC = () => {
             )}
           </main>
 
-          {agentDrawerOpen && (
+          {!live && agentDrawerOpen && (
             <>
               <div className="hidden xl:block w-[390px] shrink-0 sticky top-14 h-[calc(100vh-3.5rem)]">
                 <EngineeringAgentDrawer currentViewTitle={currentTitle} />

@@ -1,244 +1,169 @@
-import React, { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, BookOpen, Bot, Send, ShieldCheck, Wrench } from 'lucide-react';
-import { useTwinLab } from '../../hooks/useTwinLab';
-import { useTwinLabNavigation } from '../../hooks/useTwinLabNavigation';
-import { Button, DemoOriginNotice, SectionHeader, SurfacePanel } from '../../components/ui/Primitives';
+import { ArrowRight, Bot, Send, ShieldCheck } from 'lucide-react';
+import { Button, SectionHeader, SurfacePanel } from '../../components/ui/Primitives';
+import {
+  PlannerChoice, ProposalPanel, plannerLabels, useAgentReview,
+} from '../experiments/components/AgentReview';
 
 const QUICK_PROMPTS = [
-  'Test emergency braking on a wet road between 50 and 80 km/h with low friction.',
-  'Find where occluded pedestrian crossing fails in rain for the baseline driver.',
-  'Evaluate highway cut-in safety margin under dense fog.',
+  'Test emergency braking on a wet road at 30, 50 and 70 km/h with friction coefficients 0.3, 0.5 and 0.7.',
+  'Compare stopping distance at different visibility distances in dense fog.',
+  'Evaluate following distances of 10, 20 and 30 m behind a lead vehicle travelling at 50 km/h.',
 ];
 
-const DRAFT_GUARDRAILS = [
-  { id: 1, title: 'Objective & Success Criteria', role: 'Linked to measurable KPIs' },
-  { id: 2, title: 'Engineering Memory Cross-Check', role: 'Prior failure runs referenced' },
-  { id: 3, title: 'Scenario & Road Geometry', role: 'Mapped to CARLA town profile' },
-  { id: 4, title: 'Physical Sweep Bounds', role: 'Speed & friction limits verified' },
-  { id: 5, title: 'Engineer Approval Gate', role: 'Mandatory human review before queue', gate: true },
-  { id: 6, title: 'Studio Editable Handoff', role: 'Full parameter control preserved' },
-];
+interface Turn {
+  objective: string;
+  reply: string;
+}
 
-export const AssistantPage: React.FC = () => {
+function ConversationTurn({ objective, reply }: Turn) {
+  return (
+    <>
+      <div className="p-4 rounded-md border bg-[#121C2E] border-slate-700/80 sm:ml-8">
+        <p className="font-medium text-xs text-slate-200 mb-2">Engineer</p>
+        <p className="whitespace-pre-wrap text-sm leading-relaxed">{objective}</p>
+      </div>
+      <div className="p-4 rounded-md border bg-[#070A10] border-slate-800 sm:mr-4">
+        <p className="flex gap-1.5 items-center font-medium text-xs text-slate-200 mb-2">
+          <Bot size={14} className="text-cyan-400" /> Engineering AI Agent
+        </p>
+        <p className="text-sm text-slate-300 leading-relaxed">{reply}</p>
+      </div>
+    </>
+  );
+}
+
+export function AssistantPage() {
   const navigate = useNavigate();
-  const { isMockMode, activeExperiment, agentMessages, sendAgentPrompt } = useTwinLab();
-  const { submitDraftToStudio, openExperimentInStudio } = useTwinLabNavigation();
+  const review = useAgentReview((id) => navigate('/experiments?mode=live&draft=' + id));
+  const { objective, planner, state, generating, saving, reviewing } = review;
+  const [history, setHistory] = useState<Turn[]>([]);
+  const conversation = useRef<HTMLDivElement>(null);
+  const reply = state.phase === 'review' || state.phase === 'saving'
+    ? plannerLabels[state.planner] + (state.model ? ' · ' + state.model : '') +
+      ' proposed ' + state.draft.specification.executionPlan?.runCount +
+      ' runs. Review the parameters and metrics before accepting.'
+    : generating ? 'Generating and validating your proposal…'
+    : state.phase === 'error' ? state.message : '';
 
-  const [input, setInput] = useState('');
+  useEffect(() => {
+    const panel = conversation.current;
+    if (panel) panel.scrollTop = panel.scrollHeight;
+  }, [history, reply]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim()) return;
-    void sendAgentPrompt(input);
-    setInput('');
-  };
+  // Transcript entries are display-only. Only the current F9 review holds a receipt.
+  function archive(outcome?: string) {
+    if (!reply) return;
+    const text = outcome ?? (generating ? 'Generation cancelled.' : reviewing ? reply + ' Review cleared.' : reply);
+    setHistory((turns) => [...turns, { objective: objective.trim(), reply: text }]);
+  }
 
-  const latestProposedDraft = [...agentMessages]
-    .reverse()
-    .find((m) => m.proposedExperimentDraft)?.proposedExperimentDraft;
+  function edit(value: string) {
+    archive();
+    review.edit(value);
+  }
 
   return (
-    <div className="space-y-6">
-      <SectionHeader
-        title="Engineering AI Assistant"
-        description="Experiment formulation assistant: translates natural-language engineering objectives into validated, editable experiment drafts for review."
-      />
-
-      <DemoOriginNotice
-        label={isMockMode ? 'Human-Gated AI Workflow · Mock Mode' : 'Human-Gated AI Workflow'}
-        detail="Assistant proposals generate editable experiment drafts and pause at the Engineer Approval Gate before any simulation enters the execution queue."
-      />
+    <div className="space-y-6 [overflow-wrap:anywhere]">
+      <SectionHeader title="Engineering AI Assistant"
+        description="Describe an engineering objective, review the proposed experiment and save an accepted draft to Studio." />
+      <div className="flex gap-3 rounded-md border border-slate-700/80 bg-[#131B29] px-4 py-3 text-xs text-slate-300">
+        <ShieldCheck size={16} className="shrink-0 text-cyan-400" />
+        <p><strong className="text-cyan-300">Live experiment drafts</strong> · Each request uses only the current objective.
+          Proposals expire after 30 minutes. Acceptance saves a draft without running a simulation.</p>
+      </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <div className="xl:col-span-7 space-y-4">
-          <SurfacePanel className="p-5 space-y-4 max-h-[580px] overflow-y-auto bg-[#0B101A]">
-            {agentMessages.length === 0 ? (
-              <div className="py-10 text-center text-xs text-slate-400">
-                Describe an autonomous vehicle testing goal below to generate a structured experiment draft.
-              </div>
-            ) : (
-              agentMessages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`p-4 rounded-md border ${
-                  msg.role === 'engineer'
-                    ? 'bg-[#121C2E] border-slate-700/80 ml-0 sm:ml-8'
-                    : 'bg-[#070A10] border-slate-800 mr-0 sm:mr-4'
-                }`}
-              >
-                <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
-                  <span className="font-medium text-slate-200 inline-flex items-center gap-1.5">
-                    {msg.role === 'agent' && <Bot className="w-3.5 h-3.5 text-cyan-400" />}
-                    {msg.role === 'engineer' ? 'Engineer' : 'Engineering AI Agent'}
-                  </span>
-                  <div className="flex items-center gap-2 font-mono">
-                    {msg.reasoningStage && <span className="text-cyan-400">{msg.reasoningStage}</span>}
-                    <span>{msg.timestamp}</span>
-                  </div>
+        <div className="xl:col-span-7 min-w-0 space-y-4">
+          <SurfacePanel className="p-5 bg-[#0B101A]">
+            <div ref={conversation} role="log" aria-label="Objective history" className="space-y-4 max-h-[420px] overflow-y-auto">
+              {!history.length && !reply && (
+                <div className="py-8 text-center text-sm text-slate-400">
+                  <Bot size={24} className="mx-auto mb-3 text-cyan-400" />
+                  Describe a driving scenario, parameter samples with units and the metrics you want to compare.
                 </div>
-
-                <p className="text-sm text-slate-200 leading-relaxed">{msg.content}</p>
-
-                {msg.toolCalls && msg.toolCalls.length > 0 && (
-                  <div className="mt-3 pt-3 border-t border-slate-800/80 space-y-1.5">
-                    <div className="text-[11px] font-medium text-slate-400 inline-flex items-center gap-1.5">
-                      <Wrench className="w-3 h-3 text-cyan-400" />
-                      <span>Proposed Experiment Actions</span>
-                    </div>
-                    {msg.toolCalls.map((tc, i) => (
-                      <div
-                        key={i}
-                        className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-[#0E1522] text-xs font-mono"
-                      >
-                        <span className="text-cyan-300">
-                          {tc.tool} <span className="text-slate-400">{tc.args}</span>
-                        </span>
-                        <span
-                          className={
-                            tc.status === 'BLOCKED_REQUIRES_APPROVAL' ? 'text-amber-400' : 'text-emerald-400'
-                          }
-                        >
-                          {tc.status === 'BLOCKED_REQUIRES_APPROVAL' ? 'Approval Required' : tc.note}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {msg.memoryCitations && msg.memoryCitations.length > 0 && (
-                  <div className="mt-3 pt-3 border-t border-slate-800/80 space-y-1">
-                    <div className="text-[11px] font-medium text-slate-400 inline-flex items-center gap-1.5">
-                      <BookOpen className="w-3 h-3 text-slate-400" />
-                      <span>Engineering Memory Context</span>
-                    </div>
-                    {msg.memoryCitations.map((mem, idx) => (
-                      <div key={idx} className="text-xs text-slate-300">
-                        <span className="font-mono text-cyan-400 mr-1.5">{mem.experimentCode}:</span>
-                        {mem.finding}
-                      </div>
-                    ))}
-                  </div>
+              )}
+              {history.map((turn, index) => <ConversationTurn key={index} {...turn} />)}
+              {reply && <ConversationTurn objective={objective.trim()} reply={reply} />}
+            </div>
+          </SurfacePanel>
+          <SurfacePanel className="p-4 space-y-4 bg-[#0B101A]">
+            <PlannerChoice review={review} onChange={(value) => { archive(); review.changePlanner(value); }} />
+            <form className="space-y-3" onSubmit={(event) => {
+              event.preventDefault();
+              if (!reviewing && !generating && objective.trim()) {
+                archive();
+                review.generate();
+              }
+            }}>
+              <textarea rows={3} aria-label="Engineering objective prompt"
+                value={objective} onChange={(event) => edit(event.target.value)} disabled={saving}
+                placeholder="Enter an engineering objective…"
+                className="block w-full bg-[#070A10] border border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400" />
+              <div className="flex items-center justify-between flex-wrap gap-3">
+                <p className="text-xs text-slate-400 flex-1 min-w-40">
+                  {reviewing ? 'Editing the objective or planner clears this review.'
+                    : planner === 'gemini' ? 'Generation sends this objective to Google Gemini.' : 'Uses offline templates.'}
+                </p>
+                {generating ? (
+                  <Button key="cancel" type="button" onClick={() => { archive(); review.invalidate(); }}>Cancel generation</Button>
+                ) : reviewing ? (
+                  <a href="#proposal" className="text-sm text-cyan-300 xl:hidden">Review proposal ↓</a>
+                ) : (
+                  <Button key="submit" type="submit" variant="primary" disabled={!objective.trim() || state.phase === 'saved'}>
+                    <Send size={16} /> Formulate Draft
+                  </Button>
                 )}
               </div>
-              ))
-            )}
-          </SurfacePanel>
-
-          <SurfacePanel className="p-4 space-y-3 bg-[#0B101A]">
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="Enter an engineering goal (e.g. Find where emergency braking fails on wet asphalt)..."
-                aria-label="Engineering objective prompt"
-                className="flex-1 bg-[#070A10] border border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              />
-              <Button type="submit" variant="primary" size="md">
-                <Send className="w-4 h-4" />
-                <span>Formulate Draft</span>
-              </Button>
             </form>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="text-[11px] text-slate-400">Sample prompts:</span>
-              {QUICK_PROMPTS.map((q, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setInput(q)}
-                  className="text-xs text-cyan-400 hover:text-cyan-300 underline underline-offset-2 text-left cursor-pointer"
-                >
-                  {q}
-                </button>
-              ))}
-            </div>
+            {!reviewing && !generating && (
+              <div className="flex flex-col items-start gap-2">
+                <span className="text-[11px] text-slate-400">Sample prompts</span>
+                {QUICK_PROMPTS.map((prompt) => (
+                  <button key={prompt} type="button" onClick={() => edit(prompt)}
+                    className="text-xs text-cyan-400 hover:text-cyan-300 underline underline-offset-2 text-left cursor-pointer">
+                    {prompt}
+                  </button>
+                ))}
+              </div>
+            )}
           </SurfacePanel>
         </div>
 
-        <div className="xl:col-span-5 space-y-6">
-          {latestProposedDraft && (
-            <SurfacePanel className="p-5 space-y-4 bg-[#0B101A] border-cyan-800/60">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-cyan-300">Latest AI-Proposed Draft</span>
-                <span className="font-mono text-amber-300">Awaiting Human Gate</span>
-              </div>
-              <div>
-                <div className="text-sm font-semibold text-slate-100">{latestProposedDraft.title}</div>
-                <p className="text-xs text-slate-300 mt-1 leading-relaxed">{latestProposedDraft.objective}</p>
-              </div>
-              <div className="grid grid-cols-2 gap-2.5 p-3 rounded bg-[#070A10] border border-slate-800 text-xs font-mono tabular-nums text-slate-200">
-                <div>
-                  Speed: {latestProposedDraft.speedMin}–{latestProposedDraft.speedMax} km/h
-                </div>
-                <div>
-                  Friction: {latestProposedDraft.frictionMin}–{latestProposedDraft.frictionMax} μ
-                </div>
-                <div>Weather: {latestProposedDraft.weather}</div>
-                <div>Runs: {latestProposedDraft.targetRuns}</div>
-              </div>
-              <Button
-                variant="primary"
-                size="sm"
-                className="w-full"
-                onClick={() => void submitDraftToStudio(latestProposedDraft)}
-              >
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Send Draft to Studio Approval Gate</span>
-              </Button>
+        <aside id="proposal" aria-label="Proposal review" className="xl:col-span-5 min-w-0 space-y-4 scroll-mt-20">
+          {reviewing ? (
+            <ProposalPanel review={review} onReject={() => {
+              archive(state.phase === 'review' && state.message
+                ? 'Review dismissed. Check the Registry for any previously submitted draft.'
+                : 'Proposal rejected. No draft was saved.');
+              review.edit('');
+            }} />
+          ) : (
+            <SurfacePanel className="p-5 space-y-3 bg-[#0B101A] border-cyan-800/60">
+              <h3 className="font-semibold text-sm text-cyan-300">Proposed experiment</h3>
+              <p className="text-sm text-slate-400" role="status">
+                {generating ? 'Waiting for the validated draft…' : state.phase === 'saved' ? 'Opening Studio…'
+                  : 'No proposal awaiting review.'}
+              </p>
             </SurfacePanel>
           )}
-
           <SurfacePanel className="p-5 space-y-3 bg-[#0B101A]">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-100">Experiment Readiness & Safety Guardrails</h3>
-              <span className="text-[11px] font-mono text-slate-400">
-                Active: {activeExperiment?.code ?? 'None'}
-              </span>
-            </div>
+            <h3 className="text-sm font-semibold">Engineer review checklist</h3>
             <ol className="space-y-2">
-              {DRAFT_GUARDRAILS.map((st) => (
-                <li
-                  key={st.id}
-                  className={`flex items-center justify-between gap-2 px-3 py-2 rounded text-xs border ${
-                    st.gate
-                      ? 'bg-[#17140B] border-amber-800/50 text-amber-200'
-                      : 'bg-[#070A10] border-slate-800/80 text-slate-300'
-                  }`}
-                >
-                  <span>
-                    <span className="font-mono text-slate-500 mr-2">0{st.id}</span>
-                    <span className="font-medium">{st.title}</span>
-                  </span>
-                  <span className="text-[11px] text-slate-400">{st.role}</span>
+              {['Confirm scenario conditions and the objective.', 'Check sample values, units, metrics and run budget.',
+                'Accept only the draft you want to save.'].map((item, index) => (
+                <li key={item} className="flex gap-3 px-3 py-2 rounded text-xs border border-slate-800 bg-[#070A10] text-slate-300">
+                  <span className="shrink-0 font-mono text-slate-500">0{index + 1}</span>{item}
                 </li>
               ))}
             </ol>
-            {activeExperiment ? (
-              <Button
-                variant="secondary"
-                size="sm"
-                className="w-full"
-                onClick={() => openExperimentInStudio(activeExperiment.id)}
-              >
-                <span>Inspect {activeExperiment.code} in Studio</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
-            ) : (
-              <Button
-                variant="secondary"
-                size="sm"
-                className="w-full"
-                onClick={() => navigate('/experiments')}
-              >
-                <span>Open Experiments Registry</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
-            )}
+            <Button size="sm" className="w-full" disabled={saving} onClick={() => navigate('/experiments?mode=live')}>
+              Open Experiments Registry <ArrowRight size={14} />
+            </Button>
           </SurfacePanel>
-        </div>
+        </aside>
       </div>
     </div>
   );
-};
+}
