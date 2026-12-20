@@ -3,11 +3,14 @@ import type { TelemetryPoint } from '../../lib/types';
 
 interface TelemetryLineChartProps {
   data: TelemetryPoint[];
-  metricKey: 'speedKmh' | 'brakePct' | 'ttcSec' | 'laneDeviationM';
+  metricKey: 'speedKmh' | 'leadSpeedKmh' | 'brakePct' | 'throttlePct' | 'ttcSec' | 'laneDeviationM' | 'distanceToLeadM';
   title: string;
   unit: string;
   strokeColor: string;
   yMax: number;
+  secondaryMetricKey?: TelemetryLineChartProps['metricKey'];
+  secondaryStrokeColor?: string;
+  secondaryLabel?: string;
   thresholdValue?: number;
   thresholdLabel?: string;
   currentTimeSec?: number;
@@ -20,6 +23,9 @@ export const TelemetryLineChart: React.FC<TelemetryLineChartProps> = ({
   unit,
   strokeColor,
   yMax,
+  secondaryMetricKey,
+  secondaryStrokeColor = '#F59E0B',
+  secondaryLabel,
   thresholdValue,
   thresholdLabel,
   currentTimeSec,
@@ -36,7 +42,10 @@ export const TelemetryLineChart: React.FC<TelemetryLineChartProps> = ({
 
   const maxT = data.length > 0 ? data[data.length - 1].timeSec : 5;
   const getX = (t: number) => padL + (t / Math.max(0.1, maxT)) * plotW;
-  const getY = (val: number) => padT + plotH - (Math.min(yMax, Math.max(0, val)) / yMax) * plotH;
+  const getY = (val: number | null | undefined) => {
+    const safeValue = val ?? 0;
+    return padT + plotH - (Math.min(yMax, Math.max(0, safeValue)) / yMax) * plotH;
+  };
 
   const pathD = data
     .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${getX(pt.timeSec).toFixed(1)} ${getY(pt[metricKey]).toFixed(1)}`)
@@ -60,8 +69,13 @@ export const TelemetryLineChart: React.FC<TelemetryLineChartProps> = ({
           <span className="text-xs font-mono tabular-nums text-slate-200">
             t={activePoint.timeSec.toFixed(2)}s ·{' '}
             <strong style={{ color: strokeColor }}>
-              {activePoint[metricKey]} {unit}
+              {activePoint[metricKey] ?? 'N/A'} {unit}
             </strong>
+            {secondaryMetricKey && (
+              <span style={{ color: secondaryStrokeColor }}>
+                {' · '}{activePoint[secondaryMetricKey] ?? 'N/A'} {secondaryLabel ?? unit}
+              </span>
+            )}
           </span>
         )}
       </div>
@@ -112,6 +126,19 @@ export const TelemetryLineChart: React.FC<TelemetryLineChartProps> = ({
 
         {areaD && <path d={areaD} fill={strokeColor} fillOpacity="0.09" />}
         {pathD && <path d={pathD} fill="none" stroke={strokeColor} strokeWidth="2" strokeLinejoin="round" />}
+
+        {secondaryMetricKey && (
+          <path
+            d={data
+              .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${getX(pt.timeSec).toFixed(1)} ${getY(pt[secondaryMetricKey]).toFixed(1)}`)
+              .join(' ')}
+            fill="none"
+            stroke={secondaryStrokeColor}
+            strokeWidth="2"
+            strokeLinejoin="round"
+            strokeDasharray="5 3"
+          />
+        )}
 
         {currentTimeSec !== undefined && (
           <line

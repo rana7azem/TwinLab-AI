@@ -36,7 +36,8 @@ export const SimulationViewportCanvas: React.FC<SimulationViewportCanvasProps> =
   const vMs = sample.speedKmh / 3.6;
   const estStopM = (vMs * vMs) / Math.max(1.5, 2 * run.friction * 9.81);
   const stopPx = Math.min(460, estStopM * 11.2);
-  const criticalTtc = sample.ttcSec < 1.25;
+  const criticalTtc = sample.ttcSec !== null && sample.ttcSec < 1.25;
+  const ttcLabel = sample.ttcSec === null ? 'N/A' : `${sample.ttcSec.toFixed(2)}s`;
   const isWet = run.weather !== 'clear';
 
   return (
@@ -214,7 +215,7 @@ export const SimulationViewportCanvas: React.FC<SimulationViewportCanvasProps> =
               textAnchor="middle"
               className="fill-slate-100 text-[10px] font-mono"
             >
-              {sample.distanceToObstacleM.toFixed(1)}m · TTC {sample.ttcSec.toFixed(2)}s
+              {sample.distanceToObstacleM.toFixed(1)}m · TTC {ttcLabel}
             </text>
 
             <g transform={`translate(${egoX}, ${190 + sample.laneDeviationM * 26})`}>
@@ -309,7 +310,7 @@ export const SimulationViewportCanvas: React.FC<SimulationViewportCanvasProps> =
                   <rect x="4" y={h - 9} width="12" height="5" fill="#EF4444" />
                   <rect x={w - 16} y={h - 9} width="12" height="5" fill="#EF4444" />
                   <text x={w / 2} y="-8" textAnchor="middle" className="fill-slate-200 text-[10px] font-mono">
-                    {sample.distanceToObstacleM.toFixed(1)} m · TTC {sample.ttcSec.toFixed(2)} s
+                    {sample.distanceToObstacleM.toFixed(1)} m · TTC {ttcLabel}
                   </text>
                 </g>
               );

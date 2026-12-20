@@ -24,7 +24,7 @@ import type {
   WorkspaceAlert,
 } from '../lib/types';
 import { evaluateValidationChecks } from '../lib/validation';
-import { USE_MOCK_DATA } from '../services/api';
+import { ApiError, USE_MOCK_DATA } from '../services/api';
 import {
   INITIAL_AGENT_MESSAGES,
   INITIAL_ALERTS,
@@ -191,14 +191,40 @@ export const TwinLabProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setLoadError(null);
 
     try {
+      const useWorkspaceFallbackForUnsupportedEndpoint = async <T,>(
+        request: Promise<T>,
+        fallback: T
+      ): Promise<T> => {
+        try {
+          return await request;
+        } catch (err) {
+          if (err instanceof ApiError && err.status === 404) {
+            return fallback;
+          }
+          throw err;
+        }
+      };
+
       const [expList, scenList, runList, messages, memory, alertList, activity] = await Promise.all([
-        experimentsService.list(controller.signal),
-        scenariosService.list(controller.signal),
-        simulationService.listRuns(controller.signal),
-        assistantService.listMessages(controller.signal),
-        workspaceService.listEngineeringMemory(controller.signal),
-        workspaceService.listAlerts(controller.signal),
-        workspaceService.listLoopActivity(controller.signal),
+        useWorkspaceFallbackForUnsupportedEndpoint(
+          experimentsService.list(controller.signal),
+          INITIAL_EXPERIMENTS
+        ),
+        useWorkspaceFallbackForUnsupportedEndpoint(scenariosService.list(controller.signal), INITIAL_SCENARIOS),
+        useWorkspaceFallbackForUnsupportedEndpoint(simulationService.listRuns(controller.signal), INITIAL_RUNS),
+        useWorkspaceFallbackForUnsupportedEndpoint(
+          assistantService.listMessages(controller.signal),
+          INITIAL_AGENT_MESSAGES
+        ),
+        useWorkspaceFallbackForUnsupportedEndpoint(
+          workspaceService.listEngineeringMemory(controller.signal),
+          INITIAL_ENGINEERING_MEMORY
+        ),
+        useWorkspaceFallbackForUnsupportedEndpoint(workspaceService.listAlerts(controller.signal), INITIAL_ALERTS),
+        useWorkspaceFallbackForUnsupportedEndpoint(
+          workspaceService.listLoopActivity(controller.signal),
+          INITIAL_LOOP_ACTIVITY
+        ),
       ]);
 
       if (controller.signal.aborted || reqId !== workspaceReqSeqRef.current) return;

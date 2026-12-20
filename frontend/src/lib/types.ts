@@ -114,12 +114,50 @@ export interface ValidationCheck {
 export interface TelemetryPoint {
   timeSec: number;
   speedKmh: number;
+  leadSpeedKmh?: number;
   brakePct: number;
   throttlePct: number;
-  ttcSec: number;
+  ttcSec: number | null;
   distanceToObstacleM: number;
+  distanceToLeadM?: number;
   laneDeviationM: number;
   decelerationMs2: number;
+}
+
+export type DemoScenario = 'normal_driving' | 'slower_lead' | 'emergency_braking';
+
+export interface DemoAgentDecision {
+  action: string;
+  throttle: number;
+  brake: number;
+  ttc: number | null;
+  speed_error: number;
+  reasons: string[];
+}
+
+export interface DemoTelemetrySample {
+  time: number;
+  ego_speed: number;
+  lead_speed: number;
+  distance_to_lead: number;
+  ttc: number | null;
+  throttle: number;
+  brake: number;
+}
+
+export interface DemoRunResult {
+  run_id: string;
+  scenario: DemoScenario;
+  status: string;
+  duration: number;
+  collision: boolean;
+  minimum_ttc: number | null;
+  initial_ego_speed: number;
+  final_ego_speed: number;
+  maximum_braking: number;
+  steps: number;
+  telemetry: DemoTelemetrySample[];
+  final_agent_decision: DemoAgentDecision;
 }
 
 export interface FailureTimelineEvent {
