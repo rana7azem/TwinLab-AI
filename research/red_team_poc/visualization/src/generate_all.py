@@ -80,7 +80,7 @@ def generate(study_dir: Path, output_dir: Path, *, force_replay: bool = False) -
         "completed_trials": data.manifest["completed_trials"],
         "input_artifact_sha256": study_input_digest(study_dir),
         "holdout_confusion_predictions": "reconstructed and checked against stored holdout metrics",
-        "figure_formats": ["PNG (300 dpi)", "PDF (vector)"],
+        "figure_formats": ["PDF (vector)"],
         "software_versions": versions,
         "figures": [path.name for path in generated],
         "configuration": {

@@ -71,7 +71,17 @@ class SessionConfig:
     max_candidate_proposals: int | None = None
 
     def __post_init__(self) -> None:
-        if self.strategy not in {"random", "grid", "gpc_uncertainty", "gpc_boundary"}:
+        if self.strategy not in {
+            "random",
+            "grid",
+            "sobol",
+            "latin_hypercube",
+            "gpc_uncertainty",
+            "gpc_boundary",
+            "rf_uncertainty",
+            "rf_boundary",
+            "adaptive_boundary_refinement",
+        }:
             raise ValueError("unsupported search strategy")
         if self.mode not in {"automated", "interactive"}:
             raise ValueError("mode must be 'automated' or 'interactive'")

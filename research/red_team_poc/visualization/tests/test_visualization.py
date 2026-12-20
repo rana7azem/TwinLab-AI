@@ -133,6 +133,38 @@ def test_completed_study_loads_and_preserves_missing_transition() -> None:
     assert "transition" in missing["common_boundary_error_unavailable_reason"]
 
 
+def test_space_filling_outputs_and_original_study_integrity_are_present() -> None:
+    import json
+
+    from research.red_team_poc.run_space_filling_extension import directory_fingerprint
+
+    root = Path(__file__).resolve().parents[2]
+    extension = root / "results" / "space_filling_extension_v1"
+    output = root / "visualization" / "outputs"
+    manifest = json.loads((extension / "manifest.json").read_text(encoding="utf-8"))
+    current = directory_fingerprint(root / "results" / "final_30_paired_seed_v1")
+    assert manifest["completed_trials"] == 360
+    assert manifest["completed_evaluation_attempts"] == 14_400
+    assert manifest["original_study_fingerprint_before_extension"] == current
+    assert manifest["original_study_fingerprint_after_extension"] == current
+    extension_output = output / "space_filling_extension"
+    study_output = output / "02_space_filling_extension"
+    for stem, category in (
+        ("candidate_distributions", "01_sampling_and_coverage"),
+        ("space_filling_diagnostics", "01_sampling_and_coverage"),
+        ("common_boundary_error", "02_boundary_discovery"),
+        ("boundary_discovery", "02_boundary_discovery"),
+        ("classification_performance", "03_classification_performance"),
+        ("holdout_confusion_matrices_budget40", "03_classification_performance"),
+        ("paired_differences", "04_statistical_comparison"),
+        ("computational_efficiency", "05_computational_efficiency"),
+    ):
+        assert (study_output / category / f"{stem}.pdf").is_file()
+    assert (extension_output / "six_strategy_summary.csv").is_file()
+    assert (extension_output / "paired_contrasts.csv").is_file()
+    assert (extension_output / "holdout_confusions.csv").is_file()
+
+
 def test_plot_and_vector_export(tmp_path: Path) -> None:
     matplotlib = pytest.importorskip("matplotlib")
     del matplotlib
@@ -156,5 +188,5 @@ def test_plot_and_vector_export(tmp_path: Path) -> None:
     ]
     data = SimpleNamespace(trials=rows)
     paths = plot_boundary_error(data, tmp_path, "common_boundary_error")
-    assert {path.suffix for path in paths} == {".png", ".pdf"}
+    assert {path.suffix for path in paths} == {".pdf"}
     assert all(path.is_file() and path.stat().st_size > 1000 for path in paths)

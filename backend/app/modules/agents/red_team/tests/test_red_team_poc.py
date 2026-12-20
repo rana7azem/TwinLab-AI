@@ -20,12 +20,13 @@ from app.modules.agents.red_team.algorithms.gpc_model import (
     GaussianProcessClassifierModel,
     InsufficientTrainingClasses,
 )
+from app.modules.agents.red_team.algorithms.hybrid import HybridAdaptiveBoundaryRefinement
+from app.modules.agents.red_team.algorithms.random_forest import RandomForestSearchStrategy
 from app.modules.agents.red_team.algorithms.sampling import grid_candidates, random_candidates
 from app.modules.agents.red_team.algorithms.strategy import CandidateProposal
 from app.modules.agents.red_team.application.estimation import (
     BoundaryEstimate,
     BoundaryPoint,
-    diagnostic_symmetric_nearest_distance,
     estimate_boundary,
 )
 from app.modules.agents.red_team.application.reporting import (
@@ -270,13 +271,83 @@ def test_unexpected_adapter_exception_is_recorded_and_terminal():
 
 def test_insufficient_data_estimate_is_empty_and_reference_metric_none():
     estimate = estimate_boundary([])
-    from app.modules.agents.red_team.infrastructure.synthetic.reference import (
-        LinearSyntheticReference,
-    )
 
-    reference = LinearSyntheticReference().boundary()
     assert not estimate.contours["SAFE_WARNING"]
-    assert diagnostic_symmetric_nearest_distance(estimate, reference) is None
+
+
+def test_rf_strategy_reliability_gate_and_reproducible_selection():
+    pool = tuple(Candidate(x / 20, y / 20) for x in range(21) for y in range(21))
+    observations = [
+        Observation(i + 1, Candidate(i / 20, 0.1), Classification.SAFE, "synthetic-regions-v1")
+        for i in range(4)
+    ]
+    strategy = RandomForestSearchStrategy(17, PredictiveUncertaintySampling())
+    proposal = strategy.propose(observations, pool)
+    assert proposal is not None
+    assert proposal.metadata["cold_start"] is True
+    assert proposal.candidate.key() not in {
+        observation.candidate.key() for observation in observations
+    }
+
+    balanced = (
+        [
+            Observation(
+                i + 1, Candidate(0.1 + i * 0.01, 0.1), Classification.SAFE, "synthetic-regions-v1"
+            )
+            for i in range(4)
+        ]
+        + [
+            Observation(
+                i + 5,
+                Candidate(0.5 + i * 0.01, 0.5),
+                Classification.WARNING,
+                "synthetic-regions-v1",
+            )
+            for i in range(4)
+        ]
+        + [
+            Observation(
+                i + 9,
+                Candidate(0.9 + i * 0.01, 0.9),
+                Classification.FAILURE,
+                "synthetic-regions-v1",
+            )
+            for i in range(4)
+        ]
+    )
+    adaptive = RandomForestSearchStrategy(17, PredictiveUncertaintySampling())
+    first = adaptive.propose(balanced, pool)
+    second = RandomForestSearchStrategy(17, PredictiveUncertaintySampling()).propose(balanced, pool)
+    assert first is not None and second is not None
+    assert first.candidate == second.candidate
+    assert first.metadata["prediction_status"] == "AVAILABLE_EXPLORATORY"
+
+
+def test_hybrid_refinement_builds_adjacent_brackets_and_is_unique():
+    space = ParameterSpace()
+    strategy = HybridAdaptiveBoundaryRefinement(space, 17, 20)
+    global_one = strategy.propose(
+        [], tuple(Candidate(x / 20, y / 20) for x in range(21) for y in range(21))
+    )
+    assert global_one is not None
+    assert global_one.metadata["phase"] == "global_exploration"
+
+    observations = [
+        Observation(1, Candidate(0.2, 0.2), Classification.SAFE, "synthetic-regions-v1"),
+        Observation(2, Candidate(0.8, 0.8), Classification.WARNING, "synthetic-regions-v1"),
+    ]
+    strategy = HybridAdaptiveBoundaryRefinement(space, 17, 20)
+    strategy.global_attempt_target = 0
+    proposal = strategy.propose(observations)
+    assert proposal is not None
+    assert proposal.candidate == Candidate(0.5, 0.5)
+    assert proposal.metadata["bracket_transition"] == "SAFE/WARNING"
+
+
+def test_new_strategy_names_are_registered():
+    for name in ("rf_uncertainty", "rf_boundary", "adaptive_boundary_refinement"):
+        config = SessionConfig(name, 20, 17)
+        assert config.strategy == name
 
 
 def test_estimator_uses_observation_set_and_synthetic_diagnostic():

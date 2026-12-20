@@ -7,8 +7,9 @@ This directory documents the Red-Team Agent’s requirements, the implemented sy
 ### Implemented and verified
 
 - A backend Red-Team package at [`backend/app/modules/agents/red_team/`](../../../backend/app/modules/agents/red_team/), with domain values, search algorithms, application workflow/reporting, and a local synthetic execution adapter.
-- Seeded Random Search, deterministic Grid Search, GPC uncertainty sampling, and GPC boundary-focused sampling; candidate bounds/duplicate handling, attempt budgets, workflow records, and JSON/CSV/SVG reports.
+- Seeded Random Search, deterministic Grid Search, scrambled Sobol Search, standalone Latin Hypercube Search, GPC uncertainty sampling, and GPC boundary-focused sampling; candidate bounds/duplicate handling, attempt budgets, workflow records, and JSON/CSV/SVG reports.
 - Linear and nonlinear synthetic benchmarks, independent synthetic references, and a completed 720-trial internal development study. The study is synthetic and exploratory; it is not production RQ-02 validation.
+- A separately frozen 360-trial Sobol/LHS extension and six-strategy combined exploratory analysis. The original four-strategy result tree and findings remain separately preserved.
 - A frontend Safety Boundaries page with mock data and live-request assumptions. It is not connected to a matching backend endpoint.
 
 ### Proposed or deferred
@@ -55,7 +56,15 @@ UI ──> versioned API ──> Red-Team application / algorithms
 
 ## Current capabilities and boundaries
 
-The PoC provides four search strategies, a sequential synthetic workflow, local interactive candidate review, an eligible-class gate for GPC, common observation-only and native GPC boundary estimates, and reproducible result files. It does not submit platform Runs, consult an Evaluation Engine, persist business entities to a database, or enforce production identity/authorization. The frontend’s `GET /red-team/{experimentId}` and candidate-review `PATCH` are client assumptions; neither endpoint is registered in FastAPI.
+The PoC provides nine search strategies: Random, Grid, Sobol, Latin Hypercube, GPC
+Uncertainty, GPC Boundary, Random Forest Uncertainty, Random Forest Boundary, and
+Hybrid Adaptive Boundary Refinement. It includes a sequential synthetic workflow, local
+interactive candidate review, eligibility gates for model-based search, common
+observation-only and native boundary estimates, and reproducible result files. It does
+not submit platform Runs, consult an Evaluation Engine, persist business entities to a
+database, or enforce production identity/authorization. The frontend’s
+`GET /red-team/{experimentId}` and candidate-review `PATCH` are client assumptions;
+neither endpoint is registered in FastAPI.
 
 ## Suggested next steps
 

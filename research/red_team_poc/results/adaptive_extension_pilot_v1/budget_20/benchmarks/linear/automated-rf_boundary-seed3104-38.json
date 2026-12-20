@@ -1,0 +1,3240 @@
+{
+  "session_id": "synthetic-session-01e8d814-9640-42c8-9aa1-974ceac33001",
+  "config": {
+    "strategy": "rf_boundary",
+    "budget": 20,
+    "seed": 3104,
+    "mode": "automated",
+    "strategy_version": "rf-active-v1.0-64trees-depth8-leaf2",
+    "evaluator_version": "synthetic-regions-v1",
+    "benchmark_version": "synthetic-2d-v1",
+    "noise_probability": 0.0,
+    "space": {
+      "x1_bounds": [
+        0.0,
+        1.0
+      ],
+      "x2_bounds": [
+        0.0,
+        1.0
+      ],
+      "version": "normalized-2d-v1"
+    },
+    "grid_resolution": null,
+    "max_candidate_proposals": null
+  },
+  "candidates": [
+    {
+      "sequence": 1,
+      "candidate": {
+        "x1": 0.2631578947368421,
+        "x2": 0.10526315789473684
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-5e53cbe3-7a01-4b5b-b719-c63f65e9b0fc",
+      "execution_status": "COMPLETED",
+      "classification": "SAFE",
+      "budget_consumed": true,
+      "selection_score": null,
+      "selection_rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "warmup_reason": "missing_classes",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 0,
+          "WARNING": 0,
+          "FAILURE": 0
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": []
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 2,
+      "candidate": {
+        "x1": 0.05263157894736842,
+        "x2": 0.9473684210526315
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-2bfbae7f-fd4e-4cbe-bbb6-1e46be222ab4",
+      "execution_status": "COMPLETED",
+      "classification": "WARNING",
+      "budget_consumed": true,
+      "selection_score": null,
+      "selection_rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [
+          "WARNING",
+          "FAILURE"
+        ],
+        "warmup_reason": "missing_classes",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 1,
+          "WARNING": 0,
+          "FAILURE": 0
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1
+        ]
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 3,
+      "candidate": {
+        "x1": 0.8947368421052632,
+        "x2": 0.47368421052631576
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-9917ddf4-f3e7-443f-b94b-6714453a25c3",
+      "execution_status": "COMPLETED",
+      "classification": "FAILURE",
+      "budget_consumed": true,
+      "selection_score": null,
+      "selection_rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [
+          "FAILURE"
+        ],
+        "warmup_reason": "missing_classes",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 1,
+          "WARNING": 1,
+          "FAILURE": 0
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2
+        ]
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 4,
+      "candidate": {
+        "x1": 0.7894736842105263,
+        "x2": 0.05263157894736842
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-e38a2f3e-d5f8-477c-a3a3-af6a438638c9",
+      "execution_status": "COMPLETED",
+      "classification": "WARNING",
+      "budget_consumed": true,
+      "selection_score": null,
+      "selection_rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 1,
+          "WARNING": 1,
+          "FAILURE": 1
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3
+        ]
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 5,
+      "candidate": {
+        "x1": 0.3157894736842105,
+        "x2": 0.5263157894736842
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-065d7120-3bf8-4131-86b4-200b5e4f8291",
+      "execution_status": "COMPLETED",
+      "classification": "SAFE",
+      "budget_consumed": true,
+      "selection_score": null,
+      "selection_rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 1,
+          "WARNING": 2,
+          "FAILURE": 1
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 6,
+      "candidate": {
+        "x1": 0.15789473684210525,
+        "x2": 0.3684210526315789
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-f504d47d-d57b-4483-95bb-37dd4a401d4f",
+      "execution_status": "COMPLETED",
+      "classification": "SAFE",
+      "budget_consumed": true,
+      "selection_score": null,
+      "selection_rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 2,
+          "WARNING": 2,
+          "FAILURE": 1
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 7,
+      "candidate": {
+        "x1": 0.7368421052631579,
+        "x2": 0.7894736842105263
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-b1c00f6c-8d49-4ec4-983a-b0cafa1903d1",
+      "execution_status": "COMPLETED",
+      "classification": "FAILURE",
+      "budget_consumed": true,
+      "selection_score": null,
+      "selection_rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 3,
+          "WARNING": 2,
+          "FAILURE": 1
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 8,
+      "candidate": {
+        "x1": 0.9473684210526315,
+        "x2": 0.8947368421052632
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-1f4ae457-0df2-4afb-80be-5e043d0c91bc",
+      "execution_status": "COMPLETED",
+      "classification": "FAILURE",
+      "budget_consumed": true,
+      "selection_score": null,
+      "selection_rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 3,
+          "WARNING": 2,
+          "FAILURE": 2
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 9,
+      "candidate": {
+        "x1": 0.5789473684210527,
+        "x2": 0.6842105263157895
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-baeb0a58-5b79-4b3c-81e8-9c520dbdd837",
+      "execution_status": "COMPLETED",
+      "classification": "WARNING",
+      "budget_consumed": true,
+      "selection_score": null,
+      "selection_rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 3,
+          "WARNING": 2,
+          "FAILURE": 3
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 10,
+      "candidate": {
+        "x1": 0.42105263157894735,
+        "x2": 0.21052631578947367
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-af7b6494-a199-4d2a-bb65-2d04897756e3",
+      "execution_status": "COMPLETED",
+      "classification": "SAFE",
+      "budget_consumed": true,
+      "selection_score": null,
+      "selection_rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 3,
+          "WARNING": 3,
+          "FAILURE": 3
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 11,
+      "candidate": {
+        "x1": 0.6842105263157895,
+        "x2": 0.5789473684210527
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-951118fd-bf1f-44a5-b92c-2cfc40de7cea",
+      "execution_status": "COMPLETED",
+      "classification": "WARNING",
+      "budget_consumed": true,
+      "selection_score": null,
+      "selection_rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 4,
+          "WARNING": 3,
+          "FAILURE": 3
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 12,
+      "candidate": {
+        "x1": 0.10526315789473684,
+        "x2": 0.3157894736842105
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-e33713ee-f160-459b-b552-b1677c163595",
+      "execution_status": "COMPLETED",
+      "classification": "SAFE",
+      "budget_consumed": true,
+      "selection_score": null,
+      "selection_rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 4,
+          "WARNING": 4,
+          "FAILURE": 3
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 13,
+      "candidate": {
+        "x1": 0.7894736842105263,
+        "x2": 0.6842105263157895
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-9e6c6d2a-7506-44ed-9ded-9d45016a66ca",
+      "execution_status": "COMPLETED",
+      "classification": "FAILURE",
+      "budget_consumed": true,
+      "selection_score": 0.24999755859375,
+      "selection_rationale": "Adjacent WARNING/FAILURE probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 4,
+          "FAILURE": 3
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 14,
+      "candidate": {
+        "x1": 0.3157894736842105,
+        "x2": 0.5789473684210527
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-fa135709-4297-4879-9234-7eae225afb8a",
+      "execution_status": "COMPLETED",
+      "classification": "WARNING",
+      "budget_consumed": true,
+      "selection_score": 0.24999772986587218,
+      "selection_rationale": "Adjacent SAFE/WARNING probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 4,
+          "FAILURE": 4
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 15,
+      "candidate": {
+        "x1": 0.631578947368421,
+        "x2": 0.5263157894736842
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-148172df-89de-4d91-aa2b-6d098aca64dd",
+      "execution_status": "COMPLETED",
+      "classification": "WARNING",
+      "budget_consumed": true,
+      "selection_score": 0.24998340528838497,
+      "selection_rationale": "Adjacent SAFE/WARNING probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 5,
+          "FAILURE": 4
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 16,
+      "candidate": {
+        "x1": 0.2631578947368421,
+        "x2": 0.8947368421052632
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-2f65aeb7-e7ad-4fc6-8248-2af6a53b9509",
+      "execution_status": "COMPLETED",
+      "classification": "WARNING",
+      "budget_consumed": true,
+      "selection_score": 0.24999955157844383,
+      "selection_rationale": "Adjacent SAFE/WARNING probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 6,
+          "FAILURE": 4
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 17,
+      "candidate": {
+        "x1": 0.6842105263157895,
+        "x2": 0.7368421052631579
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-aac7b7f1-ccbf-4d53-ae53-2d0d494105f0",
+      "execution_status": "COMPLETED",
+      "classification": "FAILURE",
+      "budget_consumed": true,
+      "selection_score": 0.24999846220316826,
+      "selection_rationale": "Adjacent WARNING/FAILURE probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 7,
+          "FAILURE": 4
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 18,
+      "candidate": {
+        "x1": 0.42105263157894735,
+        "x2": 0.5263157894736842
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-6d001e3b-3a2f-4ed3-b44e-c9a7452dfd0f",
+      "execution_status": "COMPLETED",
+      "classification": "WARNING",
+      "budget_consumed": true,
+      "selection_score": 0.24977800330337216,
+      "selection_rationale": "Adjacent SAFE/WARNING probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 7,
+          "FAILURE": 5
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 19,
+      "candidate": {
+        "x1": 0.6842105263157895,
+        "x2": 0.631578947368421
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-2d9bad38-cdb0-4aef-b579-4be3f482343c",
+      "execution_status": "COMPLETED",
+      "classification": "WARNING",
+      "budget_consumed": true,
+      "selection_score": 0.24999179416232636,
+      "selection_rationale": "Adjacent WARNING/FAILURE probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 8,
+          "FAILURE": 5
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      },
+      "execution_error": null
+    },
+    {
+      "sequence": 20,
+      "candidate": {
+        "x1": 0.3684210526315789,
+        "x2": 0.5263157894736842
+      },
+      "status": "EXECUTED",
+      "validation_errors": [],
+      "validated": true,
+      "review_decision": "APPROVED",
+      "execution_id": "synthetic-exec-2c802ffb-8898-4270-b8f7-edccca28e723",
+      "execution_status": "COMPLETED",
+      "classification": "WARNING",
+      "budget_consumed": true,
+      "selection_score": 0.2499134989282171,
+      "selection_rationale": "Adjacent SAFE/WARNING probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 9,
+          "FAILURE": 5
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      },
+      "execution_error": null
+    }
+  ],
+  "observations": [
+    {
+      "candidate_sequence": 1,
+      "candidate": {
+        "x1": 0.2631578947368421,
+        "x2": 0.10526315789473684
+      },
+      "classification": "SAFE",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 2,
+      "candidate": {
+        "x1": 0.05263157894736842,
+        "x2": 0.9473684210526315
+      },
+      "classification": "WARNING",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 3,
+      "candidate": {
+        "x1": 0.8947368421052632,
+        "x2": 0.47368421052631576
+      },
+      "classification": "FAILURE",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 4,
+      "candidate": {
+        "x1": 0.7894736842105263,
+        "x2": 0.05263157894736842
+      },
+      "classification": "WARNING",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 5,
+      "candidate": {
+        "x1": 0.3157894736842105,
+        "x2": 0.5263157894736842
+      },
+      "classification": "SAFE",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 6,
+      "candidate": {
+        "x1": 0.15789473684210525,
+        "x2": 0.3684210526315789
+      },
+      "classification": "SAFE",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 7,
+      "candidate": {
+        "x1": 0.7368421052631579,
+        "x2": 0.7894736842105263
+      },
+      "classification": "FAILURE",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 8,
+      "candidate": {
+        "x1": 0.9473684210526315,
+        "x2": 0.8947368421052632
+      },
+      "classification": "FAILURE",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 9,
+      "candidate": {
+        "x1": 0.5789473684210527,
+        "x2": 0.6842105263157895
+      },
+      "classification": "WARNING",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 10,
+      "candidate": {
+        "x1": 0.42105263157894735,
+        "x2": 0.21052631578947367
+      },
+      "classification": "SAFE",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 11,
+      "candidate": {
+        "x1": 0.6842105263157895,
+        "x2": 0.5789473684210527
+      },
+      "classification": "WARNING",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 12,
+      "candidate": {
+        "x1": 0.10526315789473684,
+        "x2": 0.3157894736842105
+      },
+      "classification": "SAFE",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 13,
+      "candidate": {
+        "x1": 0.7894736842105263,
+        "x2": 0.6842105263157895
+      },
+      "classification": "FAILURE",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 14,
+      "candidate": {
+        "x1": 0.3157894736842105,
+        "x2": 0.5789473684210527
+      },
+      "classification": "WARNING",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 15,
+      "candidate": {
+        "x1": 0.631578947368421,
+        "x2": 0.5263157894736842
+      },
+      "classification": "WARNING",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 16,
+      "candidate": {
+        "x1": 0.2631578947368421,
+        "x2": 0.8947368421052632
+      },
+      "classification": "WARNING",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 17,
+      "candidate": {
+        "x1": 0.6842105263157895,
+        "x2": 0.7368421052631579
+      },
+      "classification": "FAILURE",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 18,
+      "candidate": {
+        "x1": 0.42105263157894735,
+        "x2": 0.5263157894736842
+      },
+      "classification": "WARNING",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 19,
+      "candidate": {
+        "x1": 0.6842105263157895,
+        "x2": 0.631578947368421
+      },
+      "classification": "WARNING",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    },
+    {
+      "candidate_sequence": 20,
+      "candidate": {
+        "x1": 0.3684210526315789,
+        "x2": 0.5263157894736842
+      },
+      "classification": "WARNING",
+      "evaluator_version": "synthetic-regions-v1",
+      "provenance": "SYNTHETIC"
+    }
+  ],
+  "transitions": [
+    {
+      "sequence": 1,
+      "event": "SESSION_CONFIGURED",
+      "mode": "automated",
+      "strategy": "rf_boundary"
+    },
+    {
+      "sequence": 2,
+      "event": "SESSION_STARTED"
+    },
+    {
+      "sequence": 3,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 1,
+      "strategy": "rf_boundary",
+      "score": null,
+      "rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "warmup_reason": "missing_classes",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 0,
+          "WARNING": 0,
+          "FAILURE": 0
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": []
+      }
+    },
+    {
+      "sequence": 4,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 1
+    },
+    {
+      "sequence": 5,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 1
+    },
+    {
+      "sequence": 6,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 1,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 7,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 1,
+      "budget_consumed": 1
+    },
+    {
+      "sequence": 8,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 1,
+      "execution_id": "synthetic-exec-5e53cbe3-7a01-4b5b-b719-c63f65e9b0fc",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 9,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 1,
+      "classification": "SAFE"
+    },
+    {
+      "sequence": 10,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 1
+    },
+    {
+      "sequence": 11,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 2,
+      "strategy": "rf_boundary",
+      "score": null,
+      "rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [
+          "WARNING",
+          "FAILURE"
+        ],
+        "warmup_reason": "missing_classes",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 1,
+          "WARNING": 0,
+          "FAILURE": 0
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1
+        ]
+      }
+    },
+    {
+      "sequence": 12,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 2
+    },
+    {
+      "sequence": 13,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 2
+    },
+    {
+      "sequence": 14,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 2,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 15,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 2,
+      "budget_consumed": 2
+    },
+    {
+      "sequence": 16,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 2,
+      "execution_id": "synthetic-exec-2bfbae7f-fd4e-4cbe-bbb6-1e46be222ab4",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 17,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 2,
+      "classification": "WARNING"
+    },
+    {
+      "sequence": 18,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 2
+    },
+    {
+      "sequence": 19,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 3,
+      "strategy": "rf_boundary",
+      "score": null,
+      "rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [
+          "FAILURE"
+        ],
+        "warmup_reason": "missing_classes",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 1,
+          "WARNING": 1,
+          "FAILURE": 0
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "sequence": 20,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 3
+    },
+    {
+      "sequence": 21,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 3
+    },
+    {
+      "sequence": 22,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 3,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 23,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 3,
+      "budget_consumed": 3
+    },
+    {
+      "sequence": 24,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 3,
+      "execution_id": "synthetic-exec-9917ddf4-f3e7-443f-b94b-6714453a25c3",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 25,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 3,
+      "classification": "FAILURE"
+    },
+    {
+      "sequence": 26,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 3
+    },
+    {
+      "sequence": 27,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 4,
+      "strategy": "rf_boundary",
+      "score": null,
+      "rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 1,
+          "WARNING": 1,
+          "FAILURE": 1
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "sequence": 28,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 4
+    },
+    {
+      "sequence": 29,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 4
+    },
+    {
+      "sequence": 30,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 4,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 31,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 4,
+      "budget_consumed": 4
+    },
+    {
+      "sequence": 32,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 4,
+      "execution_id": "synthetic-exec-e38a2f3e-d5f8-477c-a3a3-af6a438638c9",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 33,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 4,
+      "classification": "WARNING"
+    },
+    {
+      "sequence": 34,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 4
+    },
+    {
+      "sequence": 35,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 5,
+      "strategy": "rf_boundary",
+      "score": null,
+      "rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 1,
+          "WARNING": 2,
+          "FAILURE": 1
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "sequence": 36,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 5
+    },
+    {
+      "sequence": 37,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 5
+    },
+    {
+      "sequence": 38,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 5,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 39,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 5,
+      "budget_consumed": 5
+    },
+    {
+      "sequence": 40,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 5,
+      "execution_id": "synthetic-exec-065d7120-3bf8-4131-86b4-200b5e4f8291",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 41,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 5,
+      "classification": "SAFE"
+    },
+    {
+      "sequence": 42,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 5
+    },
+    {
+      "sequence": 43,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 6,
+      "strategy": "rf_boundary",
+      "score": null,
+      "rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 2,
+          "WARNING": 2,
+          "FAILURE": 1
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "sequence": 44,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 6
+    },
+    {
+      "sequence": 45,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 6
+    },
+    {
+      "sequence": 46,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 6,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 47,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 6,
+      "budget_consumed": 6
+    },
+    {
+      "sequence": 48,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 6,
+      "execution_id": "synthetic-exec-f504d47d-d57b-4483-95bb-37dd4a401d4f",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 49,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 6,
+      "classification": "SAFE"
+    },
+    {
+      "sequence": 50,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 6
+    },
+    {
+      "sequence": 51,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 7,
+      "strategy": "rf_boundary",
+      "score": null,
+      "rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 3,
+          "WARNING": 2,
+          "FAILURE": 1
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "sequence": 52,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 7
+    },
+    {
+      "sequence": 53,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 7
+    },
+    {
+      "sequence": 54,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 7,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 55,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 7,
+      "budget_consumed": 7
+    },
+    {
+      "sequence": 56,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 7,
+      "execution_id": "synthetic-exec-b1c00f6c-8d49-4ec4-983a-b0cafa1903d1",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 57,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 7,
+      "classification": "FAILURE"
+    },
+    {
+      "sequence": 58,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 7
+    },
+    {
+      "sequence": 59,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 8,
+      "strategy": "rf_boundary",
+      "score": null,
+      "rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 3,
+          "WARNING": 2,
+          "FAILURE": 2
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "sequence": 60,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 8
+    },
+    {
+      "sequence": 61,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 8
+    },
+    {
+      "sequence": 62,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 8,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 63,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 8,
+      "budget_consumed": 8
+    },
+    {
+      "sequence": 64,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 8,
+      "execution_id": "synthetic-exec-1f4ae457-0df2-4afb-80be-5e043d0c91bc",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 65,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 8,
+      "classification": "FAILURE"
+    },
+    {
+      "sequence": 66,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 8
+    },
+    {
+      "sequence": 67,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 9,
+      "strategy": "rf_boundary",
+      "score": null,
+      "rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 3,
+          "WARNING": 2,
+          "FAILURE": 3
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "sequence": 68,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 9
+    },
+    {
+      "sequence": 69,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 9
+    },
+    {
+      "sequence": 70,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 9,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 71,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 9,
+      "budget_consumed": 9
+    },
+    {
+      "sequence": 72,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 9,
+      "execution_id": "synthetic-exec-baeb0a58-5b79-4b3c-81e8-9c520dbdd837",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 73,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 9,
+      "classification": "WARNING"
+    },
+    {
+      "sequence": 74,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 9
+    },
+    {
+      "sequence": 75,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 10,
+      "strategy": "rf_boundary",
+      "score": null,
+      "rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 3,
+          "WARNING": 3,
+          "FAILURE": 3
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "sequence": 76,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 10
+    },
+    {
+      "sequence": 77,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 10
+    },
+    {
+      "sequence": 78,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 10,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 79,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 10,
+      "budget_consumed": 10
+    },
+    {
+      "sequence": 80,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 10,
+      "execution_id": "synthetic-exec-af7b6494-a199-4d2a-bb65-2d04897756e3",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 81,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 10,
+      "classification": "SAFE"
+    },
+    {
+      "sequence": 82,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 10
+    },
+    {
+      "sequence": 83,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 11,
+      "strategy": "rf_boundary",
+      "score": null,
+      "rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 4,
+          "WARNING": 3,
+          "FAILURE": 3
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "sequence": 84,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 11
+    },
+    {
+      "sequence": 85,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 11
+    },
+    {
+      "sequence": 86,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 11,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 87,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 11,
+      "budget_consumed": 11
+    },
+    {
+      "sequence": 88,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 11,
+      "execution_id": "synthetic-exec-951118fd-bf1f-44a5-b92c-2cfc40de7cea",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 89,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 11,
+      "classification": "WARNING"
+    },
+    {
+      "sequence": 90,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 11
+    },
+    {
+      "sequence": 91,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 12,
+      "strategy": "rf_boundary",
+      "score": null,
+      "rationale": "Coverage warm-up; defer Random Forest predictions until reliability gate",
+      "strategy_metadata": {
+        "cold_start": true,
+        "missing_classes": [],
+        "warmup_reason": "minimum_training_observations",
+        "warmup_policy": "seeded_latinhypercube_prefix",
+        "minimum_training_observations": 12,
+        "minimum_observations_per_class": 2,
+        "class_counts": {
+          "SAFE": 4,
+          "WARNING": 4,
+          "FAILURE": 3
+        },
+        "prediction_status": "UNAVAILABLE_DURING_COLD_START",
+        "prediction_reliability": "UNAVAILABLE",
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "sequence": 92,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 12
+    },
+    {
+      "sequence": 93,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 12
+    },
+    {
+      "sequence": 94,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 12,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 95,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 12,
+      "budget_consumed": 12
+    },
+    {
+      "sequence": 96,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 12,
+      "execution_id": "synthetic-exec-e33713ee-f160-459b-b552-b1677c163595",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 97,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 12,
+      "classification": "SAFE"
+    },
+    {
+      "sequence": 98,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 12
+    },
+    {
+      "sequence": 99,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 13,
+      "strategy": "rf_boundary",
+      "score": 0.24999755859375,
+      "rationale": "Adjacent WARNING/FAILURE probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 4,
+          "FAILURE": 3
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      }
+    },
+    {
+      "sequence": 100,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 13
+    },
+    {
+      "sequence": 101,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 13
+    },
+    {
+      "sequence": 102,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 13,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 103,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 13,
+      "budget_consumed": 13
+    },
+    {
+      "sequence": 104,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 13,
+      "execution_id": "synthetic-exec-9e6c6d2a-7506-44ed-9ded-9d45016a66ca",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 105,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 13,
+      "classification": "FAILURE"
+    },
+    {
+      "sequence": 106,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 13
+    },
+    {
+      "sequence": 107,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 14,
+      "strategy": "rf_boundary",
+      "score": 0.24999772986587218,
+      "rationale": "Adjacent SAFE/WARNING probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 4,
+          "FAILURE": 4
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      }
+    },
+    {
+      "sequence": 108,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 14
+    },
+    {
+      "sequence": 109,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 14
+    },
+    {
+      "sequence": 110,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 14,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 111,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 14,
+      "budget_consumed": 14
+    },
+    {
+      "sequence": 112,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 14,
+      "execution_id": "synthetic-exec-fa135709-4297-4879-9234-7eae225afb8a",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 113,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 14,
+      "classification": "WARNING"
+    },
+    {
+      "sequence": 114,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 14
+    },
+    {
+      "sequence": 115,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 15,
+      "strategy": "rf_boundary",
+      "score": 0.24998340528838497,
+      "rationale": "Adjacent SAFE/WARNING probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 5,
+          "FAILURE": 4
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      }
+    },
+    {
+      "sequence": 116,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 15
+    },
+    {
+      "sequence": 117,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 15
+    },
+    {
+      "sequence": 118,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 15,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 119,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 15,
+      "budget_consumed": 15
+    },
+    {
+      "sequence": 120,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 15,
+      "execution_id": "synthetic-exec-148172df-89de-4d91-aa2b-6d098aca64dd",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 121,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 15,
+      "classification": "WARNING"
+    },
+    {
+      "sequence": 122,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 15
+    },
+    {
+      "sequence": 123,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 16,
+      "strategy": "rf_boundary",
+      "score": 0.24999955157844383,
+      "rationale": "Adjacent SAFE/WARNING probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 6,
+          "FAILURE": 4
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      }
+    },
+    {
+      "sequence": 124,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 16
+    },
+    {
+      "sequence": 125,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 16
+    },
+    {
+      "sequence": 126,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 16,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 127,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 16,
+      "budget_consumed": 16
+    },
+    {
+      "sequence": 128,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 16,
+      "execution_id": "synthetic-exec-2f65aeb7-e7ad-4fc6-8248-2af6a53b9509",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 129,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 16,
+      "classification": "WARNING"
+    },
+    {
+      "sequence": 130,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 16
+    },
+    {
+      "sequence": 131,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 17,
+      "strategy": "rf_boundary",
+      "score": 0.24999846220316826,
+      "rationale": "Adjacent WARNING/FAILURE probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 7,
+          "FAILURE": 4
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      }
+    },
+    {
+      "sequence": 132,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 17
+    },
+    {
+      "sequence": 133,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 17
+    },
+    {
+      "sequence": 134,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 17,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 135,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 17,
+      "budget_consumed": 17
+    },
+    {
+      "sequence": 136,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 17,
+      "execution_id": "synthetic-exec-aac7b7f1-ccbf-4d53-ae53-2d0d494105f0",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 137,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 17,
+      "classification": "FAILURE"
+    },
+    {
+      "sequence": 138,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 17
+    },
+    {
+      "sequence": 139,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 18,
+      "strategy": "rf_boundary",
+      "score": 0.24977800330337216,
+      "rationale": "Adjacent SAFE/WARNING probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 7,
+          "FAILURE": 5
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      }
+    },
+    {
+      "sequence": 140,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 18
+    },
+    {
+      "sequence": 141,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 18
+    },
+    {
+      "sequence": 142,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 18,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 143,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 18,
+      "budget_consumed": 18
+    },
+    {
+      "sequence": 144,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 18,
+      "execution_id": "synthetic-exec-6d001e3b-3a2f-4ed3-b44e-c9a7452dfd0f",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 145,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 18,
+      "classification": "WARNING"
+    },
+    {
+      "sequence": 146,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 18
+    },
+    {
+      "sequence": 147,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 19,
+      "strategy": "rf_boundary",
+      "score": 0.24999179416232636,
+      "rationale": "Adjacent WARNING/FAILURE probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 8,
+          "FAILURE": 5
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      }
+    },
+    {
+      "sequence": 148,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 19
+    },
+    {
+      "sequence": 149,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 19
+    },
+    {
+      "sequence": 150,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 19,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 151,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 19,
+      "budget_consumed": 19
+    },
+    {
+      "sequence": 152,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 19,
+      "execution_id": "synthetic-exec-2d9bad38-cdb0-4aef-b579-4be3f482343c",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 153,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 19,
+      "classification": "WARNING"
+    },
+    {
+      "sequence": 154,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 19
+    },
+    {
+      "sequence": 155,
+      "event": "CANDIDATE_PROPOSED",
+      "candidate_sequence": 20,
+      "strategy": "rf_boundary",
+      "score": 0.2499134989282171,
+      "rationale": "Adjacent SAFE/WARNING probability mass",
+      "strategy_metadata": {
+        "cold_start": false,
+        "model_version": "rf-active-v1.0-64trees-depth8-leaf2",
+        "acquisition": "adjacent_boundary_probability",
+        "prediction_status": "AVAILABLE_EXPLORATORY",
+        "prediction_reliability": "UNCALIBRATED_TREE_ENSEMBLE",
+        "class_counts": {
+          "SAFE": 5,
+          "WARNING": 9,
+          "FAILURE": 5
+        },
+        "observed_classes": [
+          "SAFE",
+          "WARNING",
+          "FAILURE"
+        ],
+        "training_observation_sequences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "n_estimators": 64,
+        "max_depth": 8,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 3104,
+        "n_jobs": 1
+      }
+    },
+    {
+      "sequence": 156,
+      "event": "CANDIDATE_VALIDATED",
+      "candidate_sequence": 20
+    },
+    {
+      "sequence": 157,
+      "event": "LOCAL_REVIEW_REQUIRED",
+      "candidate_sequence": 20
+    },
+    {
+      "sequence": 158,
+      "event": "LOCAL_REVIEW_DECIDED",
+      "candidate_sequence": 20,
+      "decision": "APPROVED"
+    },
+    {
+      "sequence": 159,
+      "event": "SYNTHETIC_EXECUTION_STARTED",
+      "candidate_sequence": 20,
+      "budget_consumed": 20
+    },
+    {
+      "sequence": 160,
+      "event": "SYNTHETIC_EXECUTION_FINISHED",
+      "candidate_sequence": 20,
+      "execution_id": "synthetic-exec-2c802ffb-8898-4270-b8f7-edccca28e723",
+      "status": "COMPLETED"
+    },
+    {
+      "sequence": 161,
+      "event": "OBSERVATION_RECORDED",
+      "candidate_sequence": 20,
+      "classification": "WARNING"
+    },
+    {
+      "sequence": 162,
+      "event": "SEARCH_ITERATION_COMPLETED",
+      "candidate_sequence": 20
+    },
+    {
+      "sequence": 163,
+      "event": "SESSION_TERMINATED",
+      "reason": "BUDGET_EXHAUSTED",
+      "budget_consumed": 20,
+      "error": null
+    },
+    {
+      "sequence": 164,
+      "event": "BOUNDARY_ESTIMATION_STARTED",
+      "observation_count": 20
+    },
+    {
+      "sequence": 165,
+      "event": "BOUNDARY_ESTIMATE_RECORDED",
+      "estimator_version": "observed-local-neighbor-midpoints-v2"
+    },
+    {
+      "sequence": 166,
+      "event": "ENGINEER_REVIEW_READY",
+      "provenance": "SYNTHETIC"
+    }
+  ],
+  "review_decisions": [
+    {
+      "candidate_sequence": 1,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-74fd8dcf-b1d9-429f-a60e-4709ce934455"
+    },
+    {
+      "candidate_sequence": 2,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-613fab18-d8da-4fe6-932c-1e54048b9e6a"
+    },
+    {
+      "candidate_sequence": 3,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-cac7f1b7-c902-4cf6-8edd-5fcd585d793e"
+    },
+    {
+      "candidate_sequence": 4,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-66386bea-b907-43cd-be1b-770fda93286d"
+    },
+    {
+      "candidate_sequence": 5,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-c9843b18-3e89-4dc2-b3a7-7d3333bf8c2d"
+    },
+    {
+      "candidate_sequence": 6,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-e95b1acd-9a59-4094-aca6-c93b0a0a6354"
+    },
+    {
+      "candidate_sequence": 7,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-839e422f-ea5b-4f55-912f-726b79c21308"
+    },
+    {
+      "candidate_sequence": 8,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-1fd23bae-6ced-4ea0-8393-8b694fae8cf5"
+    },
+    {
+      "candidate_sequence": 9,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-a01a162f-8bdb-40f4-9e58-21af44502d8e"
+    },
+    {
+      "candidate_sequence": 10,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-9f99ccc1-0816-49fb-bff7-1bdfcf82e651"
+    },
+    {
+      "candidate_sequence": 11,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-dbb3d9a9-19af-4427-8cd8-0ddbf9a7fdd7"
+    },
+    {
+      "candidate_sequence": 12,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-78bbdc41-3906-41d6-b533-a28721a6849e"
+    },
+    {
+      "candidate_sequence": 13,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-65581209-374f-419a-a1e3-400f6d1e3e86"
+    },
+    {
+      "candidate_sequence": 14,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-c9273d80-481d-4aac-b189-b12e12ec159c"
+    },
+    {
+      "candidate_sequence": 15,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-30699c7e-5d9a-4d22-a217-d07bc7b9e062"
+    },
+    {
+      "candidate_sequence": 16,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-8f79d0f8-5d24-41bc-bd03-6a7741531303"
+    },
+    {
+      "candidate_sequence": 17,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-26574b04-fc7f-4738-983c-c9c9565b2012"
+    },
+    {
+      "candidate_sequence": 18,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-415a0b59-c0b2-4785-9a85-53de7fd2ff88"
+    },
+    {
+      "candidate_sequence": 19,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-53a1096a-998d-4d26-8e0f-29e53bbb5964"
+    },
+    {
+      "candidate_sequence": 20,
+      "decision": "APPROVED",
+      "scope": "LOCAL_POC_ONLY",
+      "parameter_space_version": "normalized-2d-v1",
+      "decision_id": "local-decision-b67b4b70-4656-4664-8641-e56b4af2dd81"
+    }
+  ],
+  "boundary_estimate": {
+    "provenance": "SYNTHETIC",
+    "representation_version": "boundary-point-cloud-v1",
+    "estimator_version": "observed-local-neighbor-midpoints-v2",
+    "input_candidate_sequences": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "points": [
+      {
+        "x1": 0.18421052631578946,
+        "x2": 0.7368421052631579,
+        "transition": "SAFE_WARNING",
+        "score": null
+      },
+      {
+        "x1": 0.8421052631578947,
+        "x2": 0.2631578947368421,
+        "transition": "WARNING_FAILURE",
+        "score": null
+      },
+      {
+        "x1": 0.7894736842105263,
+        "x2": 0.5263157894736842,
+        "transition": "WARNING_FAILURE",
+        "score": null
+      },
+      {
+        "x1": 0.7894736842105263,
+        "x2": 0.5526315789473684,
+        "transition": "WARNING_FAILURE",
+        "score": null
+      },
+      {
+        "x1": 0.6052631578947368,
+        "x2": 0.13157894736842105,
+        "transition": "SAFE_WARNING",
+        "score": null
+      },
+      {
+        "x1": 0.3157894736842105,
+        "x2": 0.5526315789473684,
+        "transition": "SAFE_WARNING",
+        "score": null
+      },
+      {
+        "x1": 0.2894736842105263,
+        "x2": 0.7105263157894737,
+        "transition": "SAFE_WARNING",
+        "score": null
+      },
+      {
+        "x1": 0.3684210526315789,
+        "x2": 0.5263157894736842,
+        "transition": "SAFE_WARNING",
+        "score": null
+      },
+      {
+        "x1": 0.3421052631578947,
+        "x2": 0.5263157894736842,
+        "transition": "SAFE_WARNING",
+        "score": null
+      },
+      {
+        "x1": 0.2631578947368421,
+        "x2": 0.4473684210526315,
+        "transition": "SAFE_WARNING",
+        "score": null
+      },
+      {
+        "x1": 0.7105263157894737,
+        "x2": 0.7105263157894737,
+        "transition": "WARNING_FAILURE",
+        "score": null
+      },
+      {
+        "x1": 0.631578947368421,
+        "x2": 0.7105263157894737,
+        "transition": "WARNING_FAILURE",
+        "score": null
+      },
+      {
+        "x1": 0.42105263157894735,
+        "x2": 0.3684210526315789,
+        "transition": "SAFE_WARNING",
+        "score": null
+      },
+      {
+        "x1": 0.736842105263158,
+        "x2": 0.6578947368421053,
+        "transition": "WARNING_FAILURE",
+        "score": null
+      },
+      {
+        "x1": 0.6842105263157895,
+        "x2": 0.6842105263157894,
+        "transition": "WARNING_FAILURE",
+        "score": null
+      }
+    ],
+    "contours": {
+      "SAFE_WARNING": [
+        [
+          0.18421052631578946,
+          0.7368421052631579
+        ],
+        [
+          0.6052631578947368,
+          0.13157894736842105
+        ],
+        [
+          0.3157894736842105,
+          0.5526315789473684
+        ],
+        [
+          0.2894736842105263,
+          0.7105263157894737
+        ],
+        [
+          0.3684210526315789,
+          0.5263157894736842
+        ],
+        [
+          0.3421052631578947,
+          0.5263157894736842
+        ],
+        [
+          0.2631578947368421,
+          0.4473684210526315
+        ],
+        [
+          0.42105263157894735,
+          0.3684210526315789
+        ]
+      ],
+      "WARNING_FAILURE": [
+        [
+          0.8421052631578947,
+          0.2631578947368421
+        ],
+        [
+          0.7894736842105263,
+          0.5263157894736842
+        ],
+        [
+          0.7894736842105263,
+          0.5526315789473684
+        ],
+        [
+          0.7105263157894737,
+          0.7105263157894737
+        ],
+        [
+          0.631578947368421,
+          0.7105263157894737
+        ],
+        [
+          0.736842105263158,
+          0.6578947368421053
+        ],
+        [
+          0.6842105263157895,
+          0.6842105263157894
+        ]
+      ]
+    }
+  },
+  "termination_reason": "BUDGET_EXHAUSTED",
+  "budget_consumed": 20,
+  "provenance": "SYNTHETIC",
+  "synthetic_diagnostic_symmetric_nearest_distance": 0.0939595306477799,
+  "diagnostic_metric_notice": "Synthetic diagnostic only; not the approved RQ-02 metric."
+}

@@ -27,6 +27,10 @@ h1 span { color: #53657e; font-weight: 500; }
 .page-shell { width: min(1560px, 100%); margin: auto; padding: 21px clamp(14px, 3vw, 38px) 24px; }
 .card { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
 .config-card { margin-bottom: 14px; }
+.mode-selector { display: flex; gap: 8px; margin: 0 0 12px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: #f8fafc; }
+.mode-selector legend { padding: 0 5px; color: #75849a; font-size: 10px; font-weight: 750; }
+.mode-selector label { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 10px; border-radius: 8px; color: #52627a; font-size: 12px; font-weight: 700; }
+.mode-selector label:has(input:checked) { color: #124c7d; background: #e8f1fa; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 h2 { margin: 0; font-size: 17px; line-height: 1.25; letter-spacing: -.015em; }
 .status-pill { padding: 6px 10px; border-radius: 999px; color: #53657e; background: #edf2f7; font-size: 11px; font-weight: 700; }
@@ -93,6 +97,7 @@ canvas { display: block; width: 100%; height: clamp(320px, 39vw, 560px); border:
 .metric-box strong { display: block; margin-top: 4px; color: #203754; font-size: 13px; overflow-wrap: anywhere; }
 .metric-box.wide { grid-column: 1 / -1; }
 .compare-summary { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.comparison-mode-label { margin: 0 0 9px; color: #52627a; font-size: 10px; font-weight: 700; }
 .compare-summary h3 { margin: 0 0 7px; font-size: 12px; }
 .candidate-select-label { margin-bottom: 10px; }
 .candidate-detail { display: grid; gap: 7px; }

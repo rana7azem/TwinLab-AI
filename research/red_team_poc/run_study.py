@@ -35,7 +35,7 @@ from holdout import build_reference_holdout, classification_metrics
 def main() -> None:
     parser = argparse.ArgumentParser(description="SYNTHETIC Red-Team PoC; not vehicle simulation.")
     parser.add_argument("mode", choices=["benchmark", "interactive"])
-    parser.add_argument("--strategy", choices=["random", "grid", "gpc_uncertainty", "gpc_boundary"], default="random")
+    parser.add_argument("--strategy", choices=["random", "grid", "sobol", "latin_hypercube", "gpc_uncertainty", "gpc_boundary", "rf_uncertainty", "rf_boundary", "adaptive_boundary_refinement"], default="random")
     parser.add_argument("--strategies", default="random,grid,gpc_uncertainty,gpc_boundary",
                         help="comma-separated strategy list for benchmark mode")
     parser.add_argument("--benchmark", choices=["linear", "nonlinear"], default="linear")
@@ -98,7 +98,7 @@ def main() -> None:
         if not seeds:
             parser.error("at least one seed is required")
         strategies = [item.strip() for item in args.strategies.split(",") if item.strip()]
-        allowed = {"random", "grid", "gpc_uncertainty", "gpc_boundary"}
+        allowed = {"random", "grid", "sobol", "latin_hypercube", "gpc_uncertainty", "gpc_boundary", "rf_uncertainty", "rf_boundary", "adaptive_boundary_refinement"}
         if not strategies or any(strategy not in allowed for strategy in strategies):
             parser.error("strategies must be selected from: " + ", ".join(sorted(allowed)))
         resolution = args.candidate_pool_resolution

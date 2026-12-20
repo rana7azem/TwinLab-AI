@@ -13,18 +13,18 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
 
-from .catalog import APP_ROOT, TrialCatalog
+from .catalog import APP_ROOT, CombinedTrialCatalog, TrialCatalog
 from .replay import reconstruct_model_state, verify_candidate_replay
 
 
 class ExplorerService:
     """Keep only a small number of selected trial files and model layers in memory."""
 
-    def __init__(self, catalog: TrialCatalog | None = None):
-        self.catalog = catalog or TrialCatalog()
-        self._trials: OrderedDict[tuple[str, int, str, int], dict[str, Any]] = OrderedDict()
-        self._futures: dict[tuple[str, int, str, int], Future] = {}
-        self._model_states: OrderedDict[tuple[tuple[str, int, str, int], int], dict[str, Any]] = OrderedDict()
+    def __init__(self, catalog: CombinedTrialCatalog | TrialCatalog | None = None):
+        self.catalog = catalog or CombinedTrialCatalog()
+        self._trials: OrderedDict[tuple, dict[str, Any]] = OrderedDict()
+        self._futures: dict[tuple, Future] = {}
+        self._model_states: OrderedDict[tuple[tuple, int], dict[str, Any]] = OrderedDict()
         self._lock = threading.RLock()
         self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="red-team-replay")
 
@@ -34,8 +34,11 @@ class ExplorerService:
             budget = int(query["budget"][0])
             strategy = query["strategy"][0]
             seed = int(query["seed"][0])
+            dataset = query.get("dataset", [None])[0]
         except (KeyError, IndexError, TypeError, ValueError) as exc:
             raise ValueError("benchmark, budget, strategy, and seed are required") from exc
+        if isinstance(self.catalog, CombinedTrialCatalog):
+            return self.catalog.resolve(benchmark, budget, strategy, seed, dataset)
         return self.catalog.resolve(benchmark, budget, strategy, seed)
 
     def trial(self, key: tuple[str, int, str, int]) -> dict[str, Any]:
@@ -59,7 +62,13 @@ class ExplorerService:
         with self._lock:
             future = self._futures.get(key)
             if future is None:
-                future = self._executor.submit(verify_candidate_replay, trial, self.catalog.manifest)
+                future = self._executor.submit(
+                    verify_candidate_replay,
+                    trial,
+                    self.catalog.manifest_for(key)
+                    if isinstance(self.catalog, CombinedTrialCatalog)
+                    else self.catalog.manifest,
+                )
                 self._futures[key] = future
         return {"status": "PENDING" if not future.done() else self._verification_result(future).get("status", "UNAVAILABLE")}
 
@@ -80,7 +89,7 @@ class ExplorerService:
             return {"status": "PENDING"}
         return self._verification_result(future)
 
-    def model_state(self, key: tuple[str, int, str, int], completed: int) -> dict[str, Any]:
+    def model_state(self, key: tuple, completed: int) -> dict[str, Any]:
         cache_key = (key, completed)
         with self._lock:
             if cache_key in self._model_states:
@@ -95,7 +104,13 @@ class ExplorerService:
                 "reason": verification.get("reason", "Exact candidate replay has not been verified."),
             }
         else:
-            result = reconstruct_model_state(self.trial(key), self.catalog.manifest, completed)
+            result = reconstruct_model_state(
+                self.trial(key),
+                self.catalog.manifest_for(key)
+                if isinstance(self.catalog, CombinedTrialCatalog)
+                else self.catalog.manifest,
+                completed,
+            )
         with self._lock:
             self._model_states[cache_key] = result
             self._model_states.move_to_end(cache_key)

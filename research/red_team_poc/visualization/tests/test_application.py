@@ -14,6 +14,7 @@ import pytest
 
 from research.red_team_poc.visualization.src.interactive.catalog import (
     APP_ROOT,
+    CombinedTrialCatalog,
     TrialCatalog,
 )
 from research.red_team_poc.visualization.src.interactive.server import (
@@ -28,7 +29,8 @@ def catalog() -> TrialCatalog:
 
 
 @pytest.fixture(scope="module")
-def application(catalog: TrialCatalog) -> Iterator[str]:
+def application() -> Iterator[str]:
+    catalog = CombinedTrialCatalog()
     service = ExplorerService(catalog)
     handler = type(
         "TestExplorerHandler",
@@ -52,9 +54,9 @@ def get_json(application: str, route: str) -> dict:
         return json.loads(response.read())
 
 
-def trial_query(strategy: str, benchmark: str = "linear") -> str:
+def trial_query(strategy: str, benchmark: str = "linear", dataset: str = "final_30_paired_seed_v1") -> str:
     return urlencode(
-        {"benchmark": benchmark, "budget": 20, "strategy": strategy, "seed": 202801}
+        {"dataset": dataset, "benchmark": benchmark, "budget": 20, "strategy": strategy, "seed": 202801}
     )
 
 
@@ -66,8 +68,17 @@ def test_application_serves_initial_shell_and_validated_selector_catalog(applica
     assert "TwinLab AI" in page
     assert 'id="strategy"' in page
     assert 'id="iteration"' in page
-    assert catalog["completed_trials"] == 720
-    assert set(catalog["strategies"]) == {"random", "grid", "gpc_uncertainty", "gpc_boundary"}
+    assert 'id="jump-start"' in page
+    assert 'id="jump-end"' in page
+    assert 'id="sync-playback"' in page
+    assert "combined_main_study" in page
+    assert 'id="mode-compare"' in page
+    assert catalog["completed_trials"] == 1890
+    assert set(catalog["strategies"]) == {
+        "random", "grid", "sobol", "latin_hypercube",
+        "gpc_uncertainty", "gpc_boundary", "rf_uncertainty",
+        "rf_boundary", "adaptive_boundary_refinement",
+    }
 
 
 def test_experiment_switching_and_comparison_load_recorded_trajectories(application: str) -> None:
@@ -79,6 +90,13 @@ def test_experiment_switching_and_comparison_load_recorded_trajectories(applicat
     assert [item["sequence"] for item in random_trial["candidates"]] == list(range(1, 21))
     assert [item["sequence"] for item in grid_trial["candidates"]] == list(range(1, 21))
     assert random_trial["candidates"] != grid_trial["candidates"]
+
+
+def test_extension_trial_and_cross_dataset_strategy_selection(application: str) -> None:
+    trial = get_json(application, f"/api/trial?{trial_query('sobol', dataset='space_filling_extension_v1')}")
+    assert trial["dataset"] == "space_filling_extension_v1"
+    assert trial["key"]["strategy"] == "sobol"
+    assert len(trial["candidates"]) == 20
 
 
 def test_benchmark_comparison_pairs_linear_and_nonlinear_for_same_selection(application: str) -> None:
@@ -108,7 +126,7 @@ def test_interface_exposes_playback_candidate_and_comparison_controls() -> None:
 
     for element_id in (
         "play", "restart", "previous", "next", "iteration", "candidate-select",
-        "compare-enabled", "compare-mode",
+        "compare-enabled", "compare-mode", "dataset", "compare-dataset",
     ):
         assert f'id="{element_id}"' in html
     assert "function loadComparison" in javascript

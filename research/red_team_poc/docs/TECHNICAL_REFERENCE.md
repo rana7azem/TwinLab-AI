@@ -36,6 +36,14 @@ Uses a `random.Random(seed)` generator and uniform draws inside configured bound
 
 Builds a deterministic near-square or configured `(nx,ny)` lattice. For a requested count, the sampler selects a deterministic subset/traversal. Seed does not alter the resulting grid. Repeating seeds at the same benchmark and budget repeats the same trajectory.
 
+### Sobol Search
+
+`SobolSearchStrategy` is the non-adaptive `sobol-scrambled-prefix-v1` implementation in `algorithms/strategy.py`. It uses SciPy `qmc.Sobol(d=2, scramble=True, rng=default_rng(seed))`, generates the smallest power-of-two design at least as large as the requested budget, scales it into the configured bounds, then evaluates only the requested prefix. Budgets 20, 40 and 60 generate 32, 64 and 64 points respectively; unused points do not consume workflow budget. A truncated prefix does not retain all complete power-of-two balance guarantees. Recorded metadata includes seed, scrambling, requested budget, generated size, sequence index and rationale. Candidate ordering does not inspect observations or labels.
+
+### Standalone Latin Hypercube Search
+
+`LatinHypercubeSearchStrategy` is `latin-hypercube-scrambled-qmc-v1`. It creates exactly one SciPy scrambled two-dimensional LHS design at the requested budget using `default_rng(seed)`, scales each point to bounds and proposes that fixed order. It uses no optimization and does not regenerate the design per proposal. Each dimension has one sample per equal-width stratum; independently generated designs for different budgets are not necessarily nested. The existing GPC warm-up sequence is unchanged and remains a separate phase within adaptive GPC.
+
 ### GPC model
 
 `GaussianProcessClassifierModel` uses scikit-learn `GaussianProcessClassifier`, one-vs-rest multiclass handling, class order SAFE/WARNING/FAILURE, min-max coordinate normalization, and fixed `random_state`. The kernel is `ConstantKernel(1.0, (1e-3, 1e3)) * RBF([0.25, 0.25], (0.03, 2.0))`, optimized with `fmin_l_bfgs_b`, zero extra restarts, `max_iter_predict=100`, and `n_jobs=1`.
@@ -78,6 +86,8 @@ The **native GPC** `gpc-adjacent-class-probability-v1` ranks remaining pool poin
 - **SVG:** observed labels, native estimate, and synthetic reference geometry.
 
 The adaptive comparison runner adds a per-trial metrics JSON with common/native estimates and errors, discovery, holdout metrics, attempt/class counts, warm-up/adaptive counts, runtimes, convergence-warning counts, configuration, and unavailable reasons. The final-study directory additionally has a provenance manifest, six cell summaries, `final_trials.csv`, and `final_summary.json`. See [EXPERIMENTAL_METHODOLOGY.md](EXPERIMENTAL_METHODOLOGY.md) for interpretation and [README.md](../README.md) for file locations.
+
+The protected extension runner (`run_space_filling_extension.py`) reuses the same trial pipeline and writes the two added strategy arms to a separate staging/final tree. The extension has its own manifest and per-trial metrics, workflow JSON, candidate CSV and SVG. `visualization/src/space_filling_extension.py` validates both datasets and their trial identities, then creates combined six-strategy exploratory summaries and figures without rewriting original records.
 
 Intermediate GPC probability vectors and dense acquisition maps are not stored for every iteration. They can be reconstructed by replaying the recorded observation order, exact model configuration and seed, fixed candidate pool, and remaining candidates. Confusion matrices can be derived from holdout predictions and reference labels after search; they are not stored as raw matrices.
 

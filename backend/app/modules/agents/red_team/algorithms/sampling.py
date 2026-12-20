@@ -4,6 +4,9 @@ import random
 from collections.abc import Iterator
 from math import ceil
 
+import numpy as np
+from scipy.stats import qmc
+
 from app.modules.agents.red_team.domain import Candidate, ParameterSpace
 
 
@@ -50,6 +53,45 @@ def grid_candidates(
     if budget < len(points):
         points = _maximin_subset(points, budget, space)
     yield from points
+
+
+def _scale_unit_design(points: np.ndarray, space: ParameterSpace) -> Iterator[Candidate]:
+    x1_min, x1_max = space.x1_bounds
+    x2_min, x2_max = space.x2_bounds
+    for x1, x2 in points:
+        yield Candidate(
+            x1_min + float(x1) * (x1_max - x1_min),
+            x2_min + float(x2) * (x2_max - x2_min),
+        )
+
+
+def sobol_candidates(
+    space: ParameterSpace, budget: int, seed: int
+) -> tuple[tuple[Candidate, ...], int]:
+    """Generate a scrambled Sobol design and return its requested prefix and design size.
+
+    The engine generates the smallest complete power-of-two design that can supply the
+    requested budget. A truncated prefix is reproducible but does not retain every
+    balance guarantee of a complete power-of-two design.
+    """
+    if isinstance(budget, bool) or not isinstance(budget, int) or budget < 1:
+        raise ValueError("budget must be a positive integer")
+    exponent = (budget - 1).bit_length()
+    generated_size = 1 << exponent
+    engine = qmc.Sobol(d=2, scramble=True, rng=np.random.default_rng(seed))
+    design = engine.random_base2(exponent)
+    points = tuple(_scale_unit_design(design[:budget], space))
+    return points, generated_size
+
+
+def latin_hypercube_candidates(
+    space: ParameterSpace, budget: int, seed: int
+) -> tuple[Candidate, ...]:
+    """Generate one standard scrambled LHS design for the complete requested budget."""
+    if isinstance(budget, bool) or not isinstance(budget, int) or budget < 1:
+        raise ValueError("budget must be a positive integer")
+    engine = qmc.LatinHypercube(d=2, scramble=True, rng=np.random.default_rng(seed))
+    return tuple(_scale_unit_design(engine.random(n=budget), space))
 
 
 def _maximin_subset(points: list[Candidate], count: int, space: ParameterSpace) -> list[Candidate]:

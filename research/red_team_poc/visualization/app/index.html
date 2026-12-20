@@ -24,13 +24,32 @@
         <div><p class="eyebrow">EXPERIMENT</p><h2 id="config-heading">Choose a recorded trial</h2></div>
         <span id="load-status" class="status-pill">Connecting locally…</span>
       </div>
+      <fieldset class="mode-selector">
+        <legend>Primary mode</legend>
+        <label><input type="radio" name="explorer-mode" id="mode-explore" value="explore" checked> Explore Algorithm</label>
+        <label><input type="radio" name="explorer-mode" id="mode-compare" value="compare"> Compare Algorithms</label>
+      </fieldset>
       <div class="controls-grid">
         <label>Algorithm
           <select id="strategy">
             <option value="random">Random Search</option>
             <option value="grid">Grid Search</option>
+            <option value="sobol">Sobol Search</option>
+            <option value="latin_hypercube">Standalone Latin Hypercube</option>
             <option value="gpc_uncertainty">GPC Uncertainty Sampling</option>
             <option value="gpc_boundary">GPC Boundary-focused Sampling</option>
+            <option value="rf_uncertainty">RF Uncertainty Sampling</option>
+            <option value="rf_boundary">RF Boundary-focused Sampling</option>
+            <option value="adaptive_boundary_refinement">Hybrid Adaptive Boundary Refinement</option>
+          </select>
+        </label>
+        <label>Study source
+          <select id="dataset">
+            <option value="combined_main_study">Combined Main Study — 1,620 trials</option>
+            <option value="final_30_paired_seed_v1">Original 720-trial study</option>
+            <option value="space_filling_extension_v1">Space-filling extension</option>
+            <option value="adaptive_pilot">Adaptive pilot</option>
+            <option value="adaptive_extension_v1">Adaptive extension</option>
           </select>
         </label>
         <label>Benchmark
@@ -52,16 +71,28 @@
         <label id="compare-strategy-wrap" class="hidden"><span id="compare-value-label">Comparison algorithm</span>
           <select id="compare-strategy"></select>
         </label>
+        <label id="compare-dataset-wrap" class="hidden">Comparison dataset
+          <select id="compare-dataset">
+            <option value="combined_main_study">Combined Main Study</option>
+            <option value="final_30_paired_seed_v1">Original study</option>
+            <option value="space_filling_extension_v1">Space-filling extension</option>
+            <option value="adaptive_extension_pilot_v1">Adaptive pilot</option>
+            <option value="adaptive_extension_v1">Adaptive extension</option>
+          </select>
+        </label>
+        <label id="sync-playback-wrap" class="compare-toggle hidden"><input type="checkbox" id="sync-playback" checked> Synchronize playback</label>
       </div>
       <div class="experiment-meta" id="experiment-meta">Select a completed experiment to load its recorded candidate sequence.</div>
     </section>
 
     <section class="playback-card card" aria-label="Experiment playback controls">
       <div class="playback-buttons">
+        <button id="jump-start" class="button secondary" title="Jump to beginning">|←</button>
         <button id="restart" class="button secondary" title="Restart at the first observation">↺ Restart</button>
         <button id="previous" class="button secondary" title="Previous iteration">← Step back</button>
         <button id="play" class="button primary" title="Play recorded candidates">▶ Play</button>
         <button id="next" class="button secondary" title="Next iteration">Step forward →</button>
+        <button id="jump-end" class="button secondary" title="Jump to final state">→|</button>
       </div>
       <label class="speed-control">Playback speed
         <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
@@ -142,6 +173,10 @@
             <div><strong>Entropy</strong><span>Uncertainty in the model’s three-class probability distribution.</span></div>
             <div><strong>Boundary discovery</strong><span>Finding both adjacent class transitions is distinct from classification accuracy.</span></div>
           </div>
+        </section>
+        <section class="card selection-card" aria-labelledby="selection-heading">
+          <div class="section-heading"><div><p class="eyebrow">CURRENT ITERATION</p><h2 id="selection-heading">Why was this candidate selected?</h2></div></div>
+          <div id="selection-rationale" class="explanation">Advance playback to inspect the recorded selection rationale.</div>
         </section>
       </aside>
     </div>

@@ -9,11 +9,15 @@ from app.modules.agents.red_team.algorithms.acquisition import (
     PredictiveUncertaintySampling,
 )
 from app.modules.agents.red_team.algorithms.gpc import GaussianProcessSearchStrategy
+from app.modules.agents.red_team.algorithms.hybrid import HybridAdaptiveBoundaryRefinement
+from app.modules.agents.red_team.algorithms.random_forest import RandomForestSearchStrategy
 from app.modules.agents.red_team.algorithms.strategy import (
     GridSearchStrategy,
     IterableSearchStrategy,
+    LatinHypercubeSearchStrategy,
     RandomSearchStrategy,
     SearchStrategy,
+    SobolSearchStrategy,
 )
 from app.modules.agents.red_team.application.estimation import estimate_boundary
 from app.modules.agents.red_team.domain import (
@@ -77,6 +81,12 @@ class RedTeamWorkflow:
             return GridSearchStrategy(
                 self.config.space, self.config.budget, self.config.grid_resolution
             )
+        if self.config.strategy == "sobol":
+            return SobolSearchStrategy(self.config.space, self.config.budget, self.config.seed)
+        if self.config.strategy == "latin_hypercube":
+            return LatinHypercubeSearchStrategy(
+                self.config.space, self.config.budget, self.config.seed
+            )
         if self.config.strategy == "gpc_uncertainty":
             return GaussianProcessSearchStrategy(
                 self.config.space, self.config.seed, PredictiveUncertaintySampling()
@@ -84,6 +94,18 @@ class RedTeamWorkflow:
         if self.config.strategy == "gpc_boundary":
             return GaussianProcessSearchStrategy(
                 self.config.space, self.config.seed, BoundaryFocusedSampling()
+            )
+        if self.config.strategy == "rf_uncertainty":
+            return RandomForestSearchStrategy(
+                self.config.seed, PredictiveUncertaintySampling()
+            )
+        if self.config.strategy == "rf_boundary":
+            return RandomForestSearchStrategy(
+                self.config.seed, BoundaryFocusedSampling()
+            )
+        if self.config.strategy == "adaptive_boundary_refinement":
+            return HybridAdaptiveBoundaryRefinement(
+                self.config.space, self.config.seed, self.config.budget
             )
         raise ValueError(f"strategy {self.config.strategy!r} requires an explicit SearchStrategy")
 

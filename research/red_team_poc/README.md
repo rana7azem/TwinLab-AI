@@ -6,7 +6,12 @@ All oracle labels, trial outputs, metrics, and plots are **synthetic**. This PoC
 
 ## What is implemented
 
-The backend implements Random Search, deterministic Grid Search, GPC predictive-uncertainty sampling, and GPC boundary-focused sampling. It provides candidate validation, sequential synthetic execution, local interactive review, workflow history, observed-label and GPC-native boundary estimates, and JSON/CSV/SVG reporting. Detailed source map and behavior are in [TECHNICAL_REFERENCE.md](docs/TECHNICAL_REFERENCE.md).
+The backend implements the nine-strategy final synthetic portfolio: Random Search,
+deterministic Grid Search, scrambled Sobol Search, standalone Latin Hypercube Search,
+GPC uncertainty and boundary sampling, Random Forest uncertainty and boundary sampling,
+and Hybrid Adaptive Boundary Refinement. The strategies share candidate validation,
+sequential synthetic execution, workflow history, boundary estimators, and JSON/CSV/SVG
+reporting. Detailed source map and behavior are in [TECHNICAL_REFERENCE.md](docs/TECHNICAL_REFERENCE.md).
 
 The two versioned test domains are linear and concentric nonlinear three-class regions over normalized `x1,x2 ∈ [0,1]`. GPC requires all three eligible classes, at least 12 SAFE/WARNING/FAILURE labels, and at least two of each before acquisition. Its fixed seeded LHS warm-up and maximin fallback consume the same execution budget.
 
@@ -39,6 +44,8 @@ docs/architecture/red-team/             # Requirements, governance, and design r
 
 The final study is at [`results/final_30_paired_seed_v1/`](results/final_30_paired_seed_v1/). It includes six benchmark/budget cells (`linear` and `nonlinear`, each at budgets 20, 40, and 60). The runner, backend module, and architecture documents remain in their existing locations.
 
+The separate scrambled Sobol and standalone Latin Hypercube extension is at [`results/space_filling_extension_v1/`](results/space_filling_extension_v1/); it adds 360 trials and 14,400 attempts without changing the original 720-trial tree. Combined six-strategy exploratory summaries and figures are in [`visualization/outputs/space_filling_extension/`](visualization/outputs/space_filling_extension/). The extension protocol, versions, sampling rules and original-study fingerprint are recorded in [SPACE_FILLING_EXTENSION_PROTOCOL.md](docs/SPACE_FILLING_EXTENSION_PROTOCOL.md).
+
 Stage 1 scientific figures, reconstructed holdout confusion matrices, and the Stage 2 interactive explorer are documented in the [visualization guide](visualization/README.md#start-the-interactive-explorer). The guide includes launch instructions, control descriptions, benchmark and algorithm comparison modes, and tips for interpreting maps and metrics. Both stages read the completed study and keep generated outputs outside the immutable final-study tree.
 
 ## Setup
@@ -65,6 +72,8 @@ $output = '.\research\red_team_poc\results\manual_runs'
 
 & $python .\research\red_team_poc\run_study.py benchmark --strategies random --benchmark linear --budget 20 --seeds 17 --output $output
 & $python .\research\red_team_poc\run_study.py benchmark --strategies grid --benchmark linear --budget 20 --seeds 17 --output $output
+& $python .\research\red_team_poc\run_study.py benchmark --strategies sobol --benchmark linear --budget 20 --seeds 17 --output $output
+& $python .\research\red_team_poc\run_study.py benchmark --strategies latin_hypercube --benchmark linear --budget 20 --seeds 17 --output $output
 & $python .\research\red_team_poc\run_study.py benchmark --strategies gpc_uncertainty --benchmark linear --budget 20 --seeds 17 --output $output
 & $python .\research\red_team_poc\run_study.py benchmark --strategies gpc_boundary --benchmark linear --budget 20 --seeds 17 --output $output
 ```
@@ -103,6 +112,10 @@ git diff --check
 The internal study comprised four strategies × two benchmarks × three budgets × 30 paired seeds (202801–202830): **720 trials**, **28,800 attempts**, and **2,889 files / 162.78 MiB**. The manifest records the status **“Internal synthetic development study — formal research protocol approval pending.”** The observed manifest window was **26m 55s**; 23,717 GPC convergence warnings were recorded. OD-01, OD-09, and OD-10 remain open.
 
 The common observation-only boundary estimator found lower mean error for Grid in all nonlinear cells and linear budget 20; GPC boundary had the lowest mean at linear budgets 40 and 60. GPC uncertainty’s mean error was higher than Grid in every cell. Two-transition discovery was 30/30 except nonlinear Random at budget 20 (29/30). These are exploratory synthetic results, not a confirmatory ranking. Full findings and paths are in [EXPERIMENTAL_METHODOLOGY.md](docs/EXPERIMENTAL_METHODOLOGY.md).
+
+## Space-filling extension
+
+The extension executed 360 trials / 14,400 evaluation attempts across Sobol and standalone LHS, two synthetic benchmarks, budgets 20/40/60 and the same 30 seed identifiers. It completed in 176.8 seconds. Its separate analysis generates six-strategy PNG/PDF figures and a per-cell summary CSV. Run the analysis with `& $python -m research.red_team_poc.visualization.src.space_filling_extension`; it validates both datasets and refuses incompatible or incomplete inputs. The extension directory and analysis outputs already exist; the protected runner refuses to overwrite them. Results are exploratory only; OD-01, OD-09 and OD-10 remain open.
 
 Each trial cell contains workflow JSON, candidate CSV, SVG, and metrics JSON. The study root contains `manifest.json`, six cell summaries, `final_trials.csv`, and `final_summary.json`. Workflow/configuration and replay details are in [TECHNICAL_REFERENCE.md](docs/TECHNICAL_REFERENCE.md).
 

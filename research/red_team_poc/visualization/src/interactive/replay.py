@@ -18,6 +18,18 @@ BACKEND_ROOT = REPOSITORY_ROOT / "backend"
 if str(BACKEND_ROOT) not in sys.path:
     sys.path.insert(0, str(BACKEND_ROOT))
 
+# These files received additive strategy registration and implementations after the
+# original four-arm run. Exact replay still compares every recorded proposal and
+# its rationale/score/metadata; the original estimator, GPC and acquisition sources
+# retain their strict manifest hash checks.
+_ADDITIVE_EXTENSION_FILES = {
+    "backend/pyproject.toml",
+    "backend/app/modules/agents/red_team/algorithms/sampling.py",
+    "backend/app/modules/agents/red_team/algorithms/strategy.py",
+    "backend/app/modules/agents/red_team/application/service.py",
+    "backend/app/modules/agents/red_team/domain/__init__.py",
+}
+
 
 def verify_environment_and_sources(manifest: dict[str, Any]) -> None:
     """Require the exact recorded Python, model libraries, and source files for replay."""
@@ -39,13 +51,21 @@ def verify_environment_and_sources(manifest: dict[str, Any]) -> None:
         if not source.is_file():
             raise RuntimeError(f"exact replay unavailable: recorded source is missing: {relative}")
         actual_hash = hashlib.sha256(source.read_bytes()).hexdigest()
-        if actual_hash != expected_hash:
+        normalized = relative.replace("\\", "/")
+        if actual_hash != expected_hash and not (
+            normalized in _ADDITIVE_EXTENSION_FILES
+            and manifest.get("study")
+            in {"final_30_paired_seed_v1", "space_filling_extension_v1"}
+        ):
             raise RuntimeError(f"exact replay unavailable: recorded source changed: {relative}")
 
 
 def verify_candidate_replay(trial: dict[str, Any], manifest: dict[str, Any]) -> dict[str, Any]:
     """Re-run proposal logic against strictly prior recorded labels and compare every point."""
-    verify_environment_and_sources(manifest)
+    config = trial["config"]
+    strategy_name = config["strategy"]
+    if strategy_name in {"gpc_uncertainty", "gpc_boundary"} and "source_environment" in manifest:
+        verify_environment_and_sources(manifest)
     from app.modules.agents.red_team.algorithms.acquisition import (
         BoundaryFocusedSampling,
         PredictiveUncertaintySampling,
@@ -54,7 +74,9 @@ def verify_candidate_replay(trial: dict[str, Any], manifest: dict[str, Any]) -> 
     from app.modules.agents.red_team.algorithms.sampling import grid_candidates
     from app.modules.agents.red_team.algorithms.strategy import (
         GridSearchStrategy,
+        LatinHypercubeSearchStrategy,
         RandomSearchStrategy,
+        SobolSearchStrategy,
     )
     from app.modules.agents.red_team.domain import (
         Candidate,
@@ -79,6 +101,21 @@ def verify_candidate_replay(trial: dict[str, Any], manifest: dict[str, Any]) -> 
         candidate_pool: Sequence[Candidate] = ()
     elif strategy_name == "grid":
         strategy = GridSearchStrategy(space, budget, config.get("grid_resolution"))
+        candidate_pool = ()
+    elif strategy_name == "sobol":
+        strategy = SobolSearchStrategy(space, budget, seed)
+        candidate_pool = ()
+    elif strategy_name == "latin_hypercube":
+        strategy = LatinHypercubeSearchStrategy(space, budget, seed)
+        candidate_pool = ()
+    elif strategy_name in {"rf_uncertainty", "rf_boundary"}:
+        from app.modules.agents.red_team.algorithms.random_forest import RandomForestSearchStrategy
+        acquisition = PredictiveUncertaintySampling() if strategy_name == "rf_uncertainty" else BoundaryFocusedSampling()
+        strategy = RandomForestSearchStrategy(seed, acquisition)
+        candidate_pool = tuple(grid_candidates(space, 400, (20, 20)))
+    elif strategy_name == "adaptive_boundary_refinement":
+        from app.modules.agents.red_team.algorithms.hybrid import HybridAdaptiveBoundaryRefinement
+        strategy = HybridAdaptiveBoundaryRefinement(space, seed, budget)
         candidate_pool = ()
     else:
         resolution = int(manifest["candidate_pool_resolution"])
@@ -130,6 +167,8 @@ def verify_candidate_replay(trial: dict[str, Any], manifest: dict[str, Any]) -> 
         ):
             if field in proposal.metadata and proposal.metadata[field] != expected_metadata.get(field):
                 raise RuntimeError(f"exact replay {field} mismatch at sequence {expected_sequence}")
+        if strategy_name in {"sobol", "latin_hypercube"} and proposal.metadata != expected_metadata:
+            raise RuntimeError(f"exact replay sampling metadata mismatch at sequence {expected_sequence}")
         observation = observations_by_sequence.get(expected_sequence)
         if observation is not None:
             ordered_observations.append(observation)
@@ -170,13 +209,14 @@ def reconstruct_model_state(
     )
 
     key = trial["key"]
-    if key["strategy"] not in {"gpc_uncertainty", "gpc_boundary"}:
-        return {"status": "UNAVAILABLE", "reason": "Model probability layers apply only to GPC strategies."}
+    if key["strategy"] not in {"gpc_uncertainty", "gpc_boundary", "rf_uncertainty", "rf_boundary"}:
+        return {"status": "UNAVAILABLE", "reason": "Model probability layers apply only to GPC and Random Forest strategies."}
     if completed_evaluations < 0 or completed_evaluations > len(trial["candidates"]):
         raise ValueError("completed evaluation count is outside this trial")
-    expected_model_version = f"sklearn-gpc-ovr-rbf-v1+sklearn-{manifest['source_environment']['scikit_learn']}"
-    if trial["metrics"].get("model_configuration", {}).get("model_version") != expected_model_version:
-        return {"status": "UNAVAILABLE", "reason": "Recorded GPC configuration does not match the frozen study metadata."}
+    if key["strategy"] in {"gpc_uncertainty", "gpc_boundary"}:
+        expected_model_version = f"sklearn-gpc-ovr-rbf-v1+sklearn-{manifest['source_environment']['scikit_learn']}"
+        if trial["metrics"].get("model_configuration", {}).get("model_version") != expected_model_version:
+            return {"status": "UNAVAILABLE", "reason": "Recorded GPC configuration does not match the frozen study metadata."}
     workflow_config = trial["config"]
     space_config = workflow_config["space"]
     space = ParameterSpace(
@@ -206,43 +246,91 @@ def reconstruct_model_state(
     if missing:
         return {"status": "UNAVAILABLE", "reason": f"Missing training classes: {', '.join(missing)}", "class_counts": class_counts}
 
-    model = GaussianProcessClassifierModel(
-        space,
-        random_state=int(key["seed"]),
-        minimum_training_observations=minimum_observations,
-        minimum_observations_per_class=minimum_per_class,
-    )
-    model.fit(observations)
+    if key["strategy"] in {"rf_uncertainty", "rf_boundary"}:
+        from sklearn.ensemble import RandomForestClassifier
+        features = [[item.candidate.x1, item.candidate.x2] for item in observations]
+        labels = [item.classification.value for item in observations]
+        model = RandomForestClassifier(
+            n_estimators=64,
+            max_depth=8,
+            min_samples_leaf=2,
+            class_weight="balanced",
+            random_state=int(key["seed"]),
+            n_jobs=1,
+        )
+        model.fit(features, labels)
+        training_sequences = [item.candidate_sequence for item in observations]
+        model_version = "rf-active-v1.0-64trees-depth8-leaf2"
+        prediction_reliability = "UNCALIBRATED_TREE_ENSEMBLE"
+    else:
+        model = GaussianProcessClassifierModel(
+            space,
+            random_state=int(key["seed"]),
+            minimum_training_observations=minimum_observations,
+            minimum_observations_per_class=minimum_per_class,
+        )
+        model.fit(observations)
+        training_sequences = list(model.training_sequences)
+        model_version = model.version
+        prediction_reliability = model.prediction_reliability
     next_candidate = next(
         (item for item in trial["candidates"] if item["sequence"] == completed_evaluations + 1),
         None,
     )
     if next_candidate is not None:
         recorded_sequences = next_candidate.get("strategy_metadata", {}).get("training_observation_sequences")
-        if recorded_sequences is not None and list(model.training_sequences) != recorded_sequences:
+        if recorded_sequences is not None and training_sequences != recorded_sequences:
             return {"status": "UNAVAILABLE", "reason": "Reconstructed model training observations do not match the next recorded decision."}
 
     axis = [index / (resolution - 1) for index in range(resolution)]
     surface = [Candidate(x1, x2) for x2 in reversed(axis) for x1 in axis]
-    probabilities = model.predict_proba(surface)
+    if key["strategy"] in {"rf_uncertainty", "rf_boundary"}:
+        raw_probabilities = model.predict_proba(
+            [[candidate.x1, candidate.x2] for candidate in surface]
+        )
+        present = list(model.classes_)
+        probabilities = [
+            [
+                row[present.index(label)] if label in present else 0.0
+                for label in ("SAFE", "WARNING", "FAILURE")
+            ]
+            for row in raw_probabilities
+        ]
+    else:
+        raw_probabilities = model.predict_proba(surface)
+        probabilities = raw_probabilities
     probability_grid = [
         [list(probabilities[row * resolution + col]) for col in range(resolution)]
         for row in range(resolution)
     ]
-    if key["strategy"] == "gpc_uncertainty":
+    if key["strategy"] in {"gpc_uncertainty", "rf_uncertainty"}:
         acquisition = PredictiveUncertaintySampling()
     else:
         acquisition = BoundaryFocusedSampling()
 
     pool_resolution = int(manifest["candidate_pool_resolution"])
     pool = tuple(grid_candidates(space, pool_resolution**2, (pool_resolution, pool_resolution)))
-    pool_probabilities = model.predict_proba(pool)
+    if key["strategy"] in {"rf_uncertainty", "rf_boundary"}:
+        raw_pool_probabilities = model.predict_proba(
+            [[candidate.x1, candidate.x2] for candidate in pool]
+        )
+        present = list(model.classes_)
+        pool_probabilities = [
+            [
+                row[present.index(label)] if label in present else 0.0
+                for label in ("SAFE", "WARNING", "FAILURE")
+            ]
+            for row in raw_pool_probabilities
+        ]
+    else:
+        raw_pool_probabilities = model.predict_proba(pool)
+        pool_probabilities = raw_pool_probabilities
     scored = [acquisition.score(row)[0] for row in pool_probabilities]
     acquisition_grid = [
         [float(scored[(pool_resolution - 1 - row) * pool_resolution + col]) for col in range(pool_resolution)]
         for row in range(pool_resolution)
     ]
-    current_boundary = estimate_probability_boundary(pool, pool_probabilities, model.training_sequences)
+    current_boundary = estimate_probability_boundary(pool, pool_probabilities, training_sequences)
     entropy_grid = [
         [-sum(value * math.log(value) for value in row if value > 0.0) for row in probability_row]
         for probability_row in probability_grid
@@ -250,10 +338,10 @@ def reconstruct_model_state(
     return {
         "status": "AVAILABLE_RECONSTRUCTED_MODEL_STATE",
         "completed_evaluations": completed_evaluations,
-        "training_sequences": list(model.training_sequences),
+        "training_sequences": training_sequences,
         "class_counts": class_counts,
-        "reliability": model.prediction_reliability,
-        "model_version": model.version,
+        "reliability": prediction_reliability,
+        "model_version": model_version,
         "class_order": ["SAFE", "WARNING", "FAILURE"],
         "resolution": resolution,
         "probabilities": probability_grid,

@@ -1,6 +1,12 @@
 # Red-Team Scientific Visualization · Stages 1 and 2
 
-This offline Python package validates and visualizes the completed synthetic study in [`../results/final_30_paired_seed_v1/`](../results/final_30_paired_seed_v1/). Stage 1 exports scientific figures; Stage 2 provides a local interactive explorer for one selected recorded trial at a time. Neither stage runs a new search, changes scoring, or connects to the production frontend. The study remains classified **“Internal synthetic development study — formal research protocol approval pending.”** OD-01, OD-09, and OD-10 remain open.
+The interactive explorer uses an algorithm-first workflow. Choose an algorithm,
+then a logical or physical study source, benchmark, budget, and seed. The
+`Combined Main Study — 1,620 trials` view resolves each algorithm to its existing
+physical dataset without copying or rewriting artifacts. The adaptive pilot remains
+available as a separate five-seed source.
+
+This offline Python package validates and visualizes two separate synthetic datasets: the original 720-trial study in [`../results/final_30_paired_seed_v1/`](../results/final_30_paired_seed_v1/) and the 360-trial Sobol/LHS extension in [`../results/space_filling_extension_v1/`](../results/space_filling_extension_v1/). The combined six-strategy analysis is exploratory and does not rewrite either dataset. Stage 1 keeps the original four-strategy figures and exports the extension comparison to `outputs/space_filling_extension/`; Stage 2 loads one selected recorded trial at a time from either dataset. Neither stage runs a new search or connects to the production frontend. Both studies remain classified **“Internal synthetic development study — formal research protocol approval pending.”** OD-01, OD-09, and OD-10 remain open.
 
 ## Start the interactive explorer
 
@@ -24,12 +30,13 @@ Use the first four selectors to choose one completed study trial:
 
 | Option | What it selects |
 |---|---|
-| **Algorithm** | Random Search, Grid Search, GPC Uncertainty Sampling, or GPC Boundary-focused Sampling. |
+| **Dataset** | Original 720-trial study or the separate 360-trial space-filling extension. |
+| **Algorithm** | Random, Grid, Sobol, Standalone Latin Hypercube, GPC Uncertainty, or GPC Boundary-focused Search (only strategies present in the selected dataset are offered). |
 | **Benchmark** | Linear or Nonlinear synthetic test problem. |
 | **Evaluation budget** | 20, 40, or 60 candidate evaluations. |
 | **Study seed** | One of the paired study seeds, 202801-202830. |
 
-Only combinations in the completed 720-trial study are offered. Changing a selector loads that saved trial; it does not start another search.
+Only combinations in the completed datasets are offered. Changing a selector loads that saved trial; it does not start another search. The selected dataset and its provenance are shown in the experiment details.
 
 ## Compare two trials
 
@@ -37,10 +44,22 @@ Check **Compare a second trial**, then choose **Compare by**:
 
 | Compare by | What stays the same | What changes |
 |---|---|---|
-| **Algorithm (same benchmark)** | Benchmark, budget, and seed. | Algorithm; choose the comparison algorithm in the next selector. |
+| **Algorithm (same benchmark)** | Benchmark, budget, and seed. | Comparison dataset and algorithm; this supports cross-dataset strategy pairs. |
 | **Benchmark (Linear vs Nonlinear)** | Algorithm, budget, and seed. | Benchmark; choose Linear or Nonlinear in the next selector. |
 
 The two parameter-space plots appear side by side, with the second trial's metrics below the primary trial's metrics. For Random Search and the GPC strategies, the matching seed gives a paired comparison. Grid is deterministic for a given benchmark and budget, so its repeated seed rows are not independent Grid runs.
+
+Sobol and LHS use fixed, label-independent sequences. Sobol's generated but unused tail points are not displayed as evaluated observations; its metadata records requested budget and generated sequence size. LHS replays the saved order and metadata; neither non-adaptive method has GPC probability, entropy or acquisition layers. The post-trial holdout metrics remain separate from search behavior.
+
+## Generate six-strategy figures and summaries
+
+From the repository root, run the validated combined analysis:
+
+```powershell
+& .\backend\.venv\Scripts\python.exe -m research.red_team_poc.visualization.src.space_filling_extension
+```
+
+Outputs are organized under `visualization/outputs/` by study and scientific purpose. The extension numerical tables remain under `visualization/outputs/space_filling_extension/`; scientific figures are vector PDFs. Confusion matrices are reconstructed from frozen holdout inputs and verified against saved metrics; this does not rerun search trials. This is a read-only analysis of the original and extension records. It validates compatibility and trial identities before pooling. The original Stage 1 figures continue to describe the original four-strategy study only.
 
 ## Replay and inspect candidates
 
@@ -108,7 +127,7 @@ immutable study outputs
               │
               ├── aggregation and paired-seed summaries
               ├── exact GPC holdout replay for confusion matrices
-              └── Matplotlib figures → PNG (300 dpi) + vector PDF
+              └── Matplotlib figures → vector PDF
 ```
 
 The loader enforces the frozen 720-trial design, checks manifest status, detects missing/duplicate/unexpected trial IDs, checks all six cells and seed pairings, associates metrics/workflow/CSV/SVG artifacts with trial identity, and reconciles CSV values with per-trial JSON and final summary means. Undefined JSON `null` or blank CSV metrics stay unavailable; they are never changed to zero. The loader checks SVG presence without loading SVG files.
@@ -145,7 +164,7 @@ Outputs go to `research/red_team_poc/visualization/outputs/`. The generator refu
 
 ## Generated figures
 
-Every figure is exported as a 300 dpi PNG and vector PDF. Paths below are relative to `outputs/`.
+Every scientific figure is exported as a vector PDF. Paths below are relative to `outputs/`; the organized `OUTPUT_INDEX.md` is the navigation entry point.
 
 | Figure | Content |
 |---|---|

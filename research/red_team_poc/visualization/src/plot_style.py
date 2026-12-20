@@ -7,15 +7,20 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 STRATEGY_ORDER = ("random", "grid", "gpc_uncertainty", "gpc_boundary")
+ALL_STRATEGY_ORDER = ("random", "grid", "sobol", "latin_hypercube", "gpc_uncertainty", "gpc_boundary")
 STRATEGY_LABELS = {
     "random": "Random",
     "grid": "Grid",
+    "sobol": "Sobol",
+    "latin_hypercube": "Latin Hypercube",
     "gpc_uncertainty": "GPC uncertainty",
     "gpc_boundary": "GPC boundary",
 }
 STRATEGY_COLORS = {
     "random": "#0072B2",
     "grid": "#009E73",
+    "sobol": "#56B4E9",
+    "latin_hypercube": "#E69F00",
     "gpc_uncertainty": "#D55E00",
     "gpc_boundary": "#CC79A7",
 }
@@ -55,13 +60,11 @@ def apply_style() -> None:
 
 def export_figure(fig: plt.Figure, output_dir: Path, stem: str) -> list[Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
-    png = output_dir / f"{stem}.png"
     pdf = output_dir / f"{stem}.pdf"
-    fig.savefig(png, dpi=300, bbox_inches="tight", metadata={"Software": "TwinLab Red-Team scientific visualization"})
     fig.savefig(
         pdf,
         bbox_inches="tight",
         metadata={"Creator": "TwinLab Red-Team scientific visualization", "CreationDate": None, "ModDate": None},
     )
     plt.close(fig)
-    return [png, pdf]
+    return [pdf]

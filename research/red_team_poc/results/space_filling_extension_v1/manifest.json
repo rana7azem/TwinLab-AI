@@ -1,0 +1,119 @@
+{
+  "study": "space_filling_extension_v1",
+  "study_status": "Internal synthetic development study \u2014 formal research protocol approval pending.",
+  "status": "COMPLETE",
+  "planned_trials": 360,
+  "completed_trials": 360,
+  "planned_evaluation_attempts": 14400,
+  "completed_evaluation_attempts": 14400,
+  "completed_cells": [
+    "linear/budget_20",
+    "linear/budget_40",
+    "linear/budget_60",
+    "nonlinear/budget_20",
+    "nonlinear/budget_40",
+    "nonlinear/budget_60"
+  ],
+  "seeds": [
+    202801,
+    202802,
+    202803,
+    202804,
+    202805,
+    202806,
+    202807,
+    202808,
+    202809,
+    202810,
+    202811,
+    202812,
+    202813,
+    202814,
+    202815,
+    202816,
+    202817,
+    202818,
+    202819,
+    202820,
+    202821,
+    202822,
+    202823,
+    202824,
+    202825,
+    202826,
+    202827,
+    202828,
+    202829,
+    202830
+  ],
+  "benchmarks": [
+    "linear",
+    "nonlinear"
+  ],
+  "budgets": [
+    20,
+    40,
+    60
+  ],
+  "strategies": [
+    "sobol",
+    "latin_hypercube"
+  ],
+  "strategy_versions": {
+    "sobol": "sobol-scrambled-prefix-v1",
+    "latin_hypercube": "latin-hypercube-scrambled-qmc-v1"
+  },
+  "candidate_pool_resolution": 20,
+  "holdout_resolution": 31,
+  "sampling_policy": {
+    "sobol": "smallest power-of-two scrambled design; evaluate requested prefix only",
+    "latin_hypercube": "one standard scrambled LHS design of exactly the requested budget; no optimization"
+  },
+  "source_environment": {
+    "git_revision": "e646524b5c4976629fd349b25fc965ca2e9b5804",
+    "git_worktree_dirty": true,
+    "source_sha256": {
+      "research\\red_team_poc\\run_adaptive_comparison.py": "acc1138571c7bbd734fcdd458b0ded37aed5a5b527d0aa67208a9fc030f499d3",
+      "backend\\pyproject.toml": "e285aeb8992bf79e42651d5c6540ff7d2d45fe0ab09815cbe690d000c9a4042a",
+      "backend\\app\\modules\\agents\\red_team\\algorithms\\gpc.py": "af58f66859ee854ef17ed837c2928af0a1cbeb22f5a24e2ce62170d685000017",
+      "backend\\app\\modules\\agents\\red_team\\algorithms\\gpc_model.py": "257a314c346ef5755f911409bf009fe32424a5c60901df8d2e9a6e9d32377d14",
+      "backend\\app\\modules\\agents\\red_team\\algorithms\\acquisition.py": "189e490494f0bc857f6c429ebf518713ef28969b4f142f5cf29dda9d99670eb6",
+      "backend\\app\\modules\\agents\\red_team\\algorithms\\sampling.py": "e81f368ebf4d8ce6826c16b209154fb0c13582cb9dc03804228e802346a21a12",
+      "backend\\app\\modules\\agents\\red_team\\application\\estimation.py": "d04832c869fab01186b59524519707740304e0c031e977e8636cb6dbb1df806e",
+      "backend\\app\\modules\\agents\\red_team\\application\\service.py": "3f0b74ef3c3eaf782ba27026d9dc852ce239d7c160974623b1fea8fd92962389",
+      "research\\red_team_poc\\holdout.py": "7ce714a9e81a3497284b409ca1a7ca5418d533711a4a59a7a542591cf1f941cb"
+    },
+    "python": "3.12.10",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.10.0",
+    "space_filling_source_sha256": {
+      "research\\red_team_poc\\run_space_filling_extension.py": "bb1c272088e213560a156bb345c7901763cbd0bc126965f689f4d557c4ff6611",
+      "backend\\pyproject.toml": "e285aeb8992bf79e42651d5c6540ff7d2d45fe0ab09815cbe690d000c9a4042a",
+      "backend\\app\\modules\\agents\\red_team\\algorithms\\sampling.py": "e81f368ebf4d8ce6826c16b209154fb0c13582cb9dc03804228e802346a21a12",
+      "backend\\app\\modules\\agents\\red_team\\algorithms\\strategy.py": "7c0d9160823be159968fc60c1a2b6769214817012e33239a66d905195831e7de",
+      "backend\\app\\modules\\agents\\red_team\\application\\service.py": "3f0b74ef3c3eaf782ba27026d9dc852ce239d7c160974623b1fea8fd92962389",
+      "backend\\app\\modules\\agents\\red_team\\domain\\__init__.py": "35845d435ed629dcb0073b161db12b5d3ceae8e01d52c5d5806d2ab45cf81d34",
+      "research\\red_team_poc\\run_adaptive_comparison.py": "acc1138571c7bbd734fcdd458b0ded37aed5a5b527d0aa67208a9fc030f499d3",
+      "research\\red_team_poc\\holdout.py": "7ce714a9e81a3497284b409ca1a7ca5418d533711a4a59a7a542591cf1f941cb",
+      "research\\red_team_poc\\docs\\SPACE_FILLING_EXTENSION_PROTOCOL.md": "49a461fe0e74529a84af0a240585096db1c05ba9cfabcb8b419cb2c6c313e19c"
+    },
+    "scipy_qmc_api": "rng=numpy.random.default_rng(seed)"
+  },
+  "protocol_path": "research\\red_team_poc\\docs\\SPACE_FILLING_EXTENSION_PROTOCOL.md",
+  "original_study_fingerprint_before_extension": {
+    "files": 2889,
+    "bytes": 170684022,
+    "sha256": "d5f2de9b527922e8469eeb322c614fa2d9231e794e7b5b5727315b2fb77c81b6"
+  },
+  "execution_started_unix": 1797679258.9228916,
+  "smoke_run": false,
+  "original_study_fingerprint_after_extension": {
+    "files": 2889,
+    "bytes": 170684022,
+    "sha256": "d5f2de9b527922e8469eeb322c614fa2d9231e794e7b5b5727315b2fb77c81b6"
+  },
+  "execution_finished_unix": 1797679435.7231593,
+  "runtime_seconds": 176.80026769638062
+}
